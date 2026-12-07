@@ -1,4 +1,6 @@
-<?php declare(strict_types=1);
+<?php
+
+declare(strict_types=1);
 
 /*
  You may not change or alter any portion of this comment or credits
@@ -33,19 +35,19 @@ use XoopsModules\Quotes\Utility;
 require_once __DIR__ . '/admin_header.php';
 xoops_cp_header();
 //It recovered the value of argument op in URL$
-$op    = Request::getString('op', 'list', 'REQUEST');
+$op = Request::getString('op', 'list', 'REQUEST');
 $order = \strtolower(Request::getString('order', 'desc', 'GET'));
 $order = \in_array($order, ['asc', 'desc'], true) ? $order : 'desc';
-$sort  = Request::getString('sort', 'id', 'GET');
-$sort  = \in_array($sort, ['id', 'name', 'country', 'created', 'updated'], true) ? $sort : 'id';
+$sort = Request::getString('sort', 'id', 'GET');
+$sort = \in_array($sort, ['id', 'name', 'country', 'created', 'updated'], true) ? $sort : 'id';
 
-$helper  = Helper::getInstance();
+$helper = Helper::getInstance();
 $utility = new Utility();
 
 $adminObject->displayNavigation(basename(__FILE__));
 $permHelper = new Permission();
-$uploadDir  = \Xoops\Helpers\Service\Path::moduleUpload('quotes', 'author') . '/';
-$uploadUrl  = \Xoops\Helpers\Service\Url::moduleUpload('quotes', 'author') . '/';
+$uploadDir = \Xoops\Helpers\Service\Path::moduleUpload('quotes', 'author') . '/';
+$uploadUrl = \Xoops\Helpers\Service\Url::moduleUpload('quotes', 'author') . '/';
 
 switch ($op) {
     case 'new':
@@ -53,11 +55,12 @@ switch ($op) {
         $adminObject->displayButton('left');
 
         $authorObject = $authorHandler->create();
-        $form         = $authorObject->getForm();
+        $form = $authorObject->getForm();
         $form->display();
+
         break;
     case 'save':
-        if (!$GLOBALS['xoopsSecurity']->check()) {
+        if (! $GLOBALS['xoopsSecurity']->check()) {
             redirect_header('author.php', 3, implode(',', $GLOBALS['xoopsSecurity']->getErrors()));
         }
         // Shared hydrate/upload/insert logic (also used by the frontend save handler).
@@ -69,22 +72,24 @@ switch ($op) {
         echo $result['errors'];
         $form = $result['object']->getForm();
         $form->display();
+
         break;
     case 'edit':
         $adminObject->addItemButton(_AM_QUOTES_ADD_AUTHOR, 'author.php?op=new', 'add');
         $adminObject->addItemButton(_AM_QUOTES_AUTHOR_LIST, 'author.php', 'list');
         $adminObject->displayButton('left');
         $authorObject = $authorHandler->get(Request::getInt('id', 0, 'GET'));
-        $form         = $authorObject->getForm();
+        $form = $authorObject->getForm();
         $form->display();
+
         break;
     case 'delete':
-        $selectedIds = \array_filter(\array_map('intval', Request::getArray('author_id', [], 'POST')));
-        $postedIds   = \array_filter(\array_map('intval', \explode(',', Request::getString('ids', '', 'POST'))));
-        $deleteIds   = $postedIds ?: $selectedIds;
+        $selectedIds = \array_filter(\array_map(intval(...), Request::getArray('author_id', [], 'POST')));
+        $postedIds = \array_filter(\array_map(intval(...), \explode(',', Request::getString('ids', '', 'POST'))));
+        $deleteIds = $postedIds ?: $selectedIds;
 
         if (1 === Request::getInt('ok', 0, 'POST')) {
-            if (!$GLOBALS['xoopsSecurity']->check()) {
+            if (! $GLOBALS['xoopsSecurity']->check()) {
                 redirect_header('author.php', 3, implode(', ', $GLOBALS['xoopsSecurity']->getErrors()));
             }
             if ([] === $deleteIds) {
@@ -105,19 +110,21 @@ switch ($op) {
         } else {
             if ([] !== $deleteIds) {
                 xoops_confirm(['ok' => 1, 'ids' => \implode(',', $deleteIds), 'op' => 'delete'], Request::getUrl('REQUEST_URI', '', 'SERVER'), sprintf(_AM_QUOTES_FORMSUREDEL, \implode(', ', $deleteIds)));
+
                 break;
             }
             $authorObject = $authorHandler->get(Request::getInt('id', 0, 'GET'));
-            if (!\is_object($authorObject)) {
+            if (! \is_object($authorObject)) {
                 redirect_header('author.php', 3, _ERRORS);
             }
             xoops_confirm(['ok' => 1, 'id' => Request::getInt('id', 0, 'GET'), 'op' => 'delete'], Request::getUrl('REQUEST_URI', '', 'SERVER'), sprintf(_AM_QUOTES_FORMSUREDEL, $authorObject->getVar('name')));
         }
+
         break;
     case 'clone':
         // State-changing action: require a POST confirmation with a valid CSRF token.
         if (1 === Request::getInt('ok', 0, 'POST')) {
-            if (!$GLOBALS['xoopsSecurity']->check()) {
+            if (! $GLOBALS['xoopsSecurity']->check()) {
                 redirect_header('author.php', 3, implode(', ', $GLOBALS['xoopsSecurity']->getErrors()));
             }
             $id_field = Request::getInt('id', 0, 'POST');
@@ -136,7 +143,7 @@ switch ($op) {
     default:
         $adminObject->addItemButton(_AM_QUOTES_ADD_AUTHOR, 'author.php?op=new', 'add');
         $adminObject->displayButton('left');
-        $start                 = Request::getInt('start', 0, 'GET');
+        $start = Request::getInt('start', 0, 'GET');
         $authorPaginationLimit = $helper->getConfig('userpager');
 
         $criteria = new \CriteriaCompo();
@@ -144,7 +151,7 @@ switch ($op) {
         $criteria->setOrder('ASC');
         $criteria->setLimit($authorPaginationLimit);
         $criteria->setStart($start);
-        $authorTempRows  = $authorHandler->getCount();
+        $authorTempRows = $authorHandler->getCount();
         $authorTempArray = $authorHandler->getAll($criteria);
         /*
         //
@@ -182,7 +189,7 @@ switch ($op) {
         $criteria->setLimit($authorPaginationLimit);
         $criteria->setStart($start);
 
-        $authorCount     = $authorHandler->getCount($criteria);
+        $authorCount = $authorHandler->getCount($criteria);
         $authorTempArray = $authorHandler->getAll($criteria);
 
         //    for ($i = 0; $i < $fieldsCount; ++$i) {
@@ -202,7 +209,7 @@ switch ($op) {
                 $GLOBALS['xoopsTpl']->assign('selectorcountry', $selectorcountry);
                 //                $authorArray['country'] = strip_tags(\XoopsLists::getCountryList($authorTempArray[$i]->getVar('country')));
                 //                $authorArray['country'] = strip_tags(\XoopsLists::getCountryList()[$authorTempArray[$i]->getVar('country')]);
-                $countryCode            = (string)$authorTempArray[$i]->getVar('country');
+                $countryCode = (string) $authorTempArray[$i]->getVar('country');
                 $authorArray['country'] = \XoopsLists::getCountryList()[$countryCode] ?? $countryCode;
 
                 $GLOBALS['xoopsTpl']->assign('selectorbio', _AM_QUOTES_AUTHOR_BIO);
@@ -210,11 +217,11 @@ switch ($op) {
                 $authorArray['bio'] = $utility::truncateHtml($authorArray['bio'], $helper->getConfig('truncatelength'));
 
                 $GLOBALS['xoopsTpl']->assign('selectorphoto', _AM_QUOTES_AUTHOR_PHOTO);
-                $authorPhoto          = (string)$authorTempArray[$i]->getVar('photo');
+                $authorPhoto = (string) $authorTempArray[$i]->getVar('photo');
                 $authorArray['photo'] = '' !== $authorPhoto ? "<img src='" . $uploadUrl . \Xoops\Helpers\Utility\HtmlBuilder::escape($authorPhoto) . "' alt='' style='max-width:100px'>" : '';
 
                 $GLOBALS['xoopsTpl']->assign('selectorsubmitter', _AM_QUOTES_SUBMITTER);
-                $authorArray['submitter'] = quotes_admin_uname((int)$authorTempArray[$i]->getVar('uid'));
+                $authorArray['submitter'] = quotes_admin_uname((int) $authorTempArray[$i]->getVar('uid'));
 
                 $selectorcreated = $utility::selectSorting(_AM_QUOTES_AUTHOR_CREATED, 'created', $helper);
                 $GLOBALS['xoopsTpl']->assign('selectorcreated', $selectorcreated);
@@ -222,8 +229,8 @@ switch ($op) {
 
                 $selectorupdated = $utility::selectSorting(_AM_QUOTES_AUTHOR_UPDATED, 'updated', $helper);
                 $GLOBALS['xoopsTpl']->assign('selectorupdated', $selectorupdated);
-                $authorArray['updated']     = formatTimestamp($authorTempArray[$i]->getVar('updated'), 's');
-                $authorId                    = (int)$authorArray['id'];
+                $authorArray['updated'] = formatTimestamp($authorTempArray[$i]->getVar('updated'), 's');
+                $authorId = (int) $authorArray['id'];
                 $authorArray['edit_delete'] = "<a href='author.php?op=edit&amp;id={$authorId}'><img src='{$pathIcon16}/edit.png' alt='" . _EDIT . "' title='" . _EDIT . "'></a>
                <a href='author.php?op=delete&amp;id={$authorId}'><img src='{$pathIcon16}/delete.png' alt='" . _DELETE . "' title='" . _DELETE . "'></a>
                <a href='author.php?op=clone&amp;id={$authorId}'><img src='{$pathIcon16}/editcopy.png' alt='" . _CLONE . "' title='" . _CLONE . "'></a>";

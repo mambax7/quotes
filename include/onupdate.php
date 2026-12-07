@@ -1,4 +1,6 @@
-<?php declare(strict_types=1);
+<?php
+
+declare(strict_types=1);
 
 /*
  You may not change or alter any portion of this comment or credits
@@ -26,12 +28,12 @@ use XoopsModules\Quotes\Utility;
 
 /** @var Helper $helper */
 /** @var Utility $utility */
-if ((!defined('XOOPS_ROOT_PATH')) || !$GLOBALS['xoopsUser'] instanceof \XoopsUser
-    || !$GLOBALS['xoopsUser']->isAdmin()) {
+if ((! defined('XOOPS_ROOT_PATH')) || ! $GLOBALS['xoopsUser'] instanceof \XoopsUser
+    || ! $GLOBALS['xoopsUser']->isAdmin()) {
     exit('Restricted access' . PHP_EOL);
 }
 
-require \dirname(__DIR__) . '/bootstrap.php';
+require __DIR__ . '/../bootstrap.php';
 
 /**
  * Prepares system prior to attempting to install module
@@ -39,7 +41,7 @@ require \dirname(__DIR__) . '/bootstrap.php';
  *
  * @return bool true if ready to install, false if not
  */
-function xoops_module_pre_update_quotes(\XoopsModule $module)
+function xoops_module_pre_update_quotes(\XoopsModule $module): bool
 {
     $mtoolsDependencyError = quotes_mtools_dependency_error();
     if ('' !== $mtoolsDependencyError) {
@@ -51,7 +53,7 @@ function xoops_module_pre_update_quotes(\XoopsModule $module)
     $utility = new Utility();
 
     $xoopsSuccess = $utility::checkVerXoops($module);
-    $phpSuccess   = $utility::checkVerPhp($module);
+    $phpSuccess = $utility::checkVerPhp($module);
 
     // Ensure upload folders exist before the update runs.
     Installer::createUploadFolders(new Configurator(\dirname(__DIR__)));
@@ -81,11 +83,11 @@ function xoops_module_update_quotes(\XoopsModule $module, $previousVersion = nul
     // Add the owner column to existing installs (idempotent — safe to re-run).
     $db = \XoopsDatabaseFactory::getDatabaseConnection();
     $quoteTable = $db->prefix('quotes_quote');
-    if (!\XoopsModules\Mtools\Common\Db::fieldExists($db, 'uid', $quoteTable)) {
+    if (! \XoopsModules\Mtools\Common\Db::fieldExists($db, 'uid', $quoteTable)) {
         $db->exec("ALTER TABLE `{$quoteTable}` ADD COLUMN `uid` INT UNSIGNED NOT NULL DEFAULT 0 AFTER `author_id`, ADD KEY `idx_uid` (`uid`)");
     }
     $authorTable = $db->prefix('quotes_author');
-    if (!\XoopsModules\Mtools\Common\Db::fieldExists($db, 'uid', $authorTable)) {
+    if (! \XoopsModules\Mtools\Common\Db::fieldExists($db, 'uid', $authorTable)) {
         $db->exec("ALTER TABLE `{$authorTable}` ADD COLUMN `uid` INT UNSIGNED NOT NULL DEFAULT 0 AFTER `photo`, ADD KEY `idx_uid` (`uid`)");
     }
 

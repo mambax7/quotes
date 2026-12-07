@@ -121,7 +121,11 @@ namespace {
     {
         public function __construct(?XoopsDatabase $db = null, string $table = '', string $className = '', string $keyName = '', string $identifierName = '') {}
 
-        public function create(bool $isNew = true): XoopsObject {}
+        /**
+         * @param  bool $isNew
+         * @return XoopsObject
+         */
+        public function create($isNew = true) {}
 
         public function get(mixed $id, mixed $fields = null): ?XoopsObject {}
 
@@ -175,6 +179,21 @@ namespace {
     {
         public static function getByDirname(string $dirname): mixed {}
     }
+
+    class XoopsPreloadItem {}
+
+    class XoopsForm
+    {
+        public function __construct(string $title = '', string $name = '', string $action = '', string $method = 'post', bool $addtoken = false, string $summary = '') {}
+
+        public function addElement(mixed $formElement, bool $required = false): void {}
+    }
+
+    class XoopsThemeForm extends XoopsForm {}
+}
+
+namespace XoopsModules\Mtools\Common {
+    class SysUtility {}
 }
 
 namespace Xmf\Module {

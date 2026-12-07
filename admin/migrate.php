@@ -1,4 +1,6 @@
-<?php declare(strict_types=1);
+<?php
+
+declare(strict_types=1);
 
 /*
  You may not change or alter any portion of this comment or credits
@@ -51,16 +53,15 @@ echo <<<EOF
 /** @var Mtools\Common\Configurator $configurator */
 $configurator = Mtools\Common\Configurator::forModule($helper);
 
-/** @var Mtools\Common\Migrate $migrator */
 $migrator = new Mtools\Common\Migrate($configurator);
 
-$op        = Request::getCmd('op', 'show', 'REQUEST');
-$opShow    = Request::getCmd('show', '', 'POST');
+$op = Request::getCmd('op', 'show', 'REQUEST');
+$opShow = Request::getCmd('show', '', 'POST');
 $opMigrate = Request::getCmd('migrate', '', 'POST');
-$opSchema  = Request::getCmd('schema', '', 'POST');
-$op        = !empty($opShow) ? 'show' : $op;
-$op        = !empty($opMigrate) ? 'migrate' : $op;
-$op        = !empty($opSchema) ? 'schema' : $op;
+$opSchema = Request::getCmd('schema', '', 'POST');
+$op = ! empty($opShow) ? 'show' : $op;
+$op = ! empty($opMigrate) ? 'migrate' : $op;
+$op = ! empty($opSchema) ? 'schema' : $op;
 
 $message = '';
 
@@ -68,23 +69,26 @@ switch ($op) {
     case 'show':
     default:
         $queue = $migrator->getSynchronizeDDL();
-        if (!empty($queue)) {
+        if (! empty($queue)) {
             echo "<pre>\n";
             foreach ($queue as $line) {
                 echo $line . ";\n";
             }
             echo "</pre>\n";
         }
+
         break;
     case 'migrate':
-        if (!$GLOBALS['xoopsSecurity']->check()) {
+        if (! $GLOBALS['xoopsSecurity']->check()) {
             redirect_header('migrate.php', 3, implode(',', $GLOBALS['xoopsSecurity']->getErrors()));
         }
         $migrator->synchronizeSchema();
         $message = constant('_CO_QUOTES_MIGRATE_OK');
+
         break;
     case 'schema':
         xoops_confirm(['op' => 'confirmwrite'], 'migrate.php', constant('_CO_QUOTES_MIGRATE_WARNING'), constant('_CO_QUOTES_CONFIRM'));
+
         break;
     case 'confirmwrite':
         if ($GLOBALS['xoopsSecurity']->check()) {
@@ -92,6 +96,7 @@ switch ($op) {
 
             $message = constant('_CO_QUOTES_MIGRATE_SCHEMA_OK');
         }
+
         break;
 }
 

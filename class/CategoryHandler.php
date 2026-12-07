@@ -1,4 +1,6 @@
-<?php declare(strict_types=1);
+<?php
+
+declare(strict_types=1);
 
 namespace XoopsModules\Quotes;
 
@@ -50,7 +52,7 @@ class CategoryHandler extends \XoopsPersistableObjectHandler
     #[\Override]
     public function create($isNew = true)
     {
-        $obj         = parent::create($isNew);
+        $obj = parent::create($isNew);
         $obj->helper = $this->helper;
 
         return $obj;
@@ -69,9 +71,9 @@ class CategoryHandler extends \XoopsPersistableObjectHandler
      */
     public function saveFromRequest(Helper $helper): array
     {
-        $id     = \Xmf\Request::getInt('id', 0, 'POST');
+        $id = \Xmf\Request::getInt('id', 0, 'POST');
         $object = $id > 0 ? $this->get($id) : $this->create();
-        if (!\is_object($object)) {
+        if (! \is_object($object)) {
             $object = $this->create();
         }
 
@@ -81,7 +83,7 @@ class CategoryHandler extends \XoopsPersistableObjectHandler
 
         require_once \XOOPS_ROOT_PATH . '/class/uploader.php';
         $uploadDir = \Xoops\Helpers\Service\Path::moduleUpload('quotes', 'category') . '/';
-        $uploader  = new \XoopsMediaUploader(
+        $uploader = new \XoopsMediaUploader(
             $uploadDir,
             $helper->getConfig('mimetypes'),
             $helper->getConfig('maxsize'),
@@ -89,12 +91,12 @@ class CategoryHandler extends \XoopsPersistableObjectHandler
             null
         );
         $uploadFields = \Xmf\Request::getArray('xoops_upload_file', [], 'POST');
-        $uploadField  = (string)($uploadFields[0] ?? '');
+        $uploadField = (string) ($uploadFields[0] ?? '');
         if ('' !== $uploadField && $uploader->fetchMedia($uploadField)) {
             $uploader->setPrefix('image_');
             $uploader->fetchMedia($uploadField);
-            if (!$uploader->upload()) {
-                return ['ok' => false, 'object' => $object, 'errors' => \implode(' ', (array)$uploader->getErrors(false))];
+            if (! $uploader->upload()) {
+                return ['ok' => false, 'object' => $object, 'errors' => \implode(' ', (array) $uploader->getErrors(false))];
             }
             $object->setVar('image', $uploader->getSavedFileName());
         } else {
@@ -105,7 +107,7 @@ class CategoryHandler extends \XoopsPersistableObjectHandler
         $object->setVar('color', \Xmf\Request::getString('color', '', 'POST'));
         $object->setVar('online', ((1 === \Xmf\Request::getInt('online', 0, 'POST')) ? '1' : '0'));
 
-        $ok = (bool)$this->insert($object);
+        $ok = (bool) $this->insert($object);
 
         return ['ok' => $ok, 'object' => $object, 'errors' => $ok ? '' : $object->getHtmlErrors()];
     }

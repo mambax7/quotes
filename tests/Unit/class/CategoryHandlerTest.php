@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Tests\Unit\XoopsModules\Quotes;
 
 use Mockery;
@@ -16,6 +18,8 @@ use XoopsModules\Quotes\Helper;
  */
 final class CategoryHandlerTest extends TestCase
 {
+    use \RequiresXoops;
+
     private CategoryHandler $categoryHandler;
 
     private XoopsDatabase|Mock $db;
@@ -28,6 +32,8 @@ final class CategoryHandlerTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+
+        $this->requiresXoops();
 
         $this->db = Mockery::mock(XoopsDatabase::class);
         $this->helper = Mockery::mock(Helper::class);

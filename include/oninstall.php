@@ -1,4 +1,6 @@
-<?php declare(strict_types=1);
+<?php
+
+declare(strict_types=1);
 
 /*
  You may not change or alter any portion of this comment or credits
@@ -26,7 +28,7 @@ use XoopsModules\Quotes\Utility;
 
 /** @var Helper $helper */
 /** @var Utility $utility */
-require \dirname(__DIR__) . '/bootstrap.php';
+require __DIR__ . '/../bootstrap.php';
 
 /**
  * Prepares system prior to attempting to install module
@@ -34,7 +36,7 @@ require \dirname(__DIR__) . '/bootstrap.php';
  *
  * @return bool true if ready to install, false if not
  */
-function xoops_module_pre_install_quotes(\XoopsModule $module)
+function xoops_module_pre_install_quotes(\XoopsModule $module): bool
 {
     $mtoolsDependencyError = quotes_mtools_dependency_error();
     if ('' !== $mtoolsDependencyError) {
@@ -46,7 +48,7 @@ function xoops_module_pre_install_quotes(\XoopsModule $module)
     $utility = new Utility();
 
     //check for minimum XOOPS and PHP versions
-    if (!$utility::checkVerXoops($module) || !$utility::checkVerPhp($module)) {
+    if (! $utility::checkVerXoops($module) || ! $utility::checkVerPhp($module)) {
         return false;
     }
 
@@ -64,7 +66,7 @@ function xoops_module_pre_install_quotes(\XoopsModule $module)
  *
  * @return bool true if installation successful, false if not
  */
-function xoops_module_install_quotes(\XoopsModule $module)
+function xoops_module_install_quotes(\XoopsModule $module): bool
 {
     $mtoolsDependencyError = quotes_mtools_dependency_error();
     if ('' !== $mtoolsDependencyError) {
@@ -74,7 +76,7 @@ function xoops_module_install_quotes(\XoopsModule $module)
     }
 
     $moduleDirName = \basename(\dirname(__DIR__));
-    $helper        = Helper::getInstance();
+    $helper = Helper::getInstance();
 
     // Load language files
     $helper->loadLanguage('admin');

@@ -1,4 +1,6 @@
-<?php declare(strict_types=1);
+<?php
+
+declare(strict_types=1);
 
 namespace XoopsModules\Quotes;
 
@@ -31,16 +33,10 @@ use XoopsModules\Quotes;
  */
 class Category extends \XoopsObject
 {
-    private $id;
-    private $pid;
-    private $title;
-    private $description;
-    private $image;
-    private $weight;
-    private $color;
-    private $online;
-
     public $helper;
+    /**
+     * @var \Xmf\Module\Helper\Permission
+     */
     public $permHelper;
 
     /**
@@ -70,9 +66,7 @@ class Category extends \XoopsObject
      */
     public function getForm()
     {
-        $form = new Form\CategoryForm($this);
-
-        return $form;
+        return new Form\CategoryForm($this);
     }
 
     /**

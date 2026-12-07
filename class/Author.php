@@ -1,4 +1,6 @@
-<?php declare(strict_types=1);
+<?php
+
+declare(strict_types=1);
 
 namespace XoopsModules\Quotes;
 
@@ -31,15 +33,10 @@ use XoopsModules\Quotes;
  */
 class Author extends \XoopsObject
 {
-    private $id;
-    private $name;
-    private $country;
-    private $bio;
-    private $photo;
-    private $created;
-    private $updated;
-
     public $helper;
+    /**
+     * @var \Xmf\Module\Helper\Permission
+     */
     public $permHelper;
 
     /**
@@ -63,14 +60,10 @@ class Author extends \XoopsObject
 
     /**
      * Get form
-     *
-     * @return Quotes\Form\AuthorForm
      */
     public function getForm(): Form\AuthorForm
     {
-        $form = new Form\AuthorForm($this);
-
-        return $form;
+        return new Form\AuthorForm($this);
     }
 
     public function getGroupsRead(): ?array

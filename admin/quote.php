@@ -1,4 +1,6 @@
-<?php declare(strict_types=1);
+<?php
+
+declare(strict_types=1);
 
 /*
  You may not change or alter any portion of this comment or credits
@@ -32,16 +34,16 @@ require_once __DIR__ . '/admin_header.php';
 xoops_cp_header();
 
 //It recovered the value of argument op in URL$
-$op    = Request::getString('op', 'list', 'REQUEST');
+$op = Request::getString('op', 'list', 'REQUEST');
 $order = \strtolower(Request::getString('order', 'desc', 'GET'));
 $order = \in_array($order, ['asc', 'desc'], true) ? $order : 'desc';
-$sort  = Request::getString('sort', 'id', 'GET');
-$sort  = \in_array($sort, ['id', 'cid', 'author_id', 'quote', 'online', 'created', 'updated'], true) ? $sort : 'id';
+$sort = Request::getString('sort', 'id', 'GET');
+$sort = \in_array($sort, ['id', 'cid', 'author_id', 'quote', 'online', 'created', 'updated'], true) ? $sort : 'id';
 
 $adminObject->displayNavigation(basename(__FILE__));
 $permHelper = new Permission();
-$uploadDir  = \Xoops\Helpers\Service\Path::moduleUpload('quotes', 'quote') . '/';
-$uploadUrl  = \Xoops\Helpers\Service\Url::moduleUpload('quotes', 'quote') . '/';
+$uploadDir = \Xoops\Helpers\Service\Path::moduleUpload('quotes', 'quote') . '/';
+$uploadUrl = \Xoops\Helpers\Service\Url::moduleUpload('quotes', 'quote') . '/';
 
 switch ($op) {
     case 'new':
@@ -49,11 +51,12 @@ switch ($op) {
         $adminObject->displayButton('left');
 
         $quoteObject = $quoteHandler->create();
-        $form        = $quoteObject->getForm();
+        $form = $quoteObject->getForm();
         $form->display();
+
         break;
     case 'save':
-        if (!$GLOBALS['xoopsSecurity']->check()) {
+        if (! $GLOBALS['xoopsSecurity']->check()) {
             redirect_header('quote.php', 3, implode(',', $GLOBALS['xoopsSecurity']->getErrors()));
         }
         // Shared hydrate/insert logic (also used by the frontend save handler).
@@ -65,22 +68,24 @@ switch ($op) {
         echo $result['errors'];
         $form = $result['object']->getForm();
         $form->display();
+
         break;
     case 'edit':
         $adminObject->addItemButton(_AM_QUOTES_ADD_QUOTE, 'quote.php?op=new', 'add');
         $adminObject->addItemButton(_AM_QUOTES_QUOTE_LIST, 'quote.php', 'list');
         $adminObject->displayButton('left');
         $quoteObject = $quoteHandler->get(Request::getInt('id', 0, 'GET'));
-        $form        = $quoteObject->getForm();
+        $form = $quoteObject->getForm();
         $form->display();
+
         break;
     case 'delete':
-        $selectedIds = \array_filter(\array_map('intval', Request::getArray('quote_id', [], 'POST')));
-        $postedIds   = \array_filter(\array_map('intval', \explode(',', Request::getString('ids', '', 'POST'))));
-        $deleteIds   = $postedIds ?: $selectedIds;
+        $selectedIds = \array_filter(\array_map(intval(...), Request::getArray('quote_id', [], 'POST')));
+        $postedIds = \array_filter(\array_map(intval(...), \explode(',', Request::getString('ids', '', 'POST'))));
+        $deleteIds = $postedIds ?: $selectedIds;
 
         if (1 === Request::getInt('ok', 0, 'POST')) {
-            if (!$GLOBALS['xoopsSecurity']->check()) {
+            if (! $GLOBALS['xoopsSecurity']->check()) {
                 redirect_header('quote.php', 3, implode(', ', $GLOBALS['xoopsSecurity']->getErrors()));
             }
             if ([] === $deleteIds) {
@@ -101,19 +106,21 @@ switch ($op) {
         } else {
             if ([] !== $deleteIds) {
                 xoops_confirm(['ok' => 1, 'ids' => \implode(',', $deleteIds), 'op' => 'delete'], Request::getUrl('REQUEST_URI', '', 'SERVER'), sprintf(_AM_QUOTES_FORMSUREDEL, \implode(', ', $deleteIds)));
+
                 break;
             }
             $quoteObject = $quoteHandler->get(Request::getInt('id', 0, 'GET'));
-            if (!\is_object($quoteObject)) {
+            if (! \is_object($quoteObject)) {
                 redirect_header('quote.php', 3, _ERRORS);
             }
             xoops_confirm(['ok' => 1, 'id' => Request::getInt('id', 0, 'GET'), 'op' => 'delete'], Request::getUrl('REQUEST_URI', '', 'SERVER'), sprintf(_AM_QUOTES_FORMSUREDEL, $quoteObject->getVar('quote')));
         }
+
         break;
     case 'clone':
         // State-changing action: require a POST confirmation with a valid CSRF token.
         if (1 === Request::getInt('ok', 0, 'POST')) {
-            if (!$GLOBALS['xoopsSecurity']->check()) {
+            if (! $GLOBALS['xoopsSecurity']->check()) {
                 redirect_header('quote.php', 3, implode(', ', $GLOBALS['xoopsSecurity']->getErrors()));
             }
             $id_field = Request::getInt('id', 0, 'POST');
@@ -132,7 +139,7 @@ switch ($op) {
     default:
         $adminObject->addItemButton(_AM_QUOTES_ADD_QUOTE, 'quote.php?op=new', 'add');
         $adminObject->displayButton('left');
-        $start                = Request::getInt('start', 0, 'GET');
+        $start = Request::getInt('start', 0, 'GET');
         $quotePaginationLimit = $helper->getConfig('userpager');
 
         $criteria = new \CriteriaCompo();
@@ -140,7 +147,7 @@ switch ($op) {
         $criteria->setOrder('ASC');
         $criteria->setLimit($quotePaginationLimit);
         $criteria->setStart($start);
-        $quoteTempRows  = $quoteHandler->getCount();
+        $quoteTempRows = $quoteHandler->getCount();
         $quoteTempArray = $quoteHandler->getAll($criteria);
         /*
         //
@@ -178,7 +185,7 @@ switch ($op) {
         $criteria->setLimit($quotePaginationLimit);
         $criteria->setStart($start);
 
-        $quoteCount     = $quoteHandler->getCount($criteria);
+        $quoteCount = $quoteHandler->getCount($criteria);
         $quoteTempArray = $quoteHandler->getAll($criteria);
 
         //    for ($i = 0; $i < $fieldsCount; ++$i) {
@@ -204,7 +211,7 @@ switch ($op) {
                 $quoteArray['online'] = $quoteTempArray[$i]->getVar('online');
 
                 $GLOBALS['xoopsTpl']->assign('selectorsubmitter', _AM_QUOTES_SUBMITTER);
-                $quoteArray['submitter'] = quotes_admin_uname((int)$quoteTempArray[$i]->getVar('uid'));
+                $quoteArray['submitter'] = quotes_admin_uname((int) $quoteTempArray[$i]->getVar('uid'));
 
                 $selectorcreated = $utility::selectSorting(_AM_QUOTES_QUOTE_CREATED, 'created', $helper);
                 $GLOBALS['xoopsTpl']->assign('selectorcreated', $selectorcreated);
@@ -212,8 +219,8 @@ switch ($op) {
 
                 $selectorupdated = $utility::selectSorting(_AM_QUOTES_QUOTE_UPDATED, 'updated', $helper);
                 $GLOBALS['xoopsTpl']->assign('selectorupdated', $selectorupdated);
-                $quoteArray['updated']     = formatTimestamp($quoteTempArray[$i]->getVar('updated'), 's');
-                $quoteId                    = (int)$quoteArray['id'];
+                $quoteArray['updated'] = formatTimestamp($quoteTempArray[$i]->getVar('updated'), 's');
+                $quoteId = (int) $quoteArray['id'];
                 $quoteArray['edit_delete'] = "<a href='quote.php?op=edit&amp;id={$quoteId}'><img src='{$pathIcon16}/edit.png' alt='" . _EDIT . "' title='" . _EDIT . "'></a>
                <a href='quote.php?op=delete&amp;id={$quoteId}'><img src='{$pathIcon16}/delete.png' alt='" . _DELETE . "' title='" . _DELETE . "'></a>
                <a href='quote.php?op=clone&amp;id={$quoteId}'><img src='{$pathIcon16}/editcopy.png' alt='" . _CLONE . "' title='" . _CLONE . "'></a>";

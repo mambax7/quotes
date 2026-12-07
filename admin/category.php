@@ -1,4 +1,6 @@
-<?php declare(strict_types=1);
+<?php
+
+declare(strict_types=1);
 
 /*
  You may not change or alter any portion of this comment or credits
@@ -25,16 +27,16 @@ use Xmf\Request;
 require_once __DIR__ . '/admin_header.php';
 xoops_cp_header();
 //It recovered the value of argument op in URL$
-$op    = Request::getString('op', 'list', 'REQUEST');
+$op = Request::getString('op', 'list', 'REQUEST');
 $order = \strtolower(Request::getString('order', 'desc', 'GET'));
 $order = \in_array($order, ['asc', 'desc'], true) ? $order : 'desc';
-$sort  = Request::getString('sort', 'id', 'GET');
-$sort  = \in_array($sort, ['id', 'pid', 'title', 'weight', 'color', 'online'], true) ? $sort : 'id';
+$sort = Request::getString('sort', 'id', 'GET');
+$sort = \in_array($sort, ['id', 'pid', 'title', 'weight', 'color', 'online'], true) ? $sort : 'id';
 
 $adminObject->displayNavigation(basename(__FILE__));
 $permHelper = new Permission();
-$uploadDir  = \Xoops\Helpers\Service\Path::moduleUpload('quotes', 'category') . '/';
-$uploadUrl  = \Xoops\Helpers\Service\Url::moduleUpload('quotes', 'category') . '/';
+$uploadDir = \Xoops\Helpers\Service\Path::moduleUpload('quotes', 'category') . '/';
+$uploadUrl = \Xoops\Helpers\Service\Url::moduleUpload('quotes', 'category') . '/';
 
 switch ($op) {
     case 'new':
@@ -42,15 +44,16 @@ switch ($op) {
         $adminObject->displayButton('left');
 
         $categoryObject = $categoryHandler->create();
-        $form           = $categoryObject->getForm();
+        $form = $categoryObject->getForm();
         $form->display();
+
         break;
     case 'save':
-        if (!$GLOBALS['xoopsSecurity']->check()) {
+        if (! $GLOBALS['xoopsSecurity']->check()) {
             redirect_header('category.php', 3, implode(',', $GLOBALS['xoopsSecurity']->getErrors()));
         }
         // Shared hydrate/upload/insert logic (also used by the frontend save handler).
-        $result         = $categoryHandler->saveFromRequest($helper);
+        $result = $categoryHandler->saveFromRequest($helper);
         $categoryObject = $result['object'];
         //Permissions
         //===============================================================
@@ -58,7 +61,7 @@ switch ($op) {
         $mid = $GLOBALS['xoopsModule']->mid();
         /** @var \XoopsGroupPermHandler $grouppermHandler */
         $grouppermHandler = xoops_getHandler('groupperm');
-        $id               = Request::getInt('id', 0, 'POST');
+        $id = Request::getInt('id', 0, 'POST');
 
         /**
          * @param $myArray
@@ -72,7 +75,7 @@ switch ($op) {
         {
             $permissionArray = $myArray;
             if ($id > 0) {
-                $sql = 'DELETE FROM `' . $GLOBALS['xoopsDB']->prefix('group_permission') . '` WHERE `gperm_name` = ' . $GLOBALS['xoopsDB']->quote((string)$permissionName) . ' AND `gperm_itemid`= ' . (int)$id;
+                $sql = 'DELETE FROM `' . $GLOBALS['xoopsDB']->prefix('group_permission') . '` WHERE `gperm_name` = ' . $GLOBALS['xoopsDB']->quote((string) $permissionName) . ' AND `gperm_itemid`= ' . (int) $id;
                 $GLOBALS['xoopsDB']->exec($sql);
             }
             //admin
@@ -85,7 +88,7 @@ switch ($op) {
             unset($gperm);
             //non-Admin groups
             if (is_array($permissionArray)) {
-                foreach ($permissionArray as $key => $cat_groupperm) {
+                foreach ($permissionArray as $cat_groupperm) {
                     if ($cat_groupperm > 0) {
                         $gperm = $grouppermHandler->create();
                         $gperm->setVar('gperm_groupid', $cat_groupperm);
@@ -108,25 +111,25 @@ switch ($op) {
         }
 
         //setPermissions for View items
-        $permissionGroup   = 'groupsRead';
-        $permissionName    = 'quotes_view';
-        $permissionArray   = Request::getArray($permissionGroup, [], 'POST');
+        $permissionGroup = 'groupsRead';
+        $permissionName = 'quotes_view';
+        $permissionArray = Request::getArray($permissionGroup, [], 'POST');
         $permissionArray[] = XOOPS_GROUP_ADMIN;
         //setPermissions($permissionArray, $permissionGroup, $id, $grouppermHandler, $permissionName, $mid);
         $permHelper->savePermissionForItem($permissionName, $id, $permissionArray);
 
         //setPermissions for Submit items
-        $permissionGroup   = 'groupsSubmit';
-        $permissionName    = 'quotes_submit';
-        $permissionArray   = Request::getArray($permissionGroup, [], 'POST');
+        $permissionGroup = 'groupsSubmit';
+        $permissionName = 'quotes_submit';
+        $permissionArray = Request::getArray($permissionGroup, [], 'POST');
         $permissionArray[] = XOOPS_GROUP_ADMIN;
         //setPermissions($permissionArray, $permissionGroup, $id, $grouppermHandler, $permissionName, $mid);
         $permHelper->savePermissionForItem($permissionName, $id, $permissionArray);
 
         //setPermissions for Approve items
-        $permissionGroup   = 'groupsModeration';
-        $permissionName    = 'quotes_approve';
-        $permissionArray   = Request::getArray($permissionGroup, [], 'POST');
+        $permissionGroup = 'groupsModeration';
+        $permissionName = 'quotes_approve';
+        $permissionArray = Request::getArray($permissionGroup, [], 'POST');
         $permissionArray[] = XOOPS_GROUP_ADMIN;
         //setPermissions($permissionArray, $permissionGroup, $id, $grouppermHandler, $permissionName, $mid);
         $permHelper->savePermissionForItem($permissionName, $id, $permissionArray);
@@ -178,22 +181,24 @@ switch ($op) {
         echo $result['errors'];
         $form = $result['object']->getForm();
         $form->display();
+
         break;
     case 'edit':
         $adminObject->addItemButton(_AM_QUOTES_ADD_CATEGORY, 'category.php?op=new', 'add');
         $adminObject->addItemButton(_AM_QUOTES_CATEGORY_LIST, 'category.php', 'list');
         $adminObject->displayButton('left');
         $categoryObject = $categoryHandler->get(Request::getInt('id', 0, 'GET'));
-        $form           = $categoryObject->getForm();
+        $form = $categoryObject->getForm();
         $form->display();
+
         break;
     case 'delete':
-        $selectedIds = \array_filter(\array_map('intval', Request::getArray('category_id', [], 'POST')));
-        $postedIds   = \array_filter(\array_map('intval', \explode(',', Request::getString('ids', '', 'POST'))));
-        $deleteIds   = $postedIds ?: $selectedIds;
+        $selectedIds = \array_filter(\array_map(intval(...), Request::getArray('category_id', [], 'POST')));
+        $postedIds = \array_filter(\array_map(intval(...), \explode(',', Request::getString('ids', '', 'POST'))));
+        $deleteIds = $postedIds ?: $selectedIds;
 
         if (1 === Request::getInt('ok', 0, 'POST')) {
-            if (!$GLOBALS['xoopsSecurity']->check()) {
+            if (! $GLOBALS['xoopsSecurity']->check()) {
                 redirect_header('category.php', 3, implode(', ', $GLOBALS['xoopsSecurity']->getErrors()));
             }
             if ([] === $deleteIds) {
@@ -214,19 +219,21 @@ switch ($op) {
         } else {
             if ([] !== $deleteIds) {
                 xoops_confirm(['ok' => 1, 'ids' => \implode(',', $deleteIds), 'op' => 'delete'], Request::getUrl('REQUEST_URI', '', 'SERVER'), sprintf(_AM_QUOTES_FORMSUREDEL, \implode(', ', $deleteIds)));
+
                 break;
             }
             $categoryObject = $categoryHandler->get(Request::getInt('id', 0, 'GET'));
-            if (!\is_object($categoryObject)) {
+            if (! \is_object($categoryObject)) {
                 redirect_header('category.php', 3, _ERRORS);
             }
             xoops_confirm(['ok' => 1, 'id' => Request::getInt('id', 0, 'GET'), 'op' => 'delete'], Request::getUrl('REQUEST_URI', '', 'SERVER'), sprintf(_AM_QUOTES_FORMSUREDEL, $categoryObject->getVar('title')));
         }
+
         break;
     case 'clone':
         // State-changing action: require a POST confirmation with a valid CSRF token.
         if (1 === Request::getInt('ok', 0, 'POST')) {
-            if (!$GLOBALS['xoopsSecurity']->check()) {
+            if (! $GLOBALS['xoopsSecurity']->check()) {
                 redirect_header('category.php', 3, implode(', ', $GLOBALS['xoopsSecurity']->getErrors()));
             }
             $id_field = Request::getInt('id', 0, 'POST');
@@ -245,7 +252,7 @@ switch ($op) {
     default:
         $adminObject->addItemButton(_AM_QUOTES_ADD_CATEGORY, 'category.php?op=new', 'add');
         $adminObject->displayButton('left');
-        $start                   = Request::getInt('start', 0, 'GET');
+        $start = Request::getInt('start', 0, 'GET');
         $categoryPaginationLimit = $helper->getConfig('userpager');
 
         $criteria = new \CriteriaCompo();
@@ -253,7 +260,7 @@ switch ($op) {
         $criteria->setOrder('ASC');
         $criteria->setLimit($categoryPaginationLimit);
         $criteria->setStart($start);
-        $categoryTempRows  = $categoryHandler->getCount();
+        $categoryTempRows = $categoryHandler->getCount();
         $categoryTempArray = $categoryHandler->getAll($criteria);
         /*
         //
@@ -291,7 +298,7 @@ switch ($op) {
         $criteria->setLimit($categoryPaginationLimit);
         $criteria->setStart($start);
 
-        $categoryCount     = $categoryHandler->getCount($criteria);
+        $categoryCount = $categoryHandler->getCount($criteria);
         $categoryTempArray = $categoryHandler->getAll($criteria);
 
         //    for ($i = 0; $i < $fieldsCount; ++$i) {
@@ -314,7 +321,7 @@ switch ($op) {
                 $categoryArray['description'] = $utility::truncateHtml($categoryArray['description'], $helper->getConfig('truncatelength'));
 
                 $GLOBALS['xoopsTpl']->assign('selectorimage', _AM_QUOTES_CATEGORY_IMAGE);
-                $categoryImage          = (string)$categoryTempArray[$i]->getVar('image');
+                $categoryImage = (string) $categoryTempArray[$i]->getVar('image');
                 $categoryArray['image'] = '' !== $categoryImage ? "<img src='" . $uploadUrl . \Xoops\Helpers\Utility\HtmlBuilder::escape($categoryImage) . "' alt='' style='max-width:100px'>" : '';
 
                 $selectorweight = $utility::selectSorting(_AM_QUOTES_CATEGORY_WEIGHT, 'weight', $helper);
@@ -327,8 +334,8 @@ switch ($op) {
 
                 $selectoronline = $utility::selectSorting(_AM_QUOTES_CATEGORY_ONLINE, 'online', $helper);
                 $GLOBALS['xoopsTpl']->assign('selectoronline', $selectoronline);
-                $categoryArray['online']      = $categoryTempArray[$i]->getVar('online');
-                $categoryId                    = (int)$categoryArray['id'];
+                $categoryArray['online'] = $categoryTempArray[$i]->getVar('online');
+                $categoryId = (int) $categoryArray['id'];
                 $categoryArray['edit_delete'] = "<a href='category.php?op=edit&amp;id={$categoryId}'><img src='{$pathIcon16}/edit.png' alt='" . _EDIT . "' title='" . _EDIT . "'></a>
                <a href='category.php?op=delete&amp;id={$categoryId}'><img src='{$pathIcon16}/delete.png' alt='" . _DELETE . "' title='" . _DELETE . "'></a>
                <a href='category.php?op=clone&amp;id={$categoryId}'><img src='{$pathIcon16}/editcopy.png' alt='" . _CLONE . "' title='" . _CLONE . "'></a>";

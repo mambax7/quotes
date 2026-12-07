@@ -1,4 +1,6 @@
-<?php declare(strict_types=1);
+<?php
+
+declare(strict_types=1);
 
 namespace XoopsModules\Quotes\Form;
 
@@ -47,7 +49,7 @@ class CategoryForm extends \XoopsThemeForm
      */
     public function __construct($target)
     {
-        $this->helper       = $target->helper;
+        $this->helper = $target->helper;
         $this->targetObject = $target;
 
         $title = $this->targetObject->isNew() ? \_AM_QUOTES_CATEGORY_ADD : \_AM_QUOTES_CATEGORY_EDIT;
@@ -69,9 +71,9 @@ class CategoryForm extends \XoopsThemeForm
         /** @var \XoopsPersistableObjectHandler $categoryHandler */
         $categoryHandler = $this->helper->getHandler('Category');
 
-        $criteria      = new \CriteriaCompo();
+        $criteria = new \CriteriaCompo();
         $categoryArray = $categoryHandler->getObjects($criteria);
-        if (!empty($categoryArray)) {
+        if (! empty($categoryArray)) {
             $categoryTree = new \XoopsObjectTree($categoryArray, 'id', 'pid');
 
             // if (Quotes\Utility::checkVerXoops($GLOBALS['xoopsModule'], '2.5.9')) {
@@ -86,12 +88,12 @@ class CategoryForm extends \XoopsThemeForm
         $this->addElement(new \XoopsFormText(\_AM_QUOTES_CATEGORY_TITLE, 'title', 50, 255, $this->targetObject->getVar('title')), false);
         // Description
         if (\class_exists('XoopsFormEditor')) {
-            $editorOptions           = [];
-            $editorOptions['name']   = 'description';
-            $editorOptions['value']  = $this->targetObject->getVar('description', 'e');
-            $editorOptions['rows']   = 5;
-            $editorOptions['cols']   = 40;
-            $editorOptions['width']  = '100%';
+            $editorOptions = [];
+            $editorOptions['name'] = 'description';
+            $editorOptions['value'] = $this->targetObject->getVar('description', 'e');
+            $editorOptions['rows'] = 5;
+            $editorOptions['cols'] = 40;
+            $editorOptions['width'] = '100%';
             $editorOptions['height'] = '400px';
             //$editorOptions['editor'] = xoops_getModuleOption('quotes_editor', 'quotes');
             //$this->addElement( new \XoopsFormEditor(_AM_QUOTES_CATEGORY_DESCRIPTION, 'description', $editorOptions), false  );
@@ -107,11 +109,11 @@ class CategoryForm extends \XoopsThemeForm
         // Image
         $image = $this->targetObject->getVar('image') ?: 'blank.png';
 
-        $uploadDir   = '/uploads/quotes/category/';
-        $imgtray     = new \XoopsFormElementTray(\_AM_QUOTES_CATEGORY_IMAGE, '<br>');
-        $imgpath     = \sprintf(\_AM_QUOTES_FORMIMAGE_PATH, $uploadDir);
+        $uploadDir = '/uploads/quotes/category/';
+        $imgtray = new \XoopsFormElementTray(\_AM_QUOTES_CATEGORY_IMAGE, '<br>');
+        $imgpath = \sprintf(\_AM_QUOTES_FORMIMAGE_PATH, $uploadDir);
         $imageselect = new \XoopsFormSelect($imgpath, 'image', $image);
-        $imageArray  = \XoopsLists::getImgListAsArray(XOOPS_ROOT_PATH . $uploadDir);
+        $imageArray = \XoopsLists::getImgListAsArray(XOOPS_ROOT_PATH . $uploadDir);
         foreach ($imageArray as $image) {
             $imageselect->addOption($image, $image);
         }
@@ -128,7 +130,7 @@ class CategoryForm extends \XoopsThemeForm
         // Color
         $this->addElement(new \XoopsFormColorPicker(\_AM_QUOTES_CATEGORY_COLOR, 'color', $this->targetObject->getVar('color')), false);
         // Online
-        $online       = $this->targetObject->isNew() ? 0 : $this->targetObject->getVar('online');
+        $online = $this->targetObject->isNew() ? 0 : $this->targetObject->getVar('online');
         $check_online = new \XoopsFormCheckBox(\_AM_QUOTES_CATEGORY_ONLINE, 'online', $online);
         $check_online->addOption(1, ' ');
         $this->addElement($check_online);
@@ -136,21 +138,21 @@ class CategoryForm extends \XoopsThemeForm
         //permissions
         /** @var \XoopsMemberHandler $memberHandler */
         $memberHandler = xoops_getHandler('member');
-        $groupList     = $memberHandler->getGroupList();
+        $groupList = $memberHandler->getGroupList();
         /** @var \XoopsGroupPermHandler $grouppermHandler */
         $grouppermHandler = xoops_getHandler('groupperm');
         //$fullList = array_keys ($groupList);
 
         //========================================================================
 
-        $mid            = $GLOBALS['xoopsModule']->mid();
-        $groupIdAdmin   = 0;
+        $mid = $GLOBALS['xoopsModule']->mid();
+        $groupIdAdmin = 0;
         $groupNameAdmin = '';
 
         // create admin checkbox
         foreach ($groupList as $groupId => $groupName) {
             if (XOOPS_GROUP_ADMIN == $groupId) {
-                $groupIdAdmin   = $groupId;
+                $groupIdAdmin = $groupId;
                 $groupNameAdmin = $groupName;
             }
         }
@@ -161,7 +163,7 @@ class CategoryForm extends \XoopsThemeForm
 
         // ********************************************************
         // permission view items
-        $cat_gperms_read     = $grouppermHandler->getGroupIds('quotes_view', $this->targetObject->getVar('id'), $mid);
+        $cat_gperms_read = $grouppermHandler->getGroupIds('quotes_view', $this->targetObject->getVar('id'), $mid);
         $arr_cat_gperms_read = $this->targetObject->isNew() ? '0' : $cat_gperms_read;
 
         $permsTray = new \XoopsFormElementTray(\_AM_QUOTES_PERMISSIONS_VIEW, '');
@@ -189,7 +191,7 @@ class CategoryForm extends \XoopsThemeForm
 
         // ********************************************************
         // permission submit item
-        $cat_gperms_create     = $grouppermHandler->getGroupIds('quotes_submit', $this->targetObject->getVar('id'), $mid);
+        $cat_gperms_create = $grouppermHandler->getGroupIds('quotes_submit', $this->targetObject->getVar('id'), $mid);
         $arr_cat_gperms_create = $this->targetObject->isNew() ? '0' : $cat_gperms_create;
 
         $permsTray = new \XoopsFormElementTray(\_AM_QUOTES_PERMISSIONS_SUBMIT, '');
@@ -216,7 +218,7 @@ class CategoryForm extends \XoopsThemeForm
 
         // ********************************************************
         // permission approve items
-        $cat_gperms_admin     = $grouppermHandler->getGroupIds('quotes_approve', $this->targetObject->getVar('id'), $mid);
+        $cat_gperms_admin = $grouppermHandler->getGroupIds('quotes_approve', $this->targetObject->getVar('id'), $mid);
         $arr_cat_gperms_admin = $this->targetObject->isNew() ? '0' : $cat_gperms_admin;
 
         $permsTray = new \XoopsFormElementTray(\_AM_QUOTES_PERMISSIONS_APPROVE, '');

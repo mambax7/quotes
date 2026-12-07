@@ -1,4 +1,6 @@
-<?php declare(strict_types=1);
+<?php
+
+declare(strict_types=1);
 
 /*
  You may not change or alter any portion of this comment or credits
@@ -32,7 +34,7 @@ use XoopsModules\Quotes\Utility;
  *
  * @return bool true if ready to uninstall, false if not
  */
-function xoops_module_pre_uninstall_quotes(\XoopsModule $module)
+function xoops_module_pre_uninstall_quotes(\XoopsModule $module): bool
 {
     // Do some synchronization if needed
     return true;
@@ -46,7 +48,7 @@ function xoops_module_pre_uninstall_quotes(\XoopsModule $module)
  */
 function xoops_module_uninstall_quotes(\XoopsModule $module)
 {
-    require \dirname(__DIR__) . '/bootstrap.php';
+    require __DIR__ . '/../bootstrap.php';
     //$moduleDirName = \basename(\dirname(__DIR__));
     //$moduleDirNameUpper = \mb_strtoupper($moduleDirName);
 

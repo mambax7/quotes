@@ -1,5 +1,4453 @@
-# PHPStan baseline — XOOPS module DevOps baseline.
-# Generated empty; regenerate per-module with: composer analyse:baseline
-# xoops-overlay:profile=core27
 parameters:
-    ignoreErrors: []
+	ignoreErrors:
+		-
+			message: '#^Function xoops_cp_header not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: admin/about.php
+
+		-
+			message: '#^Constant _AM_MODULEADMIN_ADMIN_FOOTER not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/admin_footer.php
+
+		-
+			message: '#^Function xoops_cp_footer not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: admin/admin_footer.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Quotes\\Helper\:\:getConfig\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: admin/admin_header.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Quotes\\Helper\:\:loadLanguage\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: admin/admin_header.php
+
+		-
+			message: '#^Call to an undefined method object\:\:getVar\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: admin/admin_header.php
+
+		-
+			message: '#^Call to method getUser\(\) on an unknown class XoopsMemberHandler\.$#'
+			identifier: class.notFound
+			count: 1
+			path: admin/admin_header.php
+
+		-
+			message: '#^Call to static method getDatabaseConnection\(\) on an unknown class XoopsDatabaseFactory\.$#'
+			identifier: class.notFound
+			count: 1
+			path: admin/admin_header.php
+
+		-
+			message: '#^Call to static method getInstance\(\) on an unknown class MyTextSanitizer\.$#'
+			identifier: class.notFound
+			count: 1
+			path: admin/admin_header.php
+
+		-
+			message: '#^Function redirect_header not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: admin/admin_header.php
+
+		-
+			message: '#^Function xoops_getHandler not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: admin/admin_header.php
+
+		-
+			message: '#^Instantiated class XoopsTpl not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: admin/admin_header.php
+
+		-
+			message: '#^PHPDoc tag @var for variable \$memberHandler contains unknown class XoopsMemberHandler\.$#'
+			identifier: class.notFound
+			count: 1
+			path: admin/admin_header.php
+
+		-
+			message: '#^Call to an undefined method CriteriaCompo\:\:setLimit\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: admin/author.php
+
+		-
+			message: '#^Call to an undefined method CriteriaCompo\:\:setOrder\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: admin/author.php
+
+		-
+			message: '#^Call to an undefined method CriteriaCompo\:\:setSort\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: admin/author.php
+
+		-
+			message: '#^Call to an undefined method CriteriaCompo\:\:setStart\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: admin/author.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Quotes\\Helper\:\:getConfig\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: admin/author.php
+
+		-
+			message: '#^Call to an undefined method XoopsObject\:\:getForm\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: admin/author.php
+
+		-
+			message: '#^Call to an undefined static method XoopsModules\\Quotes\\Utility\:\:cloneRecord\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: admin/author.php
+
+		-
+			message: '#^Call to an undefined static method XoopsModules\\Quotes\\Utility\:\:selectSorting\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 4
+			path: admin/author.php
+
+		-
+			message: '#^Call to an undefined static method XoopsModules\\Quotes\\Utility\:\:truncateHtml\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 2
+			path: admin/author.php
+
+		-
+			message: '#^Call to function array_filter\(\) requires parameter \#2 to be passed to avoid loose comparison semantics\.$#'
+			identifier: arrayFilter.strict
+			count: 2
+			path: admin/author.php
+
+		-
+			message: '#^Call to method renderNav\(\) on an unknown class XoopsPageNav\.$#'
+			identifier: class.notFound
+			count: 2
+			path: admin/author.php
+
+		-
+			message: '#^Call to static method getCountryList\(\) on an unknown class XoopsLists\.$#'
+			identifier: class.notFound
+			count: 1
+			path: admin/author.php
+
+		-
+			message: '#^Cannot call method getForm\(\) on XoopsObject\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: admin/author.php
+
+		-
+			message: '#^Cannot call method getVar\(\) on XoopsObject\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: admin/author.php
+
+		-
+			message: '#^Constant _AM_QUOTES_ADD_AUTHOR not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: admin/author.php
+
+		-
+			message: '#^Constant _AM_QUOTES_AUTHOR_BIO not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/author.php
+
+		-
+			message: '#^Constant _AM_QUOTES_AUTHOR_COUNTRY not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/author.php
+
+		-
+			message: '#^Constant _AM_QUOTES_AUTHOR_CREATED not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/author.php
+
+		-
+			message: '#^Constant _AM_QUOTES_AUTHOR_ID not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/author.php
+
+		-
+			message: '#^Constant _AM_QUOTES_AUTHOR_LIST not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: admin/author.php
+
+		-
+			message: '#^Constant _AM_QUOTES_AUTHOR_NAME not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/author.php
+
+		-
+			message: '#^Constant _AM_QUOTES_AUTHOR_PHOTO not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/author.php
+
+		-
+			message: '#^Constant _AM_QUOTES_AUTHOR_UPDATED not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/author.php
+
+		-
+			message: '#^Constant _AM_QUOTES_CLONED_FAILED not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/author.php
+
+		-
+			message: '#^Constant _AM_QUOTES_CLONED_OK not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/author.php
+
+		-
+			message: '#^Constant _AM_QUOTES_FORMDELOK not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/author.php
+
+		-
+			message: '#^Constant _AM_QUOTES_FORMOK not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/author.php
+
+		-
+			message: '#^Constant _AM_QUOTES_FORMSURECLONE not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/author.php
+
+		-
+			message: '#^Constant _AM_QUOTES_FORMSUREDEL not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: admin/author.php
+
+		-
+			message: '#^Constant _AM_QUOTES_SUBMITTER not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/author.php
+
+		-
+			message: '#^Constant _CLONE not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: admin/author.php
+
+		-
+			message: '#^Constant _DELETE not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: admin/author.php
+
+		-
+			message: '#^Constant _EDIT not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: admin/author.php
+
+		-
+			message: '#^Constant _ERRORS not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: admin/author.php
+
+		-
+			message: '#^Function formatTimestamp not found\.$#'
+			identifier: function.notFound
+			count: 2
+			path: admin/author.php
+
+		-
+			message: '#^Function redirect_header not found\.$#'
+			identifier: function.notFound
+			count: 9
+			path: admin/author.php
+
+		-
+			message: '#^Function xoops_confirm not found\.$#'
+			identifier: function.notFound
+			count: 3
+			path: admin/author.php
+
+		-
+			message: '#^Function xoops_cp_header not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: admin/author.php
+
+		-
+			message: '#^Function xoops_load not found\.$#'
+			identifier: function.notFound
+			count: 2
+			path: admin/author.php
+
+		-
+			message: '#^Implicit array creation is not allowed \- variable \$authorArray might not exist\.$#'
+			identifier: variable.implicitArray
+			count: 1
+			path: admin/author.php
+
+		-
+			message: '#^Instantiated class XoopsPageNav not found\.$#'
+			identifier: class.notFound
+			count: 2
+			path: admin/author.php
+
+		-
+			message: '#^Short ternary operator is not allowed\. Use null coalesce operator if applicable or consider using long ternary\.$#'
+			identifier: ternary.shortNotAllowed
+			count: 1
+			path: admin/author.php
+
+		-
+			message: '#^Variable \$pathIcon16 might not be defined\.$#'
+			identifier: variable.undefined
+			count: 3
+			path: admin/author.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Quotes\\Helper\:\:url\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: admin/blocksadmin.php
+
+		-
+			message: '#^Call to an undefined method object\:\:isAdmin\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: admin/blocksadmin.php
+
+		-
+			message: '#^Call to an undefined method object\:\:mid\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: admin/blocksadmin.php
+
+		-
+			message: '#^Call to method cloneBlock\(\) on an unknown class XoopsModules\\Mtools\\Common\\Blocksadmin\.$#'
+			identifier: class.notFound
+			count: 1
+			path: admin/blocksadmin.php
+
+		-
+			message: '#^Call to method deleteBlock\(\) on an unknown class XoopsModules\\Mtools\\Common\\Blocksadmin\.$#'
+			identifier: class.notFound
+			count: 1
+			path: admin/blocksadmin.php
+
+		-
+			message: '#^Call to method editBlock\(\) on an unknown class XoopsModules\\Mtools\\Common\\Blocksadmin\.$#'
+			identifier: class.notFound
+			count: 1
+			path: admin/blocksadmin.php
+
+		-
+			message: '#^Call to method isBlockCloned\(\) on an unknown class XoopsModules\\Mtools\\Common\\Blocksadmin\.$#'
+			identifier: class.notFound
+			count: 1
+			path: admin/blocksadmin.php
+
+		-
+			message: '#^Call to method listBlocks\(\) on an unknown class XoopsModules\\Mtools\\Common\\Blocksadmin\.$#'
+			identifier: class.notFound
+			count: 1
+			path: admin/blocksadmin.php
+
+		-
+			message: '#^Call to method orderBlock\(\) on an unknown class XoopsModules\\Mtools\\Common\\Blocksadmin\.$#'
+			identifier: class.notFound
+			count: 1
+			path: admin/blocksadmin.php
+
+		-
+			message: '#^Call to method updateBlock\(\) on an unknown class XoopsModules\\Mtools\\Common\\Blocksadmin\.$#'
+			identifier: class.notFound
+			count: 1
+			path: admin/blocksadmin.php
+
+		-
+			message: '#^Call to static method getDatabaseConnection\(\) on an unknown class XoopsDatabaseFactory\.$#'
+			identifier: class.notFound
+			count: 1
+			path: admin/blocksadmin.php
+
+		-
+			message: '#^Function redirect_header not found\.$#'
+			identifier: function.notFound
+			count: 3
+			path: admin/blocksadmin.php
+
+		-
+			message: '#^Function xoops_confirm not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: admin/blocksadmin.php
+
+		-
+			message: '#^Function xoops_cp_footer not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: admin/blocksadmin.php
+
+		-
+			message: '#^Function xoops_cp_header not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: admin/blocksadmin.php
+
+		-
+			message: '#^Instantiated class XoopsModules\\Mtools\\Common\\Blocksadmin not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: admin/blocksadmin.php
+
+		-
+			message: '#^Call to an undefined method CriteriaCompo\:\:setLimit\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: admin/category.php
+
+		-
+			message: '#^Call to an undefined method CriteriaCompo\:\:setOrder\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: admin/category.php
+
+		-
+			message: '#^Call to an undefined method CriteriaCompo\:\:setSort\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: admin/category.php
+
+		-
+			message: '#^Call to an undefined method CriteriaCompo\:\:setStart\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: admin/category.php
+
+		-
+			message: '#^Call to function array_filter\(\) requires parameter \#2 to be passed to avoid loose comparison semantics\.$#'
+			identifier: arrayFilter.strict
+			count: 2
+			path: admin/category.php
+
+		-
+			message: '#^Call to method renderNav\(\) on an unknown class XoopsPageNav\.$#'
+			identifier: class.notFound
+			count: 2
+			path: admin/category.php
+
+		-
+			message: '#^Constant XOOPS_GROUP_ADMIN not found\.$#'
+			identifier: constant.notFound
+			count: 4
+			path: admin/category.php
+
+		-
+			message: '#^Constant _AM_QUOTES_ADD_CATEGORY not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: admin/category.php
+
+		-
+			message: '#^Constant _AM_QUOTES_CATEGORY_COLOR not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/category.php
+
+		-
+			message: '#^Constant _AM_QUOTES_CATEGORY_DESCRIPTION not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/category.php
+
+		-
+			message: '#^Constant _AM_QUOTES_CATEGORY_ID not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/category.php
+
+		-
+			message: '#^Constant _AM_QUOTES_CATEGORY_IMAGE not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/category.php
+
+		-
+			message: '#^Constant _AM_QUOTES_CATEGORY_LIST not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: admin/category.php
+
+		-
+			message: '#^Constant _AM_QUOTES_CATEGORY_ONLINE not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/category.php
+
+		-
+			message: '#^Constant _AM_QUOTES_CATEGORY_PID not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/category.php
+
+		-
+			message: '#^Constant _AM_QUOTES_CATEGORY_TITLE not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/category.php
+
+		-
+			message: '#^Constant _AM_QUOTES_CATEGORY_WEIGHT not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/category.php
+
+		-
+			message: '#^Constant _AM_QUOTES_CLONED_FAILED not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/category.php
+
+		-
+			message: '#^Constant _AM_QUOTES_CLONED_OK not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/category.php
+
+		-
+			message: '#^Constant _AM_QUOTES_FORMDELOK not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/category.php
+
+		-
+			message: '#^Constant _AM_QUOTES_FORMOK not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/category.php
+
+		-
+			message: '#^Constant _AM_QUOTES_FORMSURECLONE not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/category.php
+
+		-
+			message: '#^Constant _AM_QUOTES_FORMSUREDEL not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: admin/category.php
+
+		-
+			message: '#^Constant _CLONE not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: admin/category.php
+
+		-
+			message: '#^Constant _DELETE not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: admin/category.php
+
+		-
+			message: '#^Constant _EDIT not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: admin/category.php
+
+		-
+			message: '#^Constant _ERRORS not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: admin/category.php
+
+		-
+			message: '#^Function redirect_header not found\.$#'
+			identifier: function.notFound
+			count: 9
+			path: admin/category.php
+
+		-
+			message: '#^Function setPermissions\(\) has parameter \$grouppermHandler with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: admin/category.php
+
+		-
+			message: '#^Function setPermissions\(\) has parameter \$id with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: admin/category.php
+
+		-
+			message: '#^Function setPermissions\(\) has parameter \$mid with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: admin/category.php
+
+		-
+			message: '#^Function setPermissions\(\) has parameter \$myArray with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: admin/category.php
+
+		-
+			message: '#^Function setPermissions\(\) has parameter \$permissionGroup with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: admin/category.php
+
+		-
+			message: '#^Function setPermissions\(\) has parameter \$permissionName with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: admin/category.php
+
+		-
+			message: '#^Function xoops_confirm not found\.$#'
+			identifier: function.notFound
+			count: 3
+			path: admin/category.php
+
+		-
+			message: '#^Function xoops_cp_header not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: admin/category.php
+
+		-
+			message: '#^Function xoops_getHandler not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: admin/category.php
+
+		-
+			message: '#^Function xoops_load not found\.$#'
+			identifier: function.notFound
+			count: 2
+			path: admin/category.php
+
+		-
+			message: '#^Implicit array creation is not allowed \- variable \$categoryArray might not exist\.$#'
+			identifier: variable.implicitArray
+			count: 1
+			path: admin/category.php
+
+		-
+			message: '#^Instantiated class XoopsPageNav not found\.$#'
+			identifier: class.notFound
+			count: 2
+			path: admin/category.php
+
+		-
+			message: '#^PHPDoc tag @var for variable \$grouppermHandler contains unknown class XoopsGroupPermHandler\.$#'
+			identifier: class.notFound
+			count: 1
+			path: admin/category.php
+
+		-
+			message: '#^Short ternary operator is not allowed\. Use null coalesce operator if applicable or consider using long ternary\.$#'
+			identifier: ternary.shortNotAllowed
+			count: 1
+			path: admin/category.php
+
+		-
+			message: '#^Variable \$adminObject might not be defined\.$#'
+			identifier: variable.undefined
+			count: 8
+			path: admin/category.php
+
+		-
+			message: '#^Variable \$categoryHandler might not be defined\.$#'
+			identifier: variable.undefined
+			count: 10
+			path: admin/category.php
+
+		-
+			message: '#^Variable \$helper might not be defined\.$#'
+			identifier: variable.undefined
+			count: 7
+			path: admin/category.php
+
+		-
+			message: '#^Variable \$pathIcon16 might not be defined\.$#'
+			identifier: variable.undefined
+			count: 3
+			path: admin/category.php
+
+		-
+			message: '#^Variable \$utility might not be defined\.$#'
+			identifier: variable.undefined
+			count: 6
+			path: admin/category.php
+
+		-
+			message: '#^Access to property \$content on an unknown class XoopsModules\\Mtools\\Common\\ModuleFeedback\.$#'
+			identifier: class.notFound
+			count: 2
+			path: admin/feedback.php
+
+		-
+			message: '#^Access to property \$email on an unknown class XoopsModules\\Mtools\\Common\\ModuleFeedback\.$#'
+			identifier: class.notFound
+			count: 4
+			path: admin/feedback.php
+
+		-
+			message: '#^Access to property \$name on an unknown class XoopsModules\\Mtools\\Common\\ModuleFeedback\.$#'
+			identifier: class.notFound
+			count: 4
+			path: admin/feedback.php
+
+		-
+			message: '#^Access to property \$site on an unknown class XoopsModules\\Mtools\\Common\\ModuleFeedback\.$#'
+			identifier: class.notFound
+			count: 4
+			path: admin/feedback.php
+
+		-
+			message: '#^Access to property \$type on an unknown class XoopsModules\\Mtools\\Common\\ModuleFeedback\.$#'
+			identifier: class.notFound
+			count: 2
+			path: admin/feedback.php
+
+		-
+			message: '#^Call to an undefined method XoopsThemeForm\:\:render\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: admin/feedback.php
+
+		-
+			message: '#^Call to an undefined method object\:\:displayNavigation\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: admin/feedback.php
+
+		-
+			message: '#^Call to method getFormFeedback\(\) on an unknown class XoopsModules\\Mtools\\Common\\ModuleFeedback\.$#'
+			identifier: class.notFound
+			count: 2
+			path: admin/feedback.php
+
+		-
+			message: '#^Function redirect_header not found\.$#'
+			identifier: function.notFound
+			count: 2
+			path: admin/feedback.php
+
+		-
+			message: '#^Function xoops_cp_header not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: admin/feedback.php
+
+		-
+			message: '#^Function xoops_getMailer not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: admin/feedback.php
+
+		-
+			message: '#^Function xoops_loadLanguage not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: admin/feedback.php
+
+		-
+			message: '#^Instantiated class XoopsModules\\Mtools\\Common\\ModuleFeedback not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: admin/feedback.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Quotes\\Helper\:\:getConfig\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: admin/index.php
+
+		-
+			message: '#^Call to an undefined method object\:\:addConfigBoxLine\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: admin/index.php
+
+		-
+			message: '#^Call to an undefined method object\:\:addInfoBox\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: admin/index.php
+
+		-
+			message: '#^Call to an undefined method object\:\:addInfoBoxLine\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: admin/index.php
+
+		-
+			message: '#^Call to an undefined method object\:\:displayButton\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: admin/index.php
+
+		-
+			message: '#^Call to an undefined method object\:\:displayIndex\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: admin/index.php
+
+		-
+			message: '#^Call to an undefined method object\:\:displayNavigation\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: admin/index.php
+
+		-
+			message: '#^Call to an undefined static method XoopsModules\\Quotes\\Utility\:\:getServerStats\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: admin/index.php
+
+		-
+			message: '#^Call to static method forModule\(\) on an unknown class XoopsModules\\Mtools\\Common\\Configurator\.$#'
+			identifier: class.notFound
+			count: 1
+			path: admin/index.php
+
+		-
+			message: '#^Call to static method getDirectoryStatus\(\) on an unknown class XoopsModules\\Mtools\\Common\\DirectoryChecker\.$#'
+			identifier: class.notFound
+			count: 1
+			path: admin/index.php
+
+		-
+			message: '#^Call to static method hideButtons\(\) on an unknown class XoopsModules\\Mtools\\Common\\TestdataButtons\.$#'
+			identifier: class.notFound
+			count: 1
+			path: admin/index.php
+
+		-
+			message: '#^Call to static method loadButtonConfig\(\) on an unknown class XoopsModules\\Mtools\\Common\\TestdataButtons\.$#'
+			identifier: class.notFound
+			count: 1
+			path: admin/index.php
+
+		-
+			message: '#^Call to static method showButtons\(\) on an unknown class XoopsModules\\Mtools\\Common\\TestdataButtons\.$#'
+			identifier: class.notFound
+			count: 1
+			path: admin/index.php
+
+		-
+			message: '#^Constant _AM_QUOTES_STATISTICS not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/index.php
+
+		-
+			message: '#^Constant _AM_QUOTES_THEREARE_AUTHOR not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/index.php
+
+		-
+			message: '#^Constant _AM_QUOTES_THEREARE_CATEGORY not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/index.php
+
+		-
+			message: '#^Constant _AM_QUOTES_THEREARE_QUOTE not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/index.php
+
+		-
+			message: '#^Function xoops_cp_header not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: admin/index.php
+
+		-
+			message: '#^Parameter \#2 \$default of static method Xmf\\Request\:\:getString\(\) expects string, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/index.php
+
+		-
+			message: '#^Variable \$authorHandler might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/index.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Quotes\\Helper\:\:getConfig\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: admin/menu.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Quotes\\Helper\:\:getModule\(\)\.$#'
+			identifier: method.notFound
+			count: 4
+			path: admin/menu.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Quotes\\Helper\:\:loadLanguage\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: admin/menu.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Quotes\\Helper\:\:url\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: admin/menu.php
+
+		-
+			message: '#^Constant _MI_QUOTES_ADMENU1 not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/menu.php
+
+		-
+			message: '#^Constant _MI_QUOTES_ADMENU2 not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/menu.php
+
+		-
+			message: '#^Constant _MI_QUOTES_ADMENU3 not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/menu.php
+
+		-
+			message: '#^Constant _MI_QUOTES_ADMENU4 not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/menu.php
+
+		-
+			message: '#^Constant _MI_QUOTES_ADMENU5 not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/menu.php
+
+		-
+			message: '#^Constant _MI_QUOTES_ADMENU6 not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/menu.php
+
+		-
+			message: '#^Constant _MI_QUOTES_ADMENU7 not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/menu.php
+
+		-
+			message: '#^Constant _MI_QUOTES_ADMENU8 not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/menu.php
+
+		-
+			message: '#^Implicit array creation is not allowed \- variable \$adminmenu might not exist\.$#'
+			identifier: variable.implicitArray
+			count: 1
+			path: admin/menu.php
+
+		-
+			message: '#^Call to method getSynchronizeDDL\(\) on an unknown class XoopsModules\\Mtools\\Common\\Migrate\.$#'
+			identifier: class.notFound
+			count: 1
+			path: admin/migrate.php
+
+		-
+			message: '#^Call to method saveCurrentSchema\(\) on an unknown class XoopsModules\\Mtools\\Common\\Migrate\.$#'
+			identifier: class.notFound
+			count: 1
+			path: admin/migrate.php
+
+		-
+			message: '#^Call to method synchronizeSchema\(\) on an unknown class XoopsModules\\Mtools\\Common\\Migrate\.$#'
+			identifier: class.notFound
+			count: 1
+			path: admin/migrate.php
+
+		-
+			message: '#^Call to static method forModule\(\) on an unknown class XoopsModules\\Mtools\\Common\\Configurator\.$#'
+			identifier: class.notFound
+			count: 1
+			path: admin/migrate.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 4
+			path: admin/migrate.php
+
+		-
+			message: '#^Function redirect_header not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: admin/migrate.php
+
+		-
+			message: '#^Function xoops_confirm not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: admin/migrate.php
+
+		-
+			message: '#^Function xoops_cp_header not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: admin/migrate.php
+
+		-
+			message: '#^Instantiated class XoopsModules\\Mtools\\Common\\Migrate not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: admin/migrate.php
+
+		-
+			message: '#^PHPDoc tag @var for variable \$configurator contains unknown class XoopsModules\\Mtools\\Common\\Configurator\.$#'
+			identifier: class.notFound
+			count: 1
+			path: admin/migrate.php
+
+		-
+			message: '#^Call to an undefined method CriteriaCompo\:\:setOrder\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: admin/permissions.php
+
+		-
+			message: '#^Call to an undefined method CriteriaCompo\:\:setSort\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: admin/permissions.php
+
+		-
+			message: '#^Call to method addItem\(\) on an unknown class XoopsGroupPermForm\.$#'
+			identifier: class.notFound
+			count: 2
+			path: admin/permissions.php
+
+		-
+			message: '#^Call to method render\(\) on an unknown class XoopsGroupPermForm\.$#'
+			identifier: class.notFound
+			count: 2
+			path: admin/permissions.php
+
+		-
+			message: '#^Constant _AM_QUOTES_PERMISSIONS_APPROVE not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: admin/permissions.php
+
+		-
+			message: '#^Constant _AM_QUOTES_PERMISSIONS_APPROVE_DESC not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/permissions.php
+
+		-
+			message: '#^Constant _AM_QUOTES_PERMISSIONS_GLOBAL not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: admin/permissions.php
+
+		-
+			message: '#^Constant _AM_QUOTES_PERMISSIONS_GLOBAL_16 not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/permissions.php
+
+		-
+			message: '#^Constant _AM_QUOTES_PERMISSIONS_GLOBAL_32 not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/permissions.php
+
+		-
+			message: '#^Constant _AM_QUOTES_PERMISSIONS_GLOBAL_4 not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/permissions.php
+
+		-
+			message: '#^Constant _AM_QUOTES_PERMISSIONS_GLOBAL_8 not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/permissions.php
+
+		-
+			message: '#^Constant _AM_QUOTES_PERMISSIONS_GLOBAL_DESC not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/permissions.php
+
+		-
+			message: '#^Constant _AM_QUOTES_PERMISSIONS_GPERMUPDATED not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/permissions.php
+
+		-
+			message: '#^Constant _AM_QUOTES_PERMISSIONS_NOPERMSSET not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/permissions.php
+
+		-
+			message: '#^Constant _AM_QUOTES_PERMISSIONS_SUBMIT not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: admin/permissions.php
+
+		-
+			message: '#^Constant _AM_QUOTES_PERMISSIONS_SUBMIT_DESC not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/permissions.php
+
+		-
+			message: '#^Constant _AM_QUOTES_PERMISSIONS_VIEW not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: admin/permissions.php
+
+		-
+			message: '#^Constant _AM_QUOTES_PERMISSIONS_VIEW_DESC not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/permissions.php
+
+		-
+			message: '#^Function redirect_header not found\.$#'
+			identifier: function.notFound
+			count: 2
+			path: admin/permissions.php
+
+		-
+			message: '#^Function xoops_cp_header not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: admin/permissions.php
+
+		-
+			message: '#^Instantiated class XoopsGroupPermForm not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: admin/permissions.php
+
+		-
+			message: '#^Variable \$categoryHandler might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: admin/permissions.php
+
+		-
+			message: '#^Variable \$globalPerms might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/permissions.php
+
+		-
+			message: '#^Call to an undefined method CriteriaCompo\:\:setLimit\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: admin/quote.php
+
+		-
+			message: '#^Call to an undefined method CriteriaCompo\:\:setOrder\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: admin/quote.php
+
+		-
+			message: '#^Call to an undefined method CriteriaCompo\:\:setSort\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: admin/quote.php
+
+		-
+			message: '#^Call to an undefined method CriteriaCompo\:\:setStart\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: admin/quote.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Quotes\\Helper\:\:getConfig\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: admin/quote.php
+
+		-
+			message: '#^Call to an undefined static method XoopsModules\\Quotes\\Utility\:\:cloneRecord\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: admin/quote.php
+
+		-
+			message: '#^Call to an undefined static method XoopsModules\\Quotes\\Utility\:\:selectSorting\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 3
+			path: admin/quote.php
+
+		-
+			message: '#^Call to an undefined static method XoopsModules\\Quotes\\Utility\:\:truncateHtml\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: admin/quote.php
+
+		-
+			message: '#^Call to function array_filter\(\) requires parameter \#2 to be passed to avoid loose comparison semantics\.$#'
+			identifier: arrayFilter.strict
+			count: 2
+			path: admin/quote.php
+
+		-
+			message: '#^Call to method renderNav\(\) on an unknown class XoopsPageNav\.$#'
+			identifier: class.notFound
+			count: 2
+			path: admin/quote.php
+
+		-
+			message: '#^Constant _AM_QUOTES_ADD_QUOTE not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: admin/quote.php
+
+		-
+			message: '#^Constant _AM_QUOTES_CLONED_FAILED not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/quote.php
+
+		-
+			message: '#^Constant _AM_QUOTES_CLONED_OK not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/quote.php
+
+		-
+			message: '#^Constant _AM_QUOTES_FORMDELOK not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/quote.php
+
+		-
+			message: '#^Constant _AM_QUOTES_FORMOK not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/quote.php
+
+		-
+			message: '#^Constant _AM_QUOTES_FORMSURECLONE not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/quote.php
+
+		-
+			message: '#^Constant _AM_QUOTES_FORMSUREDEL not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: admin/quote.php
+
+		-
+			message: '#^Constant _AM_QUOTES_QUOTE_AUTHOR_ID not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/quote.php
+
+		-
+			message: '#^Constant _AM_QUOTES_QUOTE_CID not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/quote.php
+
+		-
+			message: '#^Constant _AM_QUOTES_QUOTE_CREATED not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/quote.php
+
+		-
+			message: '#^Constant _AM_QUOTES_QUOTE_ID not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/quote.php
+
+		-
+			message: '#^Constant _AM_QUOTES_QUOTE_LIST not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: admin/quote.php
+
+		-
+			message: '#^Constant _AM_QUOTES_QUOTE_ONLINE not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/quote.php
+
+		-
+			message: '#^Constant _AM_QUOTES_QUOTE_QUOTE not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/quote.php
+
+		-
+			message: '#^Constant _AM_QUOTES_QUOTE_UPDATED not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/quote.php
+
+		-
+			message: '#^Constant _AM_QUOTES_SUBMITTER not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/quote.php
+
+		-
+			message: '#^Constant _CLONE not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: admin/quote.php
+
+		-
+			message: '#^Constant _DELETE not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: admin/quote.php
+
+		-
+			message: '#^Constant _EDIT not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: admin/quote.php
+
+		-
+			message: '#^Constant _ERRORS not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: admin/quote.php
+
+		-
+			message: '#^Function formatTimestamp not found\.$#'
+			identifier: function.notFound
+			count: 2
+			path: admin/quote.php
+
+		-
+			message: '#^Function redirect_header not found\.$#'
+			identifier: function.notFound
+			count: 9
+			path: admin/quote.php
+
+		-
+			message: '#^Function xoops_confirm not found\.$#'
+			identifier: function.notFound
+			count: 3
+			path: admin/quote.php
+
+		-
+			message: '#^Function xoops_cp_header not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: admin/quote.php
+
+		-
+			message: '#^Function xoops_load not found\.$#'
+			identifier: function.notFound
+			count: 2
+			path: admin/quote.php
+
+		-
+			message: '#^Implicit array creation is not allowed \- variable \$quoteArray might not exist\.$#'
+			identifier: variable.implicitArray
+			count: 1
+			path: admin/quote.php
+
+		-
+			message: '#^Instantiated class XoopsPageNav not found\.$#'
+			identifier: class.notFound
+			count: 2
+			path: admin/quote.php
+
+		-
+			message: '#^Short ternary operator is not allowed\. Use null coalesce operator if applicable or consider using long ternary\.$#'
+			identifier: ternary.shortNotAllowed
+			count: 1
+			path: admin/quote.php
+
+		-
+			message: '#^Variable \$authorHandler might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/quote.php
+
+		-
+			message: '#^Variable \$categoryHandler might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/quote.php
+
+		-
+			message: '#^Variable \$pathIcon16 might not be defined\.$#'
+			identifier: variable.undefined
+			count: 3
+			path: admin/quote.php
+
+		-
+			message: '#^Variable \$quoteHandler might not be defined\.$#'
+			identifier: variable.undefined
+			count: 10
+			path: admin/quote.php
+
+		-
+			message: '#^Call to an undefined method CriteriaCompo\:\:setLimit\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: author.php
+
+		-
+			message: '#^Call to an undefined method CriteriaCompo\:\:setOrder\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: author.php
+
+		-
+			message: '#^Call to an undefined method CriteriaCompo\:\:setSort\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: author.php
+
+		-
+			message: '#^Call to an undefined method CriteriaCompo\:\:setStart\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: author.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Quotes\\Helper\:\:getConfig\(\)\.$#'
+			identifier: method.notFound
+			count: 7
+			path: author.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Quotes\\Helper\:\:isUserAdmin\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: author.php
+
+		-
+			message: '#^Call to an undefined static method XoopsModules\\Quotes\\Utility\:\:metaDescription\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: author.php
+
+		-
+			message: '#^Call to an undefined static method XoopsModules\\Quotes\\Utility\:\:metaKeywords\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: author.php
+
+		-
+			message: '#^Call to an undefined static method XoopsModules\\Quotes\\Utility\:\:truncateHtml\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 2
+			path: author.php
+
+		-
+			message: '#^Call to method renderNav\(\) on an unknown class XoopsPageNav\.$#'
+			identifier: class.notFound
+			count: 1
+			path: author.php
+
+		-
+			message: '#^Call to static method getCountryList\(\) on an unknown class XoopsLists\.$#'
+			identifier: class.notFound
+			count: 2
+			path: author.php
+
+		-
+			message: '#^Call to static method getDatabaseConnection\(\) on an unknown class XoopsDatabaseFactory\.$#'
+			identifier: class.notFound
+			count: 1
+			path: author.php
+
+		-
+			message: '#^Cannot call method get\(\) on bool\|XoopsObjectHandler\|XoopsPersistableObjectHandler\.$#'
+			identifier: method.nonObject
+			count: 3
+			path: author.php
+
+		-
+			message: '#^Cannot call method getAll\(\) on bool\|XoopsObjectHandler\|XoopsPersistableObjectHandler\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: author.php
+
+		-
+			message: '#^Cannot call method getCount\(\) on bool\|XoopsObjectHandler\|XoopsPersistableObjectHandler\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: author.php
+
+		-
+			message: '#^Cannot call method getForm\(\) on XoopsObject\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: author.php
+
+		-
+			message: '#^Cannot call method saveFromRequest\(\) on bool\|XoopsObjectHandler\|XoopsPersistableObjectHandler\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: author.php
+
+		-
+			message: '#^Constant QUOTES_ADMIN not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: author.php
+
+		-
+			message: '#^Constant _AM_QUOTES_FORMOK not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: author.php
+
+		-
+			message: '#^Constant _MD_QUOTES_AUTHOR_DESC not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: author.php
+
+		-
+			message: '#^Constant _NOPERM not found\.$#'
+			identifier: constant.notFound
+			count: 5
+			path: author.php
+
+		-
+			message: '#^Function formatTimestamp not found\.$#'
+			identifier: function.notFound
+			count: 4
+			path: author.php
+
+		-
+			message: '#^Function redirect_header not found\.$#'
+			identifier: function.notFound
+			count: 7
+			path: author.php
+
+		-
+			message: '#^Function xoops_load not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: author.php
+
+		-
+			message: '#^Implicit array creation is not allowed \- variable \$author might not exist\.$#'
+			identifier: variable.implicitArray
+			count: 2
+			path: author.php
+
+		-
+			message: '#^Implicit array creation is not allowed \- variable \$keywords might not exist\.$#'
+			identifier: variable.implicitArray
+			count: 2
+			path: author.php
+
+		-
+			message: '#^Instantiated class XoopsPageNav not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: author.php
+
+		-
+			message: '#^PHPDoc tag @var for variable \$xoTheme contains unknown class xos_opal_Theme\.$#'
+			identifier: class.notFound
+			count: 1
+			path: author.php
+
+		-
+			message: '#^Variable \$copyright might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: author.php
+
+		-
+			message: '#^Variable \$quoteHandler might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: author.php
+
+		-
+			message: '#^Variable \$stylesheet might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: author.php
+
+		-
+			message: '#^Call to an undefined method CriteriaCompo\:\:setLimit\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: blocks/author.php
+
+		-
+			message: '#^Call to an undefined method CriteriaCompo\:\:setOrder\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: blocks/author.php
+
+		-
+			message: '#^Call to an undefined method CriteriaCompo\:\:setSort\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: blocks/author.php
+
+		-
+			message: '#^Cannot call method getAll\(\) on bool\|XoopsObjectHandler\|XoopsPersistableObjectHandler\.$#'
+			identifier: method.nonObject
+			count: 2
+			path: blocks/author.php
+
+		-
+			message: '#^Function editQuotesAuthor\(\) has parameter \$options with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: blocks/author.php
+
+		-
+			message: '#^Function quotes_author_block_selected_ids\(\) has parameter \$options with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: blocks/author.php
+
+		-
+			message: '#^Function quotes_author_block_selected_ids\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: blocks/author.php
+
+		-
+			message: '#^Function showQuotesAuthor\(\) has parameter \$options with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: blocks/author.php
+
+		-
+			message: '#^Function showQuotesAuthor\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: blocks/author.php
+
+		-
+			message: '#^Call to an undefined method CriteriaCompo\:\:setLimit\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: blocks/category.php
+
+		-
+			message: '#^Call to an undefined method CriteriaCompo\:\:setOrder\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: blocks/category.php
+
+		-
+			message: '#^Call to an undefined method CriteriaCompo\:\:setSort\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: blocks/category.php
+
+		-
+			message: '#^Cannot call method getAll\(\) on bool\|XoopsObjectHandler\|XoopsPersistableObjectHandler\.$#'
+			identifier: method.nonObject
+			count: 2
+			path: blocks/category.php
+
+		-
+			message: '#^Function editQuotesCategory\(\) has parameter \$options with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: blocks/category.php
+
+		-
+			message: '#^Function quotes_category_block_selected_ids\(\) has parameter \$options with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: blocks/category.php
+
+		-
+			message: '#^Function quotes_category_block_selected_ids\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: blocks/category.php
+
+		-
+			message: '#^Function showQuotesCategory\(\) has parameter \$options with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: blocks/category.php
+
+		-
+			message: '#^Function showQuotesCategory\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: blocks/category.php
+
+		-
+			message: '#^Only booleans are allowed in a ternary operator condition, int\|false given\.$#'
+			identifier: ternary.condNotBoolean
+			count: 1
+			path: blocks/category.php
+
+		-
+			message: '#^Call to an undefined method CriteriaCompo\:\:setLimit\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: blocks/quote.php
+
+		-
+			message: '#^Call to an undefined method CriteriaCompo\:\:setOrder\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: blocks/quote.php
+
+		-
+			message: '#^Call to an undefined method CriteriaCompo\:\:setSort\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: blocks/quote.php
+
+		-
+			message: '#^Cannot call method get\(\) on bool\|XoopsObjectHandler\|XoopsPersistableObjectHandler\.$#'
+			identifier: method.nonObject
+			count: 2
+			path: blocks/quote.php
+
+		-
+			message: '#^Cannot call method getAll\(\) on bool\|XoopsObjectHandler\|XoopsPersistableObjectHandler\.$#'
+			identifier: method.nonObject
+			count: 2
+			path: blocks/quote.php
+
+		-
+			message: '#^Function editQuotesQuote\(\) has parameter \$options with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: blocks/quote.php
+
+		-
+			message: '#^Function formatTimestamp not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: blocks/quote.php
+
+		-
+			message: '#^Function quotes_block_selected_ids\(\) has parameter \$options with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: blocks/quote.php
+
+		-
+			message: '#^Function quotes_block_selected_ids\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: blocks/quote.php
+
+		-
+			message: '#^Function showQuotesQuote\(\) has parameter \$options with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: blocks/quote.php
+
+		-
+			message: '#^Function showQuotesQuote\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: blocks/quote.php
+
+		-
+			message: '#^Call to an undefined method CriteriaCompo\:\:setLimit\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: category.php
+
+		-
+			message: '#^Call to an undefined method CriteriaCompo\:\:setOrder\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: category.php
+
+		-
+			message: '#^Call to an undefined method CriteriaCompo\:\:setSort\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: category.php
+
+		-
+			message: '#^Call to an undefined method CriteriaCompo\:\:setStart\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: category.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Quotes\\Helper\:\:getConfig\(\)\.$#'
+			identifier: method.notFound
+			count: 7
+			path: category.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Quotes\\Helper\:\:isUserAdmin\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: category.php
+
+		-
+			message: '#^Call to an undefined method object\:\:getVar\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: category.php
+
+		-
+			message: '#^Call to an undefined static method XoopsModules\\Quotes\\Utility\:\:metaDescription\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: category.php
+
+		-
+			message: '#^Call to an undefined static method XoopsModules\\Quotes\\Utility\:\:metaKeywords\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: category.php
+
+		-
+			message: '#^Call to an undefined static method XoopsModules\\Quotes\\Utility\:\:truncateHtml\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 3
+			path: category.php
+
+		-
+			message: '#^Call to static method getCountryList\(\) on an unknown class XoopsLists\.$#'
+			identifier: class.notFound
+			count: 1
+			path: category.php
+
+		-
+			message: '#^Call to static method getDatabaseConnection\(\) on an unknown class XoopsDatabaseFactory\.$#'
+			identifier: class.notFound
+			count: 1
+			path: category.php
+
+		-
+			message: '#^Cannot call method get\(\) on bool\|XoopsObjectHandler\|XoopsPersistableObjectHandler\.$#'
+			identifier: method.nonObject
+			count: 2
+			path: category.php
+
+		-
+			message: '#^Cannot call method getAll\(\) on bool\|XoopsObjectHandler\|XoopsPersistableObjectHandler\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: category.php
+
+		-
+			message: '#^Cannot call method getCount\(\) on bool\|XoopsObjectHandler\|XoopsPersistableObjectHandler\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: category.php
+
+		-
+			message: '#^Cannot call method getForm\(\) on XoopsObject\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: category.php
+
+		-
+			message: '#^Cannot call method saveFromRequest\(\) on bool\|XoopsObjectHandler\|XoopsPersistableObjectHandler\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: category.php
+
+		-
+			message: '#^Constant QUOTES_ADMIN not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: category.php
+
+		-
+			message: '#^Constant _AM_QUOTES_FORMOK not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: category.php
+
+		-
+			message: '#^Constant _MD_QUOTES_CATEGORY_DESC not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: category.php
+
+		-
+			message: '#^Constant _NOPERM not found\.$#'
+			identifier: constant.notFound
+			count: 3
+			path: category.php
+
+		-
+			message: '#^Function redirect_header not found\.$#'
+			identifier: function.notFound
+			count: 5
+			path: category.php
+
+		-
+			message: '#^Implicit array creation is not allowed \- variable \$category might not exist\.$#'
+			identifier: variable.implicitArray
+			count: 2
+			path: category.php
+
+		-
+			message: '#^Implicit array creation is not allowed \- variable \$keywords might not exist\.$#'
+			identifier: variable.implicitArray
+			count: 2
+			path: category.php
+
+		-
+			message: '#^PHPDoc tag @var for variable \$xoTheme contains unknown class xos_opal_Theme\.$#'
+			identifier: class.notFound
+			count: 1
+			path: category.php
+
+		-
+			message: '#^Variable \$authorHandler might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: category.php
+
+		-
+			message: '#^Variable \$copyright might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: category.php
+
+		-
+			message: '#^Variable \$quoteHandler might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: category.php
+
+		-
+			message: '#^Variable \$stylesheet might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: category.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Quotes\\Author\:\:initVar\(\)\.$#'
+			identifier: method.notFound
+			count: 8
+			path: class/Author.php
+
+		-
+			message: '#^Constant XOBJ_DTYPE_INT not found\.$#'
+			identifier: constant.notFound
+			count: 4
+			path: class/Author.php
+
+		-
+			message: '#^Constant XOBJ_DTYPE_OTHER not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: class/Author.php
+
+		-
+			message: '#^Constant XOBJ_DTYPE_TXTBOX not found\.$#'
+			identifier: constant.notFound
+			count: 3
+			path: class/Author.php
+
+		-
+			message: '#^Method XoopsModules\\Quotes\\Author\:\:getGroupsModeration\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/Author.php
+
+		-
+			message: '#^Method XoopsModules\\Quotes\\Author\:\:getGroupsRead\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/Author.php
+
+		-
+			message: '#^Method XoopsModules\\Quotes\\Author\:\:getGroupsSubmit\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/Author.php
+
+		-
+			message: '#^Property XoopsModules\\Quotes\\Author\:\:\$helper has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: class/Author.php
+
+		-
+			message: '#^Access to an undefined property XoopsObject\:\:\$helper\.$#'
+			identifier: property.notFound
+			count: 1
+			path: class/AuthorHandler.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Quotes\\Helper\:\:getConfig\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: class/AuthorHandler.php
+
+		-
+			message: '#^Call to method fetchMedia\(\) on an unknown class XoopsMediaUploader\.$#'
+			identifier: class.notFound
+			count: 2
+			path: class/AuthorHandler.php
+
+		-
+			message: '#^Call to method getErrors\(\) on an unknown class XoopsMediaUploader\.$#'
+			identifier: class.notFound
+			count: 1
+			path: class/AuthorHandler.php
+
+		-
+			message: '#^Call to method getSavedFileName\(\) on an unknown class XoopsMediaUploader\.$#'
+			identifier: class.notFound
+			count: 1
+			path: class/AuthorHandler.php
+
+		-
+			message: '#^Call to method setPrefix\(\) on an unknown class XoopsMediaUploader\.$#'
+			identifier: class.notFound
+			count: 1
+			path: class/AuthorHandler.php
+
+		-
+			message: '#^Call to method upload\(\) on an unknown class XoopsMediaUploader\.$#'
+			identifier: class.notFound
+			count: 1
+			path: class/AuthorHandler.php
+
+		-
+			message: '#^Casting to bool something that''s already bool\.$#'
+			identifier: cast.useless
+			count: 1
+			path: class/AuthorHandler.php
+
+		-
+			message: '#^Constant _SHORTDATESTRING not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: class/AuthorHandler.php
+
+		-
+			message: '#^Instantiated class XoopsMediaUploader not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: class/AuthorHandler.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Quotes\\Category\:\:initVar\(\)\.$#'
+			identifier: method.notFound
+			count: 8
+			path: class/Category.php
+
+		-
+			message: '#^Constant XOBJ_DTYPE_INT not found\.$#'
+			identifier: constant.notFound
+			count: 4
+			path: class/Category.php
+
+		-
+			message: '#^Constant XOBJ_DTYPE_OTHER not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: class/Category.php
+
+		-
+			message: '#^Constant XOBJ_DTYPE_TXTBOX not found\.$#'
+			identifier: constant.notFound
+			count: 3
+			path: class/Category.php
+
+		-
+			message: '#^Method XoopsModules\\Quotes\\Category\:\:getGroupsModeration\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/Category.php
+
+		-
+			message: '#^Method XoopsModules\\Quotes\\Category\:\:getGroupsRead\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/Category.php
+
+		-
+			message: '#^Method XoopsModules\\Quotes\\Category\:\:getGroupsSubmit\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/Category.php
+
+		-
+			message: '#^Property XoopsModules\\Quotes\\Category\:\:\$helper has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: class/Category.php
+
+		-
+			message: '#^Access to an undefined property XoopsObject\:\:\$helper\.$#'
+			identifier: property.notFound
+			count: 1
+			path: class/CategoryHandler.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Quotes\\Helper\:\:getConfig\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: class/CategoryHandler.php
+
+		-
+			message: '#^Call to method fetchMedia\(\) on an unknown class XoopsMediaUploader\.$#'
+			identifier: class.notFound
+			count: 2
+			path: class/CategoryHandler.php
+
+		-
+			message: '#^Call to method getErrors\(\) on an unknown class XoopsMediaUploader\.$#'
+			identifier: class.notFound
+			count: 1
+			path: class/CategoryHandler.php
+
+		-
+			message: '#^Call to method getSavedFileName\(\) on an unknown class XoopsMediaUploader\.$#'
+			identifier: class.notFound
+			count: 1
+			path: class/CategoryHandler.php
+
+		-
+			message: '#^Call to method setPrefix\(\) on an unknown class XoopsMediaUploader\.$#'
+			identifier: class.notFound
+			count: 1
+			path: class/CategoryHandler.php
+
+		-
+			message: '#^Call to method upload\(\) on an unknown class XoopsMediaUploader\.$#'
+			identifier: class.notFound
+			count: 1
+			path: class/CategoryHandler.php
+
+		-
+			message: '#^Casting to bool something that''s already bool\.$#'
+			identifier: cast.useless
+			count: 1
+			path: class/CategoryHandler.php
+
+		-
+			message: '#^Instantiated class XoopsMediaUploader not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: class/CategoryHandler.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Quotes\\Form\\AuthorForm\:\:setExtra\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: class/Form/AuthorForm.php
+
+		-
+			message: '#^Call to method addElement\(\) on an unknown class XoopsFormElementTray\.$#'
+			identifier: class.notFound
+			count: 5
+			path: class/Form/AuthorForm.php
+
+		-
+			message: '#^Call to method addOption\(\) on an unknown class XoopsFormSelect\.$#'
+			identifier: class.notFound
+			count: 1
+			path: class/Form/AuthorForm.php
+
+		-
+			message: '#^Call to method setExtra\(\) on an unknown class XoopsFormSelect\.$#'
+			identifier: class.notFound
+			count: 1
+			path: class/Form/AuthorForm.php
+
+		-
+			message: '#^Call to static method getImgListAsArray\(\) on an unknown class XoopsLists\.$#'
+			identifier: class.notFound
+			count: 1
+			path: class/Form/AuthorForm.php
+
+		-
+			message: '#^Constant _AM_QUOTES_AUTHOR_ADD not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: class/Form/AuthorForm.php
+
+		-
+			message: '#^Constant _AM_QUOTES_AUTHOR_BIO not found\.$#'
+			identifier: constant.notFound
+			count: 3
+			path: class/Form/AuthorForm.php
+
+		-
+			message: '#^Constant _AM_QUOTES_AUTHOR_COUNTRY not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: class/Form/AuthorForm.php
+
+		-
+			message: '#^Constant _AM_QUOTES_AUTHOR_CREATED not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: class/Form/AuthorForm.php
+
+		-
+			message: '#^Constant _AM_QUOTES_AUTHOR_EDIT not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: class/Form/AuthorForm.php
+
+		-
+			message: '#^Constant _AM_QUOTES_AUTHOR_ID not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: class/Form/AuthorForm.php
+
+		-
+			message: '#^Constant _AM_QUOTES_AUTHOR_NAME not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: class/Form/AuthorForm.php
+
+		-
+			message: '#^Constant _AM_QUOTES_AUTHOR_PHOTO not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: class/Form/AuthorForm.php
+
+		-
+			message: '#^Constant _AM_QUOTES_AUTHOR_UPDATED not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: class/Form/AuthorForm.php
+
+		-
+			message: '#^Constant _AM_QUOTES_FORMIMAGE_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: class/Form/AuthorForm.php
+
+		-
+			message: '#^Constant _AM_QUOTES_FORMUPLOAD not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: class/Form/AuthorForm.php
+
+		-
+			message: '#^Constant _SUBMIT not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: class/Form/AuthorForm.php
+
+		-
+			message: '#^Function formatTimestamp not found\.$#'
+			identifier: function.notFound
+			count: 2
+			path: class/Form/AuthorForm.php
+
+		-
+			message: '#^Function xoops_getenv not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: class/Form/AuthorForm.php
+
+		-
+			message: '#^Function xoops_load not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: class/Form/AuthorForm.php
+
+		-
+			message: '#^Instantiated class XoopsFormButton not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: class/Form/AuthorForm.php
+
+		-
+			message: '#^Instantiated class XoopsFormDhtmlTextArea not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: class/Form/AuthorForm.php
+
+		-
+			message: '#^Instantiated class XoopsFormElementTray not found\.$#'
+			identifier: class.notFound
+			count: 2
+			path: class/Form/AuthorForm.php
+
+		-
+			message: '#^Instantiated class XoopsFormFile not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: class/Form/AuthorForm.php
+
+		-
+			message: '#^Instantiated class XoopsFormHidden not found\.$#'
+			identifier: class.notFound
+			count: 2
+			path: class/Form/AuthorForm.php
+
+		-
+			message: '#^Instantiated class XoopsFormLabel not found\.$#'
+			identifier: class.notFound
+			count: 3
+			path: class/Form/AuthorForm.php
+
+		-
+			message: '#^Instantiated class XoopsFormSelect not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: class/Form/AuthorForm.php
+
+		-
+			message: '#^Instantiated class XoopsFormSelectCountry not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: class/Form/AuthorForm.php
+
+		-
+			message: '#^Instantiated class XoopsFormText not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: class/Form/AuthorForm.php
+
+		-
+			message: '#^Instantiated class XoopsFormTextDateSelect not found\.$#'
+			identifier: class.notFound
+			count: 2
+			path: class/Form/AuthorForm.php
+
+		-
+			message: '#^Method XoopsModules\\Quotes\\Form\\AuthorForm\:\:__construct\(\) has parameter \$target with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: class/Form/AuthorForm.php
+
+		-
+			message: '#^Property XoopsModules\\Quotes\\Form\\AuthorForm\:\:\$helper has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: class/Form/AuthorForm.php
+
+		-
+			message: '#^Property XoopsModules\\Quotes\\Form\\AuthorForm\:\:\$targetObject has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: class/Form/AuthorForm.php
+
+		-
+			message: '#^Short ternary operator is not allowed\. Use null coalesce operator if applicable or consider using long ternary\.$#'
+			identifier: ternary.shortNotAllowed
+			count: 1
+			path: class/Form/AuthorForm.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Quotes\\Form\\CategoryForm\:\:setExtra\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: class/Form/CategoryForm.php
+
+		-
+			message: '#^Call to method addElement\(\) on an unknown class XoopsFormElementTray\.$#'
+			identifier: class.notFound
+			count: 14
+			path: class/Form/CategoryForm.php
+
+		-
+			message: '#^Call to method addOption\(\) on an unknown class XoopsFormCheckBox\.$#'
+			identifier: class.notFound
+			count: 8
+			path: class/Form/CategoryForm.php
+
+		-
+			message: '#^Call to method addOption\(\) on an unknown class XoopsFormSelect\.$#'
+			identifier: class.notFound
+			count: 1
+			path: class/Form/CategoryForm.php
+
+		-
+			message: '#^Call to method getGroupIds\(\) on an unknown class XoopsGroupPermHandler\.$#'
+			identifier: class.notFound
+			count: 3
+			path: class/Form/CategoryForm.php
+
+		-
+			message: '#^Call to method getGroupList\(\) on an unknown class XoopsMemberHandler\.$#'
+			identifier: class.notFound
+			count: 1
+			path: class/Form/CategoryForm.php
+
+		-
+			message: '#^Call to method makeSelectElement\(\) on an unknown class XoopsObjectTree\.$#'
+			identifier: class.notFound
+			count: 1
+			path: class/Form/CategoryForm.php
+
+		-
+			message: '#^Call to method setClass\(\) on an unknown class XoopsFormCheckBox\.$#'
+			identifier: class.notFound
+			count: 3
+			path: class/Form/CategoryForm.php
+
+		-
+			message: '#^Call to method setExtra\(\) on an unknown class XoopsFormCheckBox\.$#'
+			identifier: class.notFound
+			count: 4
+			path: class/Form/CategoryForm.php
+
+		-
+			message: '#^Call to method setExtra\(\) on an unknown class XoopsFormSelect\.$#'
+			identifier: class.notFound
+			count: 1
+			path: class/Form/CategoryForm.php
+
+		-
+			message: '#^Call to static method getImgListAsArray\(\) on an unknown class XoopsLists\.$#'
+			identifier: class.notFound
+			count: 1
+			path: class/Form/CategoryForm.php
+
+		-
+			message: '#^Constant XOOPS_GROUP_ADMIN not found\.$#'
+			identifier: constant.notFound
+			count: 5
+			path: class/Form/CategoryForm.php
+
+		-
+			message: '#^Constant XOOPS_GROUP_ANONYMOUS not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: class/Form/CategoryForm.php
+
+		-
+			message: '#^Constant _AM_QUOTES_CATEGORY_ADD not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: class/Form/CategoryForm.php
+
+		-
+			message: '#^Constant _AM_QUOTES_CATEGORY_COLOR not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: class/Form/CategoryForm.php
+
+		-
+			message: '#^Constant _AM_QUOTES_CATEGORY_DESCRIPTION not found\.$#'
+			identifier: constant.notFound
+			count: 3
+			path: class/Form/CategoryForm.php
+
+		-
+			message: '#^Constant _AM_QUOTES_CATEGORY_EDIT not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: class/Form/CategoryForm.php
+
+		-
+			message: '#^Constant _AM_QUOTES_CATEGORY_ID not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: class/Form/CategoryForm.php
+
+		-
+			message: '#^Constant _AM_QUOTES_CATEGORY_IMAGE not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: class/Form/CategoryForm.php
+
+		-
+			message: '#^Constant _AM_QUOTES_CATEGORY_ONLINE not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: class/Form/CategoryForm.php
+
+		-
+			message: '#^Constant _AM_QUOTES_CATEGORY_PID not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: class/Form/CategoryForm.php
+
+		-
+			message: '#^Constant _AM_QUOTES_CATEGORY_TITLE not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: class/Form/CategoryForm.php
+
+		-
+			message: '#^Constant _AM_QUOTES_CATEGORY_WEIGHT not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: class/Form/CategoryForm.php
+
+		-
+			message: '#^Constant _AM_QUOTES_FORMIMAGE_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: class/Form/CategoryForm.php
+
+		-
+			message: '#^Constant _AM_QUOTES_FORMUPLOAD not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: class/Form/CategoryForm.php
+
+		-
+			message: '#^Constant _AM_QUOTES_PERMISSIONS_APPROVE not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: class/Form/CategoryForm.php
+
+		-
+			message: '#^Constant _AM_QUOTES_PERMISSIONS_SUBMIT not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: class/Form/CategoryForm.php
+
+		-
+			message: '#^Constant _AM_QUOTES_PERMISSIONS_VIEW not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: class/Form/CategoryForm.php
+
+		-
+			message: '#^Constant _AM_SYSTEM_ALL not found\.$#'
+			identifier: constant.notFound
+			count: 3
+			path: class/Form/CategoryForm.php
+
+		-
+			message: '#^Constant _SUBMIT not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: class/Form/CategoryForm.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 1
+			path: class/Form/CategoryForm.php
+
+		-
+			message: '#^Foreach overwrites \$image with its value variable\.$#'
+			identifier: foreach.valueOverwrite
+			count: 1
+			path: class/Form/CategoryForm.php
+
+		-
+			message: '#^Function xoops_getHandler not found\.$#'
+			identifier: function.notFound
+			count: 2
+			path: class/Form/CategoryForm.php
+
+		-
+			message: '#^Function xoops_getenv not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: class/Form/CategoryForm.php
+
+		-
+			message: '#^Function xoops_load not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: class/Form/CategoryForm.php
+
+		-
+			message: '#^Instantiated class XoopsFormButton not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: class/Form/CategoryForm.php
+
+		-
+			message: '#^Instantiated class XoopsFormCheckBox not found\.$#'
+			identifier: class.notFound
+			count: 8
+			path: class/Form/CategoryForm.php
+
+		-
+			message: '#^Instantiated class XoopsFormColorPicker not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: class/Form/CategoryForm.php
+
+		-
+			message: '#^Instantiated class XoopsFormDhtmlTextArea not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: class/Form/CategoryForm.php
+
+		-
+			message: '#^Instantiated class XoopsFormElementTray not found\.$#'
+			identifier: class.notFound
+			count: 5
+			path: class/Form/CategoryForm.php
+
+		-
+			message: '#^Instantiated class XoopsFormFile not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: class/Form/CategoryForm.php
+
+		-
+			message: '#^Instantiated class XoopsFormHidden not found\.$#'
+			identifier: class.notFound
+			count: 2
+			path: class/Form/CategoryForm.php
+
+		-
+			message: '#^Instantiated class XoopsFormLabel not found\.$#'
+			identifier: class.notFound
+			count: 3
+			path: class/Form/CategoryForm.php
+
+		-
+			message: '#^Instantiated class XoopsFormSelect not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: class/Form/CategoryForm.php
+
+		-
+			message: '#^Instantiated class XoopsFormText not found\.$#'
+			identifier: class.notFound
+			count: 2
+			path: class/Form/CategoryForm.php
+
+		-
+			message: '#^Instantiated class XoopsObjectTree not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: class/Form/CategoryForm.php
+
+		-
+			message: '#^Loose comparison via "\!\=" is not allowed\.$#'
+			identifier: notEqual.notAllowed
+			count: 4
+			path: class/Form/CategoryForm.php
+
+		-
+			message: '#^Loose comparison via "\=\=" is not allowed\.$#'
+			identifier: equal.notAllowed
+			count: 1
+			path: class/Form/CategoryForm.php
+
+		-
+			message: '#^Method XoopsModules\\Quotes\\Form\\CategoryForm\:\:__construct\(\) has parameter \$target with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: class/Form/CategoryForm.php
+
+		-
+			message: '#^PHPDoc tag @var for variable \$grouppermHandler contains unknown class XoopsGroupPermHandler\.$#'
+			identifier: class.notFound
+			count: 1
+			path: class/Form/CategoryForm.php
+
+		-
+			message: '#^PHPDoc tag @var for variable \$memberHandler contains unknown class XoopsMemberHandler\.$#'
+			identifier: class.notFound
+			count: 1
+			path: class/Form/CategoryForm.php
+
+		-
+			message: '#^Property XoopsModules\\Quotes\\Form\\CategoryForm\:\:\$helper has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: class/Form/CategoryForm.php
+
+		-
+			message: '#^Property XoopsModules\\Quotes\\Form\\CategoryForm\:\:\$targetObject has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: class/Form/CategoryForm.php
+
+		-
+			message: '#^Short ternary operator is not allowed\. Use null coalesce operator if applicable or consider using long ternary\.$#'
+			identifier: ternary.shortNotAllowed
+			count: 1
+			path: class/Form/CategoryForm.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Quotes\\Form\\QuoteForm\:\:setExtra\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: class/Form/QuoteForm.php
+
+		-
+			message: '#^Call to method addElement\(\) on an unknown class XoopsFormElementTray\.$#'
+			identifier: class.notFound
+			count: 4
+			path: class/Form/QuoteForm.php
+
+		-
+			message: '#^Call to method addOption\(\) on an unknown class XoopsFormCheckBox\.$#'
+			identifier: class.notFound
+			count: 1
+			path: class/Form/QuoteForm.php
+
+		-
+			message: '#^Call to method addOption\(\) on an unknown class XoopsFormSelect\.$#'
+			identifier: class.notFound
+			count: 1
+			path: class/Form/QuoteForm.php
+
+		-
+			message: '#^Call to method addOptionArray\(\) on an unknown class XoopsFormSelect\.$#'
+			identifier: class.notFound
+			count: 2
+			path: class/Form/QuoteForm.php
+
+		-
+			message: '#^Constant _AM_QUOTES_AUTHOR_BIO not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: class/Form/QuoteForm.php
+
+		-
+			message: '#^Constant _AM_QUOTES_AUTHOR_COUNTRY not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: class/Form/QuoteForm.php
+
+		-
+			message: '#^Constant _AM_QUOTES_AUTHOR_NAME not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: class/Form/QuoteForm.php
+
+		-
+			message: '#^Constant _AM_QUOTES_AUTHOR_PHOTO not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: class/Form/QuoteForm.php
+
+		-
+			message: '#^Constant _AM_QUOTES_NEWAUTHOR not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: class/Form/QuoteForm.php
+
+		-
+			message: '#^Constant _AM_QUOTES_NEWAUTHOR_HELP not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: class/Form/QuoteForm.php
+
+		-
+			message: '#^Constant _AM_QUOTES_QUOTE_ADD not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: class/Form/QuoteForm.php
+
+		-
+			message: '#^Constant _AM_QUOTES_QUOTE_AUTHOR_ID not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: class/Form/QuoteForm.php
+
+		-
+			message: '#^Constant _AM_QUOTES_QUOTE_CID not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: class/Form/QuoteForm.php
+
+		-
+			message: '#^Constant _AM_QUOTES_QUOTE_CREATED not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: class/Form/QuoteForm.php
+
+		-
+			message: '#^Constant _AM_QUOTES_QUOTE_EDIT not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: class/Form/QuoteForm.php
+
+		-
+			message: '#^Constant _AM_QUOTES_QUOTE_ID not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: class/Form/QuoteForm.php
+
+		-
+			message: '#^Constant _AM_QUOTES_QUOTE_ONLINE not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: class/Form/QuoteForm.php
+
+		-
+			message: '#^Constant _AM_QUOTES_QUOTE_QUOTE not found\.$#'
+			identifier: constant.notFound
+			count: 3
+			path: class/Form/QuoteForm.php
+
+		-
+			message: '#^Constant _AM_QUOTES_QUOTE_UPDATED not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: class/Form/QuoteForm.php
+
+		-
+			message: '#^Constant _SUBMIT not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: class/Form/QuoteForm.php
+
+		-
+			message: '#^Function formatTimestamp not found\.$#'
+			identifier: function.notFound
+			count: 2
+			path: class/Form/QuoteForm.php
+
+		-
+			message: '#^Function xoops_getenv not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: class/Form/QuoteForm.php
+
+		-
+			message: '#^Function xoops_load not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: class/Form/QuoteForm.php
+
+		-
+			message: '#^Instantiated class XoopsFormButton not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: class/Form/QuoteForm.php
+
+		-
+			message: '#^Instantiated class XoopsFormCheckBox not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: class/Form/QuoteForm.php
+
+		-
+			message: '#^Instantiated class XoopsFormDhtmlTextArea not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: class/Form/QuoteForm.php
+
+		-
+			message: '#^Instantiated class XoopsFormElementTray not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: class/Form/QuoteForm.php
+
+		-
+			message: '#^Instantiated class XoopsFormFile not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: class/Form/QuoteForm.php
+
+		-
+			message: '#^Instantiated class XoopsFormHidden not found\.$#'
+			identifier: class.notFound
+			count: 2
+			path: class/Form/QuoteForm.php
+
+		-
+			message: '#^Instantiated class XoopsFormLabel not found\.$#'
+			identifier: class.notFound
+			count: 2
+			path: class/Form/QuoteForm.php
+
+		-
+			message: '#^Instantiated class XoopsFormSelect not found\.$#'
+			identifier: class.notFound
+			count: 2
+			path: class/Form/QuoteForm.php
+
+		-
+			message: '#^Instantiated class XoopsFormSelectCountry not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: class/Form/QuoteForm.php
+
+		-
+			message: '#^Instantiated class XoopsFormText not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: class/Form/QuoteForm.php
+
+		-
+			message: '#^Instantiated class XoopsFormTextArea not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: class/Form/QuoteForm.php
+
+		-
+			message: '#^Instantiated class XoopsFormTextDateSelect not found\.$#'
+			identifier: class.notFound
+			count: 2
+			path: class/Form/QuoteForm.php
+
+		-
+			message: '#^Method XoopsModules\\Quotes\\Form\\QuoteForm\:\:__construct\(\) has parameter \$target with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: class/Form/QuoteForm.php
+
+		-
+			message: '#^Property XoopsModules\\Quotes\\Form\\QuoteForm\:\:\$helper has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: class/Form/QuoteForm.php
+
+		-
+			message: '#^Property XoopsModules\\Quotes\\Form\\QuoteForm\:\:\$targetObject has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: class/Form/QuoteForm.php
+
+		-
+			message: '#^Access to an undefined property XoopsModules\\Quotes\\Helper\:\:\$dirname\.$#'
+			identifier: property.notFound
+			count: 1
+			path: class/Helper.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Quotes\\Helper\:\:addLog\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: class/Helper.php
+
+		-
+			message: '#^Call to an undefined static method Xmf\\Module\\Helper\:\:__construct\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: class/Helper.php
+
+		-
+			message: '#^Call to static method getDatabaseConnection\(\) on an unknown class XoopsDatabaseFactory\.$#'
+			identifier: class.notFound
+			count: 1
+			path: class/Helper.php
+
+		-
+			message: '#^Method XoopsModules\\Quotes\\Helper\:\:getHandler\(\) should return bool\|XoopsObjectHandler\|XoopsPersistableObjectHandler but returns object\.$#'
+			identifier: return.type
+			count: 1
+			path: class/Helper.php
+
+		-
+			message: '#^Unsafe usage of new static\(\)\.$#'
+			identifier: new.static
+			count: 1
+			path: class/Helper.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Quotes\\Quote\:\:initVar\(\)\.$#'
+			identifier: method.notFound
+			count: 8
+			path: class/Quote.php
+
+		-
+			message: '#^Constant XOBJ_DTYPE_INT not found\.$#'
+			identifier: constant.notFound
+			count: 7
+			path: class/Quote.php
+
+		-
+			message: '#^Constant XOBJ_DTYPE_OTHER not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: class/Quote.php
+
+		-
+			message: '#^Method XoopsModules\\Quotes\\Quote\:\:getGroupsModeration\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/Quote.php
+
+		-
+			message: '#^Method XoopsModules\\Quotes\\Quote\:\:getGroupsRead\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/Quote.php
+
+		-
+			message: '#^Method XoopsModules\\Quotes\\Quote\:\:getGroupsSubmit\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/Quote.php
+
+		-
+			message: '#^Property XoopsModules\\Quotes\\Quote\:\:\$helper has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: class/Quote.php
+
+		-
+			message: '#^Access to an undefined property XoopsObject\:\:\$helper\.$#'
+			identifier: property.notFound
+			count: 1
+			path: class/QuoteHandler.php
+
+		-
+			message: '#^Casting to bool something that''s already bool\.$#'
+			identifier: cast.useless
+			count: 1
+			path: class/QuoteHandler.php
+
+		-
+			message: '#^Constant _SHORTDATESTRING not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: class/QuoteHandler.php
+
+		-
+			message: '#^Cannot call method get\(\) on bool\|XoopsObjectHandler\|XoopsPersistableObjectHandler\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: comment_new.php
+
+		-
+			message: '#^Cannot call method getVar\(\) on XoopsObject\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: comment_new.php
+
+		-
+			message: '#^Function redirect_header not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: comment_new.php
+
+		-
+			message: '#^Constant XOOPS_UPLOAD_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 10
+			path: config/config.php
+
+		-
+			message: '#^Constant XOOPS_UPLOAD_URL not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: config/config.php
+
+		-
+			message: '#^Constant _ADD not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: config/icons.php
+
+		-
+			message: '#^Constant _CLONE not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: config/icons.php
+
+		-
+			message: '#^Constant _DELETE not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: config/icons.php
+
+		-
+			message: '#^Constant _EDIT not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: config/icons.php
+
+		-
+			message: '#^Constant _OFF not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: config/icons.php
+
+		-
+			message: '#^Constant _ON not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: config/icons.php
+
+		-
+			message: '#^Constant _PDF not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: config/icons.php
+
+		-
+			message: '#^Constant _PREVIEW not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: config/icons.php
+
+		-
+			message: '#^Constant _PRINT not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: config/icons.php
+
+		-
+			message: '#^Constant XOOPS_UPLOAD_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 4
+			path: config/paths.php
+
+		-
+			message: '#^Constant XOOPS_UPLOAD_URL not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: config/paths.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Quotes\\Helper\:\:isUserAdmin\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: header.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Quotes\\Helper\:\:loadLanguage\(\)\.$#'
+			identifier: method.notFound
+			count: 5
+			path: header.php
+
+		-
+			message: '#^Call to an undefined method object\:\:addStylesheet\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: header.php
+
+		-
+			message: '#^Call to an undefined method object\:\:getVar\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: header.php
+
+		-
+			message: '#^Call to method assign\(\) on an unknown class XoopsTpl\.$#'
+			identifier: class.notFound
+			count: 1
+			path: header.php
+
+		-
+			message: '#^Call to method getTemplateVars\(\) on an unknown class XoopsTpl\.$#'
+			identifier: class.notFound
+			count: 1
+			path: header.php
+
+		-
+			message: '#^Call to static method forModule\(\) on an unknown class XoopsModules\\Mtools\\Common\\Configurator\.$#'
+			identifier: class.notFound
+			count: 1
+			path: header.php
+
+		-
+			message: '#^Call to static method getDatabaseConnection\(\) on an unknown class XoopsDatabaseFactory\.$#'
+			identifier: class.notFound
+			count: 1
+			path: header.php
+
+		-
+			message: '#^Call to static method getInstance\(\) on an unknown class MyTextSanitizer\.$#'
+			identifier: class.notFound
+			count: 1
+			path: header.php
+
+		-
+			message: '#^Class XoopsTpl not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: header.php
+
+		-
+			message: '#^Function quotes_user_can_edit_author\(\) has parameter \$authorObject with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: header.php
+
+		-
+			message: '#^Function quotes_user_can_edit_quote\(\) has parameter \$quoteObject with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: header.php
+
+		-
+			message: '#^Function redirect_header not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: header.php
+
+		-
+			message: '#^Short ternary operator is not allowed\. Use null coalesce operator if applicable or consider using long ternary\.$#'
+			identifier: ternary.shortNotAllowed
+			count: 6
+			path: header.php
+
+		-
+			message: '#^Call to an undefined method XoopsPersistableObjectHandler\:\:getHandler\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: include/comment_functions.php
+
+		-
+			message: '#^PHPDoc tag @var above a function has no effect\.$#'
+			identifier: varTag.misplaced
+			count: 1
+			path: include/comment_functions.php
+
+		-
+			message: '#^PHPDoc tag @var with type XoopsPersistableObjectHandler is not subtype of native type XoopsModules\\Quotes\\Helper\.$#'
+			identifier: varTag.nativeType
+			count: 1
+			path: include/comment_functions.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Quotes\\Helper\:\:getModule\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: include/common.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Quotes\\Helper\:\:loadLanguage\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: include/common.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Quotes\\Helper\:\:url\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: include/common.php
+
+		-
+			message: '#^Call to method assign\(\) on an unknown class XoopsTpl\.$#'
+			identifier: class.notFound
+			count: 1
+			path: include/common.php
+
+		-
+			message: '#^Call to static method fromHelper\(\) on an unknown class XoopsModules\\Mtools\\Module\\ModuleContext\.$#'
+			identifier: class.notFound
+			count: 1
+			path: include/common.php
+
+		-
+			message: '#^Call to static method getDatabaseConnection\(\) on an unknown class XoopsDatabaseFactory\.$#'
+			identifier: class.notFound
+			count: 1
+			path: include/common.php
+
+		-
+			message: '#^Call to static method getInstance\(\) on an unknown class MyTextSanitizer\.$#'
+			identifier: class.notFound
+			count: 2
+			path: include/common.php
+
+		-
+			message: '#^Class XoopsTpl not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: include/common.php
+
+		-
+			message: '#^Constant _ADD not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: include/common.php
+
+		-
+			message: '#^Constant _CLONE not found\.$#'
+			identifier: constant.notFound
+			count: 3
+			path: include/common.php
+
+		-
+			message: '#^Constant _DELETE not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: include/common.php
+
+		-
+			message: '#^Constant _EDIT not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: include/common.php
+
+		-
+			message: '#^Constant _PREVIEW not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: include/common.php
+
+		-
+			message: '#^Function xoops_loadLanguage not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: include/common.php
+
+		-
+			message: '#^Instantiated class XoopsTpl not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: include/common.php
+
+		-
+			message: '#^Call to function mb_strtoupper\(\) on a separate line has no effect\.$#'
+			identifier: function.resultUnused
+			count: 1
+			path: include/config.php
+
+		-
+			message: '#^Constant XOOPS_UPLOAD_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 7
+			path: include/config.php
+
+		-
+			message: '#^Constant XOOPS_UPLOAD_URL not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: include/config.php
+
+		-
+			message: '#^Call to method getByDirname\(\) on an unknown class XoopsModuleHandler\.$#'
+			identifier: class.notFound
+			count: 1
+			path: include/notification.inc.php
+
+		-
+			message: '#^Call to method getConfigsByCat\(\) on an unknown class XoopsConfigHandler\.$#'
+			identifier: class.notFound
+			count: 1
+			path: include/notification.inc.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 1
+			path: include/notification.inc.php
+
+		-
+			message: '#^Function quotes_notify_iteminfo\(\) has parameter \$category with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: include/notification.inc.php
+
+		-
+			message: '#^Function quotes_notify_iteminfo\(\) has parameter \$item_id with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: include/notification.inc.php
+
+		-
+			message: '#^Function quotes_notify_iteminfo\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: include/notification.inc.php
+
+		-
+			message: '#^Function xoops_getHandler not found\.$#'
+			identifier: function.notFound
+			count: 2
+			path: include/notification.inc.php
+
+		-
+			message: '#^Implicit array creation is not allowed \- variable \$item does not exist\.$#'
+			identifier: variable.implicitArray
+			count: 3
+			path: include/notification.inc.php
+
+		-
+			message: '#^Instanceof between mysqli_result and mysqli_result will always evaluate to true\.$#'
+			identifier: instanceof.alwaysTrue
+			count: 2
+			path: include/notification.inc.php
+
+		-
+			message: '#^Left side of && is always true\.$#'
+			identifier: booleanAnd.leftAlwaysTrue
+			count: 2
+			path: include/notification.inc.php
+
+		-
+			message: '#^PHPDoc tag @var contains unknown class XoopsConfigHandler\.$#'
+			identifier: class.notFound
+			count: 1
+			path: include/notification.inc.php
+
+		-
+			message: '#^PHPDoc tag @var for variable \$moduleHandler contains unknown class XoopsModuleHandler\.$#'
+			identifier: class.notFound
+			count: 1
+			path: include/notification.inc.php
+
+		-
+			message: '#^Call to an undefined method XoopsModule\:\:setErrors\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: include/oninstall.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Quotes\\Helper\:\:loadLanguage\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: include/oninstall.php
+
+		-
+			message: '#^Call to an undefined static method XoopsModules\\Quotes\\Utility\:\:checkVerPhp\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: include/oninstall.php
+
+		-
+			message: '#^Call to an undefined static method XoopsModules\\Quotes\\Utility\:\:checkVerXoops\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: include/oninstall.php
+
+		-
+			message: '#^Call to method addRight\(\) on an unknown class XoopsGroupPermHandler\.$#'
+			identifier: class.notFound
+			count: 5
+			path: include/oninstall.php
+
+		-
+			message: '#^Call to static method install\(\) on an unknown class XoopsModules\\Mtools\\Module\\Installer\.$#'
+			identifier: class.notFound
+			count: 1
+			path: include/oninstall.php
+
+		-
+			message: '#^Call to static method prepare\(\) on an unknown class XoopsModules\\Mtools\\Module\\Installer\.$#'
+			identifier: class.notFound
+			count: 1
+			path: include/oninstall.php
+
+		-
+			message: '#^Constant XOOPS_GROUP_ADMIN not found\.$#'
+			identifier: constant.notFound
+			count: 3
+			path: include/oninstall.php
+
+		-
+			message: '#^Constant XOOPS_GROUP_ANONYMOUS not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: include/oninstall.php
+
+		-
+			message: '#^Constant XOOPS_GROUP_USERS not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: include/oninstall.php
+
+		-
+			message: '#^Function xoops_getHandler not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: include/oninstall.php
+
+		-
+			message: '#^Instantiated class XoopsModules\\Mtools\\Common\\Configurator not found\.$#'
+			identifier: class.notFound
+			count: 2
+			path: include/oninstall.php
+
+		-
+			message: '#^PHPDoc tag @var for variable \$grouppermHandler contains unknown class XoopsGroupPermHandler\.$#'
+			identifier: class.notFound
+			count: 1
+			path: include/oninstall.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Quotes\\Helper\:\:loadLanguage\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: include/onuninstall.php
+
+		-
+			message: '#^PHPDoc tag @var above a function has no effect\.$#'
+			identifier: varTag.misplaced
+			count: 1
+			path: include/onuninstall.php
+
+		-
+			message: '#^Call to an undefined method XoopsModule\:\:setErrors\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: include/onupdate.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Quotes\\Helper\:\:loadLanguage\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: include/onupdate.php
+
+		-
+			message: '#^Call to an undefined static method XoopsModules\\Quotes\\Utility\:\:checkVerPhp\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: include/onupdate.php
+
+		-
+			message: '#^Call to an undefined static method XoopsModules\\Quotes\\Utility\:\:checkVerXoops\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: include/onupdate.php
+
+		-
+			message: '#^Call to method deleteByModule\(\) on an unknown class XoopsGroupPermHandler\.$#'
+			identifier: class.notFound
+			count: 1
+			path: include/onupdate.php
+
+		-
+			message: '#^Call to static method copyBlankFiles\(\) on an unknown class XoopsModules\\Mtools\\Module\\Installer\.$#'
+			identifier: class.notFound
+			count: 1
+			path: include/onupdate.php
+
+		-
+			message: '#^Call to static method createUploadFolders\(\) on an unknown class XoopsModules\\Mtools\\Module\\Installer\.$#'
+			identifier: class.notFound
+			count: 2
+			path: include/onupdate.php
+
+		-
+			message: '#^Call to static method fieldExists\(\) on an unknown class XoopsModules\\Mtools\\Common\\Db\.$#'
+			identifier: class.notFound
+			count: 2
+			path: include/onupdate.php
+
+		-
+			message: '#^Call to static method getDatabaseConnection\(\) on an unknown class XoopsDatabaseFactory\.$#'
+			identifier: class.notFound
+			count: 1
+			path: include/onupdate.php
+
+		-
+			message: '#^Call to static method purgeHtmlTemplates\(\) on an unknown class XoopsModules\\Mtools\\Module\\Installer\.$#'
+			identifier: class.notFound
+			count: 1
+			path: include/onupdate.php
+
+		-
+			message: '#^Call to static method removeOldAssets\(\) on an unknown class XoopsModules\\Mtools\\Module\\Installer\.$#'
+			identifier: class.notFound
+			count: 1
+			path: include/onupdate.php
+
+		-
+			message: '#^Function xoops_getHandler not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: include/onupdate.php
+
+		-
+			message: '#^Instantiated class XoopsModules\\Mtools\\Common\\Configurator not found\.$#'
+			identifier: class.notFound
+			count: 2
+			path: include/onupdate.php
+
+		-
+			message: '#^PHPDoc tag @var for variable \$grouppermHandler contains unknown class XoopsGroupPermHandler\.$#'
+			identifier: class.notFound
+			count: 1
+			path: include/onupdate.php
+
+		-
+			message: '#^Function quotes_search\(\) has parameter \$andor with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: include/search.inc.php
+
+		-
+			message: '#^Function quotes_search\(\) has parameter \$limit with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: include/search.inc.php
+
+		-
+			message: '#^Function quotes_search\(\) has parameter \$offset with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: include/search.inc.php
+
+		-
+			message: '#^Function quotes_search\(\) has parameter \$queryarray with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: include/search.inc.php
+
+		-
+			message: '#^Function quotes_search\(\) has parameter \$userid with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: include/search.inc.php
+
+		-
+			message: '#^Function quotes_search\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: include/search.inc.php
+
+		-
+			message: '#^Instanceof between mysqli_result and mysqli_result will always evaluate to true\.$#'
+			identifier: instanceof.alwaysTrue
+			count: 1
+			path: include/search.inc.php
+
+		-
+			message: '#^Left side of && is always true\.$#'
+			identifier: booleanAnd.leftAlwaysTrue
+			count: 1
+			path: include/search.inc.php
+
+		-
+			message: '#^Only booleans are allowed in &&, int\<0, max\> given on the right side\.$#'
+			identifier: booleanAnd.rightNotBoolean
+			count: 1
+			path: include/search.inc.php
+
+		-
+			message: '#^Call to an undefined method CriteriaCompo\:\:setLimit\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: index.php
+
+		-
+			message: '#^Call to an undefined method CriteriaCompo\:\:setOrder\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: index.php
+
+		-
+			message: '#^Call to an undefined method CriteriaCompo\:\:setSort\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: index.php
+
+		-
+			message: '#^Call to an undefined method object\:\:getVar\(\)\.$#'
+			identifier: method.notFound
+			count: 4
+			path: index.php
+
+		-
+			message: '#^Call to static method getCountryList\(\) on an unknown class XoopsLists\.$#'
+			identifier: class.notFound
+			count: 1
+			path: index.php
+
+		-
+			message: '#^Constant QUOTES_ADMIN not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: index.php
+
+		-
+			message: '#^Constant _MD_QUOTES_DESC not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: index.php
+
+		-
+			message: '#^PHPDoc tag @var for variable \$xoTheme contains unknown class xos_opal_Theme\.$#'
+			identifier: class.notFound
+			count: 1
+			path: index.php
+
+		-
+			message: '#^Variable \$authorHandler might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: index.php
+
+		-
+			message: '#^Variable \$categoryHandler might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: index.php
+
+		-
+			message: '#^Variable \$copyright might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: index.php
+
+		-
+			message: '#^Variable \$helper might not be defined\.$#'
+			identifier: variable.undefined
+			count: 4
+			path: index.php
+
+		-
+			message: '#^Variable \$quoteHandler might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: index.php
+
+		-
+			message: '#^Variable \$stylesheet might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: index.php
+
+		-
+			message: '#^Variable \$utility might not be defined\.$#'
+			identifier: variable.undefined
+			count: 3
+			path: index.php
+
+		-
+			message: '#^Method QuotesCorePreload\:\:eventCoreIncludeCommonEnd\(\) has parameter \$args with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: preloads/core.php
+
+		-
+			message: '#^Call to an undefined method CriteriaCompo\:\:setLimit\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: quote.php
+
+		-
+			message: '#^Call to an undefined method CriteriaCompo\:\:setOrder\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: quote.php
+
+		-
+			message: '#^Call to an undefined method CriteriaCompo\:\:setSort\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: quote.php
+
+		-
+			message: '#^Call to an undefined method CriteriaCompo\:\:setStart\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: quote.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Quotes\\Helper\:\:getConfig\(\)\.$#'
+			identifier: method.notFound
+			count: 5
+			path: quote.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Quotes\\Helper\:\:isUserAdmin\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: quote.php
+
+		-
+			message: '#^Call to an undefined method XoopsObject\:\:getForm\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: quote.php
+
+		-
+			message: '#^Call to static method getCountryList\(\) on an unknown class XoopsLists\.$#'
+			identifier: class.notFound
+			count: 1
+			path: quote.php
+
+		-
+			message: '#^Call to static method getDatabaseConnection\(\) on an unknown class XoopsDatabaseFactory\.$#'
+			identifier: class.notFound
+			count: 1
+			path: quote.php
+
+		-
+			message: '#^Cannot call method create\(\) on bool\|XoopsObjectHandler\|XoopsPersistableObjectHandler\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: quote.php
+
+		-
+			message: '#^Cannot call method get\(\) on bool\|XoopsObjectHandler\|XoopsPersistableObjectHandler\.$#'
+			identifier: method.nonObject
+			count: 3
+			path: quote.php
+
+		-
+			message: '#^Cannot call method getAll\(\) on bool\|XoopsObjectHandler\|XoopsPersistableObjectHandler\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: quote.php
+
+		-
+			message: '#^Cannot call method getCount\(\) on bool\|XoopsObjectHandler\|XoopsPersistableObjectHandler\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: quote.php
+
+		-
+			message: '#^Cannot call method getForm\(\) on XoopsObject\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: quote.php
+
+		-
+			message: '#^Cannot call method saveFromRequest\(\) on bool\|XoopsObjectHandler\|XoopsPersistableObjectHandler\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: quote.php
+
+		-
+			message: '#^Constant QUOTES_ADMIN not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: quote.php
+
+		-
+			message: '#^Constant _AM_QUOTES_FORMOK not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: quote.php
+
+		-
+			message: '#^Constant _AM_QUOTES_NEED_AUTHOR not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: quote.php
+
+		-
+			message: '#^Constant _MD_QUOTES_QUOTE_DESC not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: quote.php
+
+		-
+			message: '#^Constant _NOPERM not found\.$#'
+			identifier: constant.notFound
+			count: 5
+			path: quote.php
+
+		-
+			message: '#^Function formatTimestamp not found\.$#'
+			identifier: function.notFound
+			count: 4
+			path: quote.php
+
+		-
+			message: '#^Function quotes_author_quote_nav\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: quote.php
+
+		-
+			message: '#^Function redirect_header not found\.$#'
+			identifier: function.notFound
+			count: 8
+			path: quote.php
+
+		-
+			message: '#^Implicit array creation is not allowed \- variable \$keywords might not exist\.$#'
+			identifier: variable.implicitArray
+			count: 2
+			path: quote.php
+
+		-
+			message: '#^Implicit array creation is not allowed \- variable \$quote might not exist\.$#'
+			identifier: variable.implicitArray
+			count: 2
+			path: quote.php
+
+		-
+			message: '#^PHPDoc tag @var for variable \$xoTheme contains unknown class xos_opal_Theme\.$#'
+			identifier: class.notFound
+			count: 1
+			path: quote.php
+
+		-
+			message: '#^Parameter \#1 \$quoteHandler of function quotes_author_quote_nav expects XoopsPersistableObjectHandler, bool\|XoopsObjectHandler\|XoopsPersistableObjectHandler given\.$#'
+			identifier: argument.type
+			count: 1
+			path: quote.php
+
+		-
+			message: '#^Variable \$copyright might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: quote.php
+
+		-
+			message: '#^Variable \$stylesheet might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: quote.php
+
+		-
+			message: '#^Variable \$utility might not be defined\.$#'
+			identifier: variable.undefined
+			count: 3
+			path: quote.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Quotes\\Helper\:\:loadLanguage\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: testdata/index.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Quotes\\Helper\:\:url\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: testdata/index.php
+
+		-
+			message: '#^Call to method clearData\(\) on an unknown class XoopsModules\\Mtools\\Common\\TestdataSample\.$#'
+			identifier: class.notFound
+			count: 1
+			path: testdata/index.php
+
+		-
+			message: '#^Call to method loadData\(\) on an unknown class XoopsModules\\Mtools\\Common\\TestdataSample\.$#'
+			identifier: class.notFound
+			count: 1
+			path: testdata/index.php
+
+		-
+			message: '#^Call to method saveData\(\) on an unknown class XoopsModules\\Mtools\\Common\\TestdataSample\.$#'
+			identifier: class.notFound
+			count: 1
+			path: testdata/index.php
+
+		-
+			message: '#^Function redirect_header not found\.$#'
+			identifier: function.notFound
+			count: 2
+			path: testdata/index.php
+
+		-
+			message: '#^Function xoops_confirm not found\.$#'
+			identifier: function.notFound
+			count: 2
+			path: testdata/index.php
+
+		-
+			message: '#^Function xoops_cp_footer not found\.$#'
+			identifier: function.notFound
+			count: 2
+			path: testdata/index.php
+
+		-
+			message: '#^Function xoops_cp_header not found\.$#'
+			identifier: function.notFound
+			count: 2
+			path: testdata/index.php
+
+		-
+			message: '#^Instantiated class XoopsModules\\Mtools\\Common\\TestdataSample not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: testdata/index.php
+
+		-
+			message: '#^Call to static method mock\(\) on an unknown class Mockery\.$#'
+			identifier: class.notFound
+			count: 2
+			path: tests/Unit/class/AuthorHandlerTest.php
+
+		-
+			message: '#^Dynamic call to static method PHPUnit\\Framework\\Assert\:\:markTestIncomplete\(\)\.$#'
+			identifier: staticMethod.dynamicCall
+			count: 1
+			path: tests/Unit/class/AuthorHandlerTest.php
+
+		-
+			message: '#^Parameter \#1 \$db of class XoopsModules\\Quotes\\AuthorHandler constructor expects XoopsDatabase\|null, Mockery\\Mock\|XoopsDatabase given\.$#'
+			identifier: argument.type
+			count: 1
+			path: tests/Unit/class/AuthorHandlerTest.php
+
+		-
+			message: '#^Parameter \#2 \$helper of class XoopsModules\\Quotes\\AuthorHandler constructor expects XoopsModules\\Quotes\\Helper\|null, Mockery\\Mock\|XoopsModules\\Quotes\\Helper given\.$#'
+			identifier: argument.type
+			count: 1
+			path: tests/Unit/class/AuthorHandlerTest.php
+
+		-
+			message: '#^Property Tests\\Unit\\XoopsModules\\Quotes\\AuthorHandlerTest\:\:\$db has unknown class Mockery\\Mock as its type\.$#'
+			identifier: class.notFound
+			count: 1
+			path: tests/Unit/class/AuthorHandlerTest.php
+
+		-
+			message: '#^Property Tests\\Unit\\XoopsModules\\Quotes\\AuthorHandlerTest\:\:\$helper has unknown class Mockery\\Mock as its type\.$#'
+			identifier: class.notFound
+			count: 1
+			path: tests/Unit/class/AuthorHandlerTest.php
+
+		-
+			message: '#^Dynamic call to static method PHPUnit\\Framework\\Assert\:\:markTestIncomplete\(\)\.$#'
+			identifier: staticMethod.dynamicCall
+			count: 4
+			path: tests/Unit/class/AuthorTest.php
+
+		-
+			message: '#^Call to static method mock\(\) on an unknown class Mockery\.$#'
+			identifier: class.notFound
+			count: 2
+			path: tests/Unit/class/CategoryHandlerTest.php
+
+		-
+			message: '#^Dynamic call to static method PHPUnit\\Framework\\Assert\:\:markTestIncomplete\(\)\.$#'
+			identifier: staticMethod.dynamicCall
+			count: 1
+			path: tests/Unit/class/CategoryHandlerTest.php
+
+		-
+			message: '#^Parameter \#1 \$db of class XoopsModules\\Quotes\\CategoryHandler constructor expects XoopsDatabase\|null, Mockery\\Mock\|XoopsDatabase given\.$#'
+			identifier: argument.type
+			count: 1
+			path: tests/Unit/class/CategoryHandlerTest.php
+
+		-
+			message: '#^Parameter \#2 \$helper of class XoopsModules\\Quotes\\CategoryHandler constructor expects XoopsModules\\Quotes\\Helper\|null, Mockery\\Mock\|XoopsModules\\Quotes\\Helper given\.$#'
+			identifier: argument.type
+			count: 1
+			path: tests/Unit/class/CategoryHandlerTest.php
+
+		-
+			message: '#^Property Tests\\Unit\\XoopsModules\\Quotes\\CategoryHandlerTest\:\:\$db has unknown class Mockery\\Mock as its type\.$#'
+			identifier: class.notFound
+			count: 1
+			path: tests/Unit/class/CategoryHandlerTest.php
+
+		-
+			message: '#^Property Tests\\Unit\\XoopsModules\\Quotes\\CategoryHandlerTest\:\:\$helper has unknown class Mockery\\Mock as its type\.$#'
+			identifier: class.notFound
+			count: 1
+			path: tests/Unit/class/CategoryHandlerTest.php
+
+		-
+			message: '#^Dynamic call to static method PHPUnit\\Framework\\Assert\:\:markTestIncomplete\(\)\.$#'
+			identifier: staticMethod.dynamicCall
+			count: 4
+			path: tests/Unit/class/CategoryTest.php
+
+		-
+			message: '#^Dynamic call to static method PHPUnit\\Framework\\Assert\:\:markTestIncomplete\(\)\.$#'
+			identifier: staticMethod.dynamicCall
+			count: 3
+			path: tests/Unit/class/HelperTest.php
+
+		-
+			message: '#^Call to static method mock\(\) on an unknown class Mockery\.$#'
+			identifier: class.notFound
+			count: 2
+			path: tests/Unit/class/QuoteHandlerTest.php
+
+		-
+			message: '#^Dynamic call to static method PHPUnit\\Framework\\Assert\:\:markTestIncomplete\(\)\.$#'
+			identifier: staticMethod.dynamicCall
+			count: 1
+			path: tests/Unit/class/QuoteHandlerTest.php
+
+		-
+			message: '#^Parameter \#1 \$db of class XoopsModules\\Quotes\\QuoteHandler constructor expects XoopsDatabase\|null, Mockery\\Mock\|XoopsDatabase given\.$#'
+			identifier: argument.type
+			count: 1
+			path: tests/Unit/class/QuoteHandlerTest.php
+
+		-
+			message: '#^Parameter \#2 \$helper of class XoopsModules\\Quotes\\QuoteHandler constructor expects XoopsModules\\Quotes\\Helper\|null, Mockery\\Mock\|XoopsModules\\Quotes\\Helper given\.$#'
+			identifier: argument.type
+			count: 1
+			path: tests/Unit/class/QuoteHandlerTest.php
+
+		-
+			message: '#^Property Tests\\Unit\\XoopsModules\\Quotes\\QuoteHandlerTest\:\:\$db has unknown class Mockery\\Mock as its type\.$#'
+			identifier: class.notFound
+			count: 1
+			path: tests/Unit/class/QuoteHandlerTest.php
+
+		-
+			message: '#^Property Tests\\Unit\\XoopsModules\\Quotes\\QuoteHandlerTest\:\:\$helper has unknown class Mockery\\Mock as its type\.$#'
+			identifier: class.notFound
+			count: 1
+			path: tests/Unit/class/QuoteHandlerTest.php
+
+		-
+			message: '#^Dynamic call to static method PHPUnit\\Framework\\Assert\:\:markTestIncomplete\(\)\.$#'
+			identifier: staticMethod.dynamicCall
+			count: 4
+			path: tests/Unit/class/QuoteTest.php
+
+		-
+			message: '#^Dynamic call to static method PHPUnit\\Framework\\Assert\:\:markTestIncomplete\(\)\.$#'
+			identifier: staticMethod.dynamicCall
+			count: 1
+			path: tests/Unit/preloads/QuotesCorePreloadTest.php
+
+		-
+			message: '#^Call to method getGroupList\(\) on an unknown class XoopsMemberHandler\.$#'
+			identifier: class.notFound
+			count: 2
+			path: xoops_version.php
+
+		-
+			message: '#^Call to static method getInstance\(\) on an unknown class XoopsEditorHandler\.$#'
+			identifier: class.notFound
+			count: 1
+			path: xoops_version.php
+
+		-
+			message: '#^Constant _MI_QUOTES_AUTHOR_BLOCK not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: xoops_version.php
+
+		-
+			message: '#^Constant _MI_QUOTES_CATEGORY_BLOCK not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: xoops_version.php
+
+		-
+			message: '#^Constant _MI_QUOTES_CATEGORY_FILESUBMIT_NOTIFY not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: xoops_version.php
+
+		-
+			message: '#^Constant _MI_QUOTES_CATEGORY_FILESUBMIT_NOTIFY_CAPTION not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: xoops_version.php
+
+		-
+			message: '#^Constant _MI_QUOTES_CATEGORY_FILESUBMIT_NOTIFY_DESC not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: xoops_version.php
+
+		-
+			message: '#^Constant _MI_QUOTES_CATEGORY_FILESUBMIT_NOTIFY_SUBJECT not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: xoops_version.php
+
+		-
+			message: '#^Constant _MI_QUOTES_CATEGORY_NEWFILE_NOTIFY not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: xoops_version.php
+
+		-
+			message: '#^Constant _MI_QUOTES_CATEGORY_NEWFILE_NOTIFY_CAPTION not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: xoops_version.php
+
+		-
+			message: '#^Constant _MI_QUOTES_CATEGORY_NEWFILE_NOTIFY_DESC not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: xoops_version.php
+
+		-
+			message: '#^Constant _MI_QUOTES_CATEGORY_NEWFILE_NOTIFY_SUBJECT not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: xoops_version.php
+
+		-
+			message: '#^Constant _MI_QUOTES_CATEGORY_NOTIFY not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: xoops_version.php
+
+		-
+			message: '#^Constant _MI_QUOTES_CATEGORY_NOTIFY_DESC not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: xoops_version.php
+
+		-
+			message: '#^Constant _MI_QUOTES_DESC not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: xoops_version.php
+
+		-
+			message: '#^Constant _MI_QUOTES_DISCLAIMER not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: xoops_version.php
+
+		-
+			message: '#^Constant _MI_QUOTES_FILE_APPROVE_NOTIFY not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: xoops_version.php
+
+		-
+			message: '#^Constant _MI_QUOTES_FILE_APPROVE_NOTIFY_CAPTION not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: xoops_version.php
+
+		-
+			message: '#^Constant _MI_QUOTES_FILE_APPROVE_NOTIFY_DESC not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: xoops_version.php
+
+		-
+			message: '#^Constant _MI_QUOTES_FILE_APPROVE_NOTIFY_SUBJECT not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: xoops_version.php
+
+		-
+			message: '#^Constant _MI_QUOTES_FILE_NOTIFY not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: xoops_version.php
+
+		-
+			message: '#^Constant _MI_QUOTES_FILE_NOTIFY_DESC not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: xoops_version.php
+
+		-
+			message: '#^Constant _MI_QUOTES_GLOBAL_FILEBROKEN_NOTIFY not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: xoops_version.php
+
+		-
+			message: '#^Constant _MI_QUOTES_GLOBAL_FILEBROKEN_NOTIFY_CAPTION not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: xoops_version.php
+
+		-
+			message: '#^Constant _MI_QUOTES_GLOBAL_FILEBROKEN_NOTIFY_DESC not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: xoops_version.php
+
+		-
+			message: '#^Constant _MI_QUOTES_GLOBAL_FILEBROKEN_NOTIFY_SUBJECT not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: xoops_version.php
+
+		-
+			message: '#^Constant _MI_QUOTES_GLOBAL_FILEMODIFY_NOTIFY not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: xoops_version.php
+
+		-
+			message: '#^Constant _MI_QUOTES_GLOBAL_FILEMODIFY_NOTIFY_CAPTION not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: xoops_version.php
+
+		-
+			message: '#^Constant _MI_QUOTES_GLOBAL_FILEMODIFY_NOTIFY_DESC not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: xoops_version.php
+
+		-
+			message: '#^Constant _MI_QUOTES_GLOBAL_FILEMODIFY_NOTIFY_SUBJECT not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: xoops_version.php
+
+		-
+			message: '#^Constant _MI_QUOTES_GLOBAL_FILESUBMIT_NOTIFY not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: xoops_version.php
+
+		-
+			message: '#^Constant _MI_QUOTES_GLOBAL_FILESUBMIT_NOTIFY_CAPTION not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: xoops_version.php
+
+		-
+			message: '#^Constant _MI_QUOTES_GLOBAL_FILESUBMIT_NOTIFY_DESC not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: xoops_version.php
+
+		-
+			message: '#^Constant _MI_QUOTES_GLOBAL_FILESUBMIT_NOTIFY_SUBJECT not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: xoops_version.php
+
+		-
+			message: '#^Constant _MI_QUOTES_GLOBAL_NEWCATEGORY_NOTIFY not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: xoops_version.php
+
+		-
+			message: '#^Constant _MI_QUOTES_GLOBAL_NEWCATEGORY_NOTIFY_CAPTION not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: xoops_version.php
+
+		-
+			message: '#^Constant _MI_QUOTES_GLOBAL_NEWCATEGORY_NOTIFY_DESC not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: xoops_version.php
+
+		-
+			message: '#^Constant _MI_QUOTES_GLOBAL_NEWCATEGORY_NOTIFY_SUBJECT not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: xoops_version.php
+
+		-
+			message: '#^Constant _MI_QUOTES_GLOBAL_NEWFILE_NOTIFY not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: xoops_version.php
+
+		-
+			message: '#^Constant _MI_QUOTES_GLOBAL_NEWFILE_NOTIFY_CAPTION not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: xoops_version.php
+
+		-
+			message: '#^Constant _MI_QUOTES_GLOBAL_NEWFILE_NOTIFY_DESC not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: xoops_version.php
+
+		-
+			message: '#^Constant _MI_QUOTES_GLOBAL_NEWFILE_NOTIFY_SUBJECT not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: xoops_version.php
+
+		-
+			message: '#^Constant _MI_QUOTES_GLOBAL_NOTIFY not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: xoops_version.php
+
+		-
+			message: '#^Constant _MI_QUOTES_GLOBAL_NOTIFY_DESC not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: xoops_version.php
+
+		-
+			message: '#^Constant _MI_QUOTES_LICENSE not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: xoops_version.php
+
+		-
+			message: '#^Constant _MI_QUOTES_NAME not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: xoops_version.php
+
+		-
+			message: '#^Constant _MI_QUOTES_OVERVIEW not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: xoops_version.php
+
+		-
+			message: '#^Constant _MI_QUOTES_QUOTE_BLOCK not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: xoops_version.php
+
+		-
+			message: '#^Constant _MI_QUOTES_SMNAME_ADD_AUTHOR not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: xoops_version.php
+
+		-
+			message: '#^Constant _MI_QUOTES_SMNAME_ADD_QUOTE not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: xoops_version.php
+
+		-
+			message: '#^Constant _MI_QUOTES_SUPPORT not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: xoops_version.php
+
+		-
+			message: '#^Function xoops_getHandler not found\.$#'
+			identifier: function.notFound
+			count: 2
+			path: xoops_version.php
+
+		-
+			message: '#^Function xoops_load not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: xoops_version.php
+
+		-
+			message: '#^PHPDoc tag @var for variable \$memberHandler contains unknown class XoopsMemberHandler\.$#'
+			identifier: class.notFound
+			count: 2
+			path: xoops_version.php

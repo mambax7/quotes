@@ -1,4 +1,6 @@
-<?php declare(strict_types=1);
+<?php
+
+declare(strict_types=1);
 
 /*
  You may not change or alter any portion of this comment or credits
@@ -24,9 +26,6 @@
 class QuotesCorePreload extends \XoopsPreloadItem
 {
     // to add PSR-4 autoloader
-    /**
-     * @param array $args
-     */
     public static function eventCoreIncludeCommonEnd(array $args): void
     {
         require __DIR__ . '/autoloader.php';

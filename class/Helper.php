@@ -1,4 +1,6 @@
-<?php declare(strict_types=1);
+<?php
+
+declare(strict_types=1);
 
 namespace XoopsModules\Quotes;
 
@@ -36,15 +38,10 @@ class Helper extends \Xmf\Module\Helper
         parent::__construct($moduleDirName);
     }
 
-    /**
-     * @return \XoopsModules\Quotes\Helper
-     */
     public static function getInstance(bool $debug = false): self
     {
         static $instance;
-        if (null === $instance) {
-            $instance = new static($debug);
-        }
+        $instance ??= new static($debug);
 
         return $instance;
     }
@@ -68,13 +65,13 @@ class Helper extends \Xmf\Module\Helper
     {
         //$ret   = false;
         $class = __NAMESPACE__ . '\\' . \ucfirst($name) . 'Handler';
-        if (!\class_exists($class)) {
+        if (! \class_exists($class)) {
             throw new \RuntimeException("Class '$class' not found");
         }
         /** @var \XoopsMySQLDatabase $db */
-        $db     = \XoopsDatabaseFactory::getDatabaseConnection();
+        $db = \XoopsDatabaseFactory::getDatabaseConnection();
         $helper = self::getInstance();
-        $ret    = new $class($db, $helper);
+        $ret = new $class($db, $helper);
         $this->addLog("Getting handler '$name'");
 
         return $ret;

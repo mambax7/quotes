@@ -1,4 +1,6 @@
-<?php declare(strict_types=1);
+<?php
+
+declare(strict_types=1);
 
 namespace XoopsModules\Quotes\Form;
 
@@ -47,7 +49,7 @@ class QuoteForm extends \XoopsThemeForm
      */
     public function __construct($target)
     {
-        $this->helper       = $target->helper;
+        $this->helper = $target->helper;
         $this->targetObject = $target;
 
         $title = $this->targetObject->isNew() ? \_AM_QUOTES_QUOTE_ADD : \_AM_QUOTES_QUOTE_EDIT;
@@ -69,12 +71,12 @@ class QuoteForm extends \XoopsThemeForm
         $categoryHandler = $this->helper->getHandler('Category');
 
         $allCategories = $categoryHandler->getList();
-        if ($this->helper->isUserAdmin() || !\function_exists('quotes_user_can_submit_to_category')) {
+        if ($this->helper->isUserAdmin() || ! \function_exists('quotes_user_can_submit_to_category')) {
             $categoryOptions = $allCategories;
         } else {
             $categoryOptions = [];
             foreach ($allCategories as $catId => $catTitle) {
-                if (quotes_user_can_submit_to_category((int)$catId)) {
+                if (quotes_user_can_submit_to_category((int) $catId)) {
                     $categoryOptions[$catId] = $catTitle;
                 }
             }
@@ -106,12 +108,12 @@ class QuoteForm extends \XoopsThemeForm
         }
         // Quote
         if (\class_exists('XoopsFormEditor')) {
-            $editorOptions           = [];
-            $editorOptions['name']   = 'quote';
-            $editorOptions['value']  = $this->targetObject->getVar('quote', 'e');
-            $editorOptions['rows']   = 5;
-            $editorOptions['cols']   = 40;
-            $editorOptions['width']  = '100%';
+            $editorOptions = [];
+            $editorOptions['name'] = 'quote';
+            $editorOptions['value'] = $this->targetObject->getVar('quote', 'e');
+            $editorOptions['rows'] = 5;
+            $editorOptions['cols'] = 40;
+            $editorOptions['width'] = '100%';
             $editorOptions['height'] = '400px';
             //$editorOptions['editor'] = xoops_getModuleOption('quotes_editor', 'quotes');
             //$this->addElement( new \XoopsFormEditor(_AM_QUOTES_QUOTE_QUOTE, 'quote', $editorOptions), false  );
@@ -128,7 +130,7 @@ class QuoteForm extends \XoopsThemeForm
         // server-side (see QuoteHandler::saveFromRequest), so these are hidden from non-admins.
         if ($this->helper->isUserAdmin()) {
             // Online
-            $online       = $this->targetObject->isNew() ? 0 : $this->targetObject->getVar('online');
+            $online = $this->targetObject->isNew() ? 0 : $this->targetObject->getVar('online');
             $check_online = new \XoopsFormCheckBox(\_AM_QUOTES_QUOTE_ONLINE, 'online', $online);
             $check_online->addOption(1, ' ');
             $this->addElement($check_online);

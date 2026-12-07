@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Tests\Unit\XoopsModules\Quotes;
 
 use PHPUnit\Framework\TestCase;
@@ -12,6 +14,8 @@ use XoopsModules\Quotes\Author;
  */
 final class AuthorTest extends TestCase
 {
+    use \RequiresXoops;
+
     private Author $author;
 
     /**
@@ -20,6 +24,8 @@ final class AuthorTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+
+        $this->requiresXoops();
 
         $this->author = new Author();
     }

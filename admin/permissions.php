@@ -1,4 +1,6 @@
-<?php declare(strict_types=1);
+<?php
+
+declare(strict_types=1);
 
 /*
  You may not change or alter any portion of this comment or credits
@@ -27,7 +29,7 @@ require_once __DIR__ . '/admin_header.php';
 xoops_cp_header();
 require XOOPS_ROOT_PATH . '/class/xoopsform/grouppermform.php';
 if ('' !== Request::getString('submit', '', 'POST')) {
-    redirect_header(\Xoops\Helpers\Service\Url::module((string)$GLOBALS['xoopsModule']->dirname(), 'admin/permissions.php'), 1, _AM_QUOTES_PERMISSIONS_GPERMUPDATED);
+    redirect_header(\Xoops\Helpers\Service\Url::module((string) $GLOBALS['xoopsModule']->dirname(), 'admin/permissions.php'), 1, _AM_QUOTES_PERMISSIONS_GPERMUPDATED);
 }
 // Check admin have access to this page
 /*$group = $GLOBALS['xoopsUser']->getGroups ();
@@ -37,9 +39,9 @@ if (count ( array_intersect ( $group, $groups ) ) <= 0) {
 }*/
 $adminObject->displayNavigation(basename(__FILE__));
 
-$permission                = Request::getInt('permission', 1, 'POST');
-$permission                = \max(1, \min(4, $permission));
-$selected                  = ['', '', '', ''];
+$permission = Request::getInt('permission', 1, 'POST');
+$permission = \max(1, \min(4, $permission));
+$selected = ['', '', '', ''];
 $selected[$permission - 1] = ' selected';
 
 echo "
@@ -61,35 +63,39 @@ echo "
 $module_id = $GLOBALS['xoopsModule']->getVar('mid');
 switch ($permission) {
     case 1:
-        $formTitle   = _AM_QUOTES_PERMISSIONS_GLOBAL;
-        $permName    = 'quotes_ac';
-        $permDesc    = _AM_QUOTES_PERMISSIONS_GLOBAL_DESC;
+        $formTitle = _AM_QUOTES_PERMISSIONS_GLOBAL;
+        $permName = 'quotes_ac';
+        $permDesc = _AM_QUOTES_PERMISSIONS_GLOBAL_DESC;
         $globalPerms = [
-            '4'  => _AM_QUOTES_PERMISSIONS_GLOBAL_4,
-            '8'  => _AM_QUOTES_PERMISSIONS_GLOBAL_8,
+            '4' => _AM_QUOTES_PERMISSIONS_GLOBAL_4,
+            '8' => _AM_QUOTES_PERMISSIONS_GLOBAL_8,
             '16' => _AM_QUOTES_PERMISSIONS_GLOBAL_16,
             '32' => _AM_QUOTES_PERMISSIONS_GLOBAL_32,
         ];
+
         break;
     case 2:
         $formTitle = _AM_QUOTES_PERMISSIONS_APPROVE;
-        $permName  = 'quotes_approve';
-        $permDesc  = _AM_QUOTES_PERMISSIONS_APPROVE_DESC;
+        $permName = 'quotes_approve';
+        $permDesc = _AM_QUOTES_PERMISSIONS_APPROVE_DESC;
+
         break;
     case 3:
         $formTitle = _AM_QUOTES_PERMISSIONS_SUBMIT;
-        $permName  = 'quotes_submit';
-        $permDesc  = _AM_QUOTES_PERMISSIONS_SUBMIT_DESC;
+        $permName = 'quotes_submit';
+        $permDesc = _AM_QUOTES_PERMISSIONS_SUBMIT_DESC;
+
         break;
     case 4:
         $formTitle = _AM_QUOTES_PERMISSIONS_VIEW;
-        $permName  = 'quotes_view';
-        $permDesc  = _AM_QUOTES_PERMISSIONS_VIEW_DESC;
+        $permName = 'quotes_view';
+        $permDesc = _AM_QUOTES_PERMISSIONS_VIEW_DESC;
+
         break;
 }
 
 $permform = new \XoopsGroupPermForm($formTitle, $module_id, $permName, $permDesc, 'admin/permissions.php');
-if (1 == $permission) {
+if (1 === $permission) {
     foreach ($globalPerms as $perm_id => $perm_name) {
         $permform->addItem($perm_id, $perm_name);
     }
@@ -100,7 +106,7 @@ if (1 == $permission) {
     $criteria->setSort('title');
     $criteria->setOrder('ASC');
     $category_count = $categoryHandler->getCount($criteria);
-    $categoryArray  = $categoryHandler->getObjects($criteria);
+    $categoryArray = $categoryHandler->getObjects($criteria);
     unset($criteria);
     foreach (array_keys($categoryArray) as $i) {
         $permform->addItem($categoryArray[$i]->getVar('id'), $categoryArray[$i]->getVar('title'));

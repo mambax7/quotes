@@ -1,4 +1,6 @@
-<?php declare(strict_types=1);
+<?php
+
+declare(strict_types=1);
 
 namespace XoopsModules\Quotes\Form;
 
@@ -47,7 +49,7 @@ class AuthorForm extends \XoopsThemeForm
      */
     public function __construct($target)
     {
-        $this->helper       = $target->helper;
+        $this->helper = $target->helper;
         $this->targetObject = $target;
 
         $title = $this->targetObject->isNew() ? \_AM_QUOTES_AUTHOR_ADD : \_AM_QUOTES_AUTHOR_EDIT;
@@ -68,12 +70,12 @@ class AuthorForm extends \XoopsThemeForm
         $this->addElement(new \XoopsFormSelectCountry(\_AM_QUOTES_AUTHOR_COUNTRY, 'country', $this->targetObject->getVar('country')), false);
         // Bio
         if (\class_exists('XoopsFormEditor')) {
-            $editorOptions           = [];
-            $editorOptions['name']   = 'bio';
-            $editorOptions['value']  = $this->targetObject->getVar('bio', 'e');
-            $editorOptions['rows']   = 5;
-            $editorOptions['cols']   = 40;
-            $editorOptions['width']  = '100%';
+            $editorOptions = [];
+            $editorOptions['name'] = 'bio';
+            $editorOptions['value'] = $this->targetObject->getVar('bio', 'e');
+            $editorOptions['rows'] = 5;
+            $editorOptions['cols'] = 40;
+            $editorOptions['width'] = '100%';
             $editorOptions['height'] = '400px';
             //$editorOptions['editor'] = xoops_getModuleOption('quotes_editor', 'quotes');
             //$this->addElement( new \XoopsFormEditor(_AM_QUOTES_AUTHOR_BIO, 'bio', $editorOptions), false  );
@@ -89,11 +91,11 @@ class AuthorForm extends \XoopsThemeForm
         // Photo
         $photo = $this->targetObject->getVar('photo') ?: 'blank.png';
 
-        $uploadDir   = '/uploads/quotes/author/';
-        $imgtray     = new \XoopsFormElementTray(\_AM_QUOTES_AUTHOR_PHOTO, '<br>');
-        $imgpath     = \sprintf(\_AM_QUOTES_FORMIMAGE_PATH, $uploadDir);
+        $uploadDir = '/uploads/quotes/author/';
+        $imgtray = new \XoopsFormElementTray(\_AM_QUOTES_AUTHOR_PHOTO, '<br>');
+        $imgpath = \sprintf(\_AM_QUOTES_FORMIMAGE_PATH, $uploadDir);
         $imageselect = new \XoopsFormSelect($imgpath, 'photo', $photo);
-        $imageArray  = \XoopsLists::getImgListAsArray(XOOPS_ROOT_PATH . $uploadDir);
+        $imageArray = \XoopsLists::getImgListAsArray(XOOPS_ROOT_PATH . $uploadDir);
         foreach ($imageArray as $image) {
             $imageselect->addOption($image, $image);
         }

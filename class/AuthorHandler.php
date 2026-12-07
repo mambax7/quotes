@@ -1,4 +1,6 @@
-<?php declare(strict_types=1);
+<?php
+
+declare(strict_types=1);
 
 namespace XoopsModules\Quotes;
 
@@ -50,7 +52,7 @@ class AuthorHandler extends \XoopsPersistableObjectHandler
     #[\Override]
     public function create($isNew = true)
     {
-        $obj         = parent::create($isNew);
+        $obj = parent::create($isNew);
         $obj->helper = $this->helper;
 
         return $obj;
@@ -69,9 +71,9 @@ class AuthorHandler extends \XoopsPersistableObjectHandler
      */
     public function saveFromRequest(Helper $helper, bool $isAdmin = true): array
     {
-        $id     = \Xmf\Request::getInt('id', 0, 'POST');
+        $id = \Xmf\Request::getInt('id', 0, 'POST');
         $object = $id > 0 ? $this->get($id) : $this->create();
-        if (!\is_object($object)) {
+        if (! \is_object($object)) {
             $object = $this->create();
         }
 
@@ -86,7 +88,7 @@ class AuthorHandler extends \XoopsPersistableObjectHandler
 
         require_once \XOOPS_ROOT_PATH . '/class/uploader.php';
         $uploadDir = \Xoops\Helpers\Service\Path::moduleUpload('quotes', 'author') . '/';
-        $uploader  = new \XoopsMediaUploader(
+        $uploader = new \XoopsMediaUploader(
             $uploadDir,
             $helper->getConfig('mimetypes'),
             $helper->getConfig('maxsize'),
@@ -94,12 +96,12 @@ class AuthorHandler extends \XoopsPersistableObjectHandler
             null
         );
         $uploadFields = \Xmf\Request::getArray('xoops_upload_file', [], 'POST');
-        $uploadField  = (string)($uploadFields[0] ?? '');
+        $uploadField = (string) ($uploadFields[0] ?? '');
         if ('' !== $uploadField && $uploader->fetchMedia($uploadField)) {
             $uploader->setPrefix('photo_');
             $uploader->fetchMedia($uploadField);
-            if (!$uploader->upload()) {
-                return ['ok' => false, 'object' => $object, 'errors' => \implode(' ', (array)$uploader->getErrors(false))];
+            if (! $uploader->upload()) {
+                return ['ok' => false, 'object' => $object, 'errors' => \implode(' ', (array) $uploader->getErrors(false))];
             }
             $object->setVar('photo', $uploader->getSavedFileName());
         } else {
@@ -112,7 +114,7 @@ class AuthorHandler extends \XoopsPersistableObjectHandler
         }
         $object->setVar('updated', \time());
 
-        $ok = (bool)$this->insert($object);
+        $ok = (bool) $this->insert($object);
 
         return ['ok' => $ok, 'object' => $object, 'errors' => $ok ? '' : $object->getHtmlErrors()];
     }
@@ -122,6 +124,6 @@ class AuthorHandler extends \XoopsPersistableObjectHandler
      */
     private function currentUid(): int
     {
-        return ($GLOBALS['xoopsUser'] instanceof \XoopsUser) ? (int)$GLOBALS['xoopsUser']->getVar('uid') : 0;
+        return ($GLOBALS['xoopsUser'] instanceof \XoopsUser) ? (int) $GLOBALS['xoopsUser']->getVar('uid') : 0;
     }
 }

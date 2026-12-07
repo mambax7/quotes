@@ -1,4 +1,6 @@
-<?php declare(strict_types=1);
+<?php
+
+declare(strict_types=1);
 
 /*
  You may not change or alter any portion of this comment or credits
@@ -20,9 +22,6 @@
  */
 
 use Xmf\Module\Admin;
-use XoopsModules\Mtools\{
-    Helper as mtoolsHelper
-};
 use XoopsModules\Quotes\{
     Helper,
     Utility
@@ -34,7 +33,7 @@ use XoopsModules\Quotes\{
 require \dirname(__DIR__, 3) . '/include/cp_header.php';
 require_once \dirname(__DIR__, 3) . '/class/xoopsformloader.php';
 
-require \dirname(__DIR__) . '/bootstrap.php';
+require __DIR__ . '/../bootstrap.php';
 
 $mtoolsDependencyError = quotes_mtools_dependency_error();
 if ('' !== $mtoolsDependencyError) {
@@ -42,19 +41,19 @@ if ('' !== $mtoolsDependencyError) {
     exit;
 }
 
-require \dirname(__DIR__) . '/include/common.php';
+require __DIR__ . '/../include/common.php';
 
 $helper = Helper::getInstance();
 
 $moduleDirName = \basename(\dirname(__DIR__));
 
-$utility     = new Utility();
+$utility = new Utility();
 $adminObject = Admin::getInstance();
 
 $db = \XoopsDatabaseFactory::getDatabaseConnection();
 
-$pathIcon16    = Admin::iconUrl('', '16');
-$pathIcon32    = Admin::iconUrl('', '32');
+$pathIcon16 = Admin::iconUrl('', '16');
+$pathIcon32 = Admin::iconUrl('', '32');
 $pathModIcon32 = $helper->getConfig('modicons32');
 
 /** @var \XoopsPersistableObjectHandler $quoteHandler */
@@ -65,7 +64,7 @@ $categoryHandler = $helper->getHandler('Category');
 $authorHandler = $helper->getHandler('Author');
 
 $myts = \MyTextSanitizer::getInstance();
-if (!isset($xoopsTpl) || !is_object($xoopsTpl)) {
+if (! isset($xoopsTpl) || ! is_object($xoopsTpl)) {
     require XOOPS_ROOT_PATH . '/class/template.php';
     $xoopsTpl = new \XoopsTpl();
 }
@@ -86,11 +85,11 @@ function quotes_admin_uname(int $uid): string
     if ($uid <= 0) {
         return '-';
     }
-    if (!\array_key_exists($uid, $cache)) {
+    if (! \array_key_exists($uid, $cache)) {
         /** @var \XoopsMemberHandler $memberHandler */
-        $memberHandler = \xoops_getHandler('member');
-        $user          = $memberHandler->getUser($uid);
-        $cache[$uid]   = \is_object($user) ? $user->getVar('uname') : '-';
+        $memberHandler = xoops_getHandler('member');
+        $user = $memberHandler->getUser($uid);
+        $cache[$uid] = \is_object($user) ? $user->getVar('uname') : '-';
     }
 
     return $cache[$uid];

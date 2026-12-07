@@ -1,4 +1,6 @@
-<?php declare(strict_types=1);
+<?php
+
+declare(strict_types=1);
 
 /*
  You may not change or alter any portion of this comment or credits
@@ -26,14 +28,14 @@ use XoopsModules\Quotes\Utility;
 /** @var Admin $adminObject */
 /** @var Utility $utility */
 /** @var Helper $helper */
-require \dirname(__DIR__) . '/bootstrap.php';
+require __DIR__ . '/../bootstrap.php';
 
-$moduleDirName      = \basename(\dirname(__DIR__));
+$moduleDirName = \basename(\dirname(__DIR__));
 $moduleDirNameUpper = \mb_strtoupper($moduleDirName);
 
 /** @var \XoopsDatabase $db */
-$db      = \XoopsDatabaseFactory::getDatabaseConnection();
-$helper  = Helper::getInstance();
+$db = \XoopsDatabaseFactory::getDatabaseConnection();
+$helper = Helper::getInstance();
 $utility = new Utility();
 //$configurator = new \XoopsModules\Mtools\Common\Configurator($helper->path());
 
@@ -57,7 +59,7 @@ $context = \XoopsModules\Mtools\Module\ModuleContext::fromHelper($helper);
 $context->defineConstants();
 
 // Module-specific constants not covered by the standard set.
-if (!defined($moduleDirNameUpper . '_CAT_IMAGES_URL')) {
+if (! defined($moduleDirNameUpper . '_CAT_IMAGES_URL')) {
     define($moduleDirNameUpper . '_CAT_IMAGES_URL', $context->uploadUrl('category'));
     define($moduleDirNameUpper . '_CAT_IMAGES_PATH', $context->uploadPath('category'));
     define($moduleDirNameUpper . '_AUTHOR_LOGOIMG', $pathIcon32 . '/xoopsmicrobutton.gif');
@@ -84,15 +86,15 @@ if (!defined($moduleDirNameUpper . '_CAT_IMAGES_URL')) {
 //}
 
 $icons = [
-    'edit'    => "<img src='" . $pathIcon16 . "/edit.png'  alt=" . _EDIT . "' align='middle'>",
-    'delete'  => "<img src='" . $pathIcon16 . "/delete.png' alt='" . _DELETE . "' align='middle'>",
-    'clone'   => "<img src='" . $pathIcon16 . "/editcopy.png' alt='" . _CLONE . "' align='middle'>",
+    'edit' => "<img src='" . $pathIcon16 . "/edit.png'  alt=" . _EDIT . "' align='middle'>",
+    'delete' => "<img src='" . $pathIcon16 . "/delete.png' alt='" . _DELETE . "' align='middle'>",
+    'clone' => "<img src='" . $pathIcon16 . "/editcopy.png' alt='" . _CLONE . "' align='middle'>",
     'preview' => "<img src='" . $pathIcon16 . "/view.png' alt='" . _PREVIEW . "' align='middle'>",
-    'print'   => "<img src='" . $pathIcon16 . "/printer.png' alt='" . _CLONE . "' align='middle'>",
-    'pdf'     => "<img src='" . $pathIcon16 . "/pdf.png' alt='" . _CLONE . "' align='middle'>",
-    'add'     => "<img src='" . $pathIcon16 . "/add.png' alt='" . _ADD . "' align='middle'>",
-    '0'       => "<img src='" . $pathIcon16 . "/0.png' alt='" . 0 . "' align='middle'>",
-    '1'       => "<img src='" . $pathIcon16 . "/1.png' alt='" . 1 . "' align='middle'>",
+    'print' => "<img src='" . $pathIcon16 . "/printer.png' alt='" . _CLONE . "' align='middle'>",
+    'pdf' => "<img src='" . $pathIcon16 . "/pdf.png' alt='" . _CLONE . "' align='middle'>",
+    'add' => "<img src='" . $pathIcon16 . "/add.png' alt='" . _ADD . "' align='middle'>",
+    '0' => "<img src='" . $pathIcon16 . "/0.png' alt='" . 0 . "' align='middle'>",
+    '1' => "<img src='" . $pathIcon16 . "/1.png' alt='" . 1 . "' align='middle'>",
 ];
 
 $debug = false;
@@ -100,7 +102,7 @@ $debug = false;
 // MyTextSanitizer object
 $myts = \MyTextSanitizer::getInstance();
 
-if (!isset($GLOBALS['xoopsTpl']) || !($GLOBALS['xoopsTpl'] instanceof \XoopsTpl)) {
+if (! isset($GLOBALS['xoopsTpl']) || ! ($GLOBALS['xoopsTpl'] instanceof \XoopsTpl)) {
     require_once $GLOBALS['xoops']->path('class/template.php');
     $GLOBALS['xoopsTpl'] = new \XoopsTpl();
 }
@@ -111,52 +113,52 @@ if (is_object($helper->getModule())) {
     $pathModIcon16 = $helper->getModule()->getInfo('modicons16');
     $pathModIcon32 = $helper->getModule()->getInfo('modicons32');
 
-    $GLOBALS['xoopsTpl']->assign('pathModIcon16', \Xoops\Helpers\Service\Url::module($moduleDirName, (string)$pathModIcon16));
+    $GLOBALS['xoopsTpl']->assign('pathModIcon16', \Xoops\Helpers\Service\Url::module($moduleDirName, (string) $pathModIcon16));
     $GLOBALS['xoopsTpl']->assign('pathModIcon32', $pathModIcon32);
 }
 
-if (!\function_exists('quotes_render_rich_text')) {
-function quotes_render_rich_text(string $text): string
-{
-    $text = \trim($text);
-    if ('' === $text) {
-        return '';
-    }
-    $text = \preg_replace(
-        '/<p\b([^>]*)>\s*(?:&nbsp;|&amp;nbsp;|&#160;|&amp;#160;|&#xA0;|&#xa0;|&amp;#xA0;|&amp;#xa0;|\xC2\xA0|\s)*<\/p>/iu',
-        '<p><br></p>',
-        $text
-    ) ?? $text;
-    $text = \str_replace(
-        ["\xC2\xA0", '&nbsp;', '&amp;nbsp;', '&#160;', '&amp;#160;', '&#xA0;', '&#xa0;', '&amp;#xA0;', '&amp;#xa0;'],
-        ' ',
-        $text
-    );
-
-    if (!\class_exists(\HTMLPurifier::class) && \defined('XOOPS_TRUST_PATH')) {
-        $purifierAutoloader = \XOOPS_TRUST_PATH . '/vendor/ezyang/htmlpurifier/library/HTMLPurifier.auto.php';
-        if (\is_file($purifierAutoloader)) {
-            require_once $purifierAutoloader;
+if (! \function_exists('quotes_render_rich_text')) {
+    function quotes_render_rich_text(string $text): string
+    {
+        $text = \trim($text);
+        if ('' === $text) {
+            return '';
         }
-    }
-
-    if (\class_exists(\HTMLPurifier::class) && \class_exists(\HTMLPurifier_Config::class)) {
-        $config = \HTMLPurifier_Config::createDefault();
-        $config->set(
-            'HTML.Allowed',
-            'p,br,strong,b,em,i,u,s,blockquote,span[class|style],div[class|style],ul,ol,li,a[href|title|target|rel]'
+        $text = \preg_replace(
+            '/<p\b([^>]*)>\s*(?:&nbsp;|&amp;nbsp;|&#160;|&amp;#160;|&#xA0;|&#xa0;|&amp;#xA0;|&amp;#xa0;|\xC2\xA0|\s)*<\/p>/iu',
+            '<p><br></p>',
+            $text
+        ) ?? $text;
+        $text = \str_replace(
+            ["\xC2\xA0", '&nbsp;', '&amp;nbsp;', '&#160;', '&amp;#160;', '&#xA0;', '&#xa0;', '&amp;#xA0;', '&amp;#xa0;'],
+            ' ',
+            $text
         );
-        $config->set('CSS.AllowedProperties', ['color', 'background-color', 'font-weight', 'font-style', 'text-decoration', 'text-align']);
-        $config->set('Attr.AllowedFrameTargets', ['_blank']);
-        $config->set('Cache.DefinitionImpl', null);
 
-        return (new \HTMLPurifier($config))->purify($text);
+        if (! \class_exists(\HTMLPurifier::class) && \defined('XOOPS_TRUST_PATH')) {
+            $purifierAutoloader = \XOOPS_TRUST_PATH . '/vendor/ezyang/htmlpurifier/library/HTMLPurifier.auto.php';
+            if (\is_file($purifierAutoloader)) {
+                require_once $purifierAutoloader;
+            }
+        }
+
+        if (\class_exists(\HTMLPurifier::class) && \class_exists(\HTMLPurifier_Config::class)) {
+            $config = \HTMLPurifier_Config::createDefault();
+            $config->set(
+                'HTML.Allowed',
+                'p,br,strong,b,em,i,u,s,blockquote,span[class|style],div[class|style],ul,ol,li,a[href|title|target|rel]'
+            );
+            $config->set('CSS.AllowedProperties', ['color', 'background-color', 'font-weight', 'font-style', 'text-decoration', 'text-align']);
+            $config->set('Attr.AllowedFrameTargets', ['_blank']);
+            $config->set('Cache.DefinitionImpl', null);
+
+            return (new \HTMLPurifier($config))->purify($text);
+        }
+
+        $myts = \MyTextSanitizer::getInstance();
+
+        return $myts->displayTarea($text, 1, 1, 1, 1, 0);
     }
-
-    $myts = \MyTextSanitizer::getInstance();
-
-    return $myts->displayTarea($text, 1, 1, 1, 1, 0);
-}
 }
 
 xoops_loadLanguage('main', $moduleDirName);

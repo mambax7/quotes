@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Tests\Unit\XoopsModules\Quotes;
 
 use PHPUnit\Framework\TestCase;
@@ -12,6 +14,8 @@ use XoopsModules\Quotes\Helper;
  */
 final class HelperTest extends TestCase
 {
+    use \RequiresXoops;
+
     private Helper $helper;
 
     private bool $debug;
@@ -22,6 +26,8 @@ final class HelperTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+
+        $this->requiresXoops();
 
         $this->debug = true;
         $this->helper = new Helper($this->debug);
