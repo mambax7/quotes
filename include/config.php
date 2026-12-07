@@ -1,4 +1,6 @@
-<?php declare(strict_types=1);
+<?php
+
+declare(strict_types=1);
 
 /*
  You may not change or alter any portion of this comment or credits
@@ -20,23 +22,23 @@ use Xmf\Module\Admin;
  * @copyright       2000-2026 XOOPS Project (https://xoops.org)
  * @license         GNU GPL 2.0 or later (https://www.gnu.org/licenses/gpl-2.0.html)
  */
-function getConfig()
+function getConfig(): object
 {
-    $moduleDirName      = \basename(\dirname(__DIR__));
-    $moduleDirNameUpper = \mb_strtoupper($moduleDirName);
+    $moduleDirName = \basename(\dirname(__DIR__));
+    \mb_strtoupper($moduleDirName);
 
     //Configurator
-    return (object)[
-        'name'           => mb_strtoupper($moduleDirName) . ' Module Configurator',
-        'paths'          => [
-            'dirname'    => $moduleDirName,
-            'admin'      => XOOPS_ROOT_PATH . '/modules/' . $moduleDirName . '/admin',
-            'modPath'    => XOOPS_ROOT_PATH . '/modules/' . $moduleDirName,
-            'modUrl'     => XOOPS_URL . '/modules/' . $moduleDirName,
+    return (object) [
+        'name' => mb_strtoupper($moduleDirName) . ' Module Configurator',
+        'paths' => [
+            'dirname' => $moduleDirName,
+            'admin' => XOOPS_ROOT_PATH . '/modules/' . $moduleDirName . '/admin',
+            'modPath' => XOOPS_ROOT_PATH . '/modules/' . $moduleDirName,
+            'modUrl' => XOOPS_URL . '/modules/' . $moduleDirName,
             'uploadPath' => XOOPS_UPLOAD_PATH . '/' . $moduleDirName,
-            'uploadUrl'  => XOOPS_UPLOAD_URL . '/' . $moduleDirName,
+            'uploadUrl' => XOOPS_UPLOAD_URL . '/' . $moduleDirName,
         ],
-        'uploadFolders'  => [
+        'uploadFolders' => [
             XOOPS_UPLOAD_PATH . '/' . $moduleDirName,
             XOOPS_UPLOAD_PATH . '/' . $moduleDirName . '/images',
             XOOPS_UPLOAD_PATH . '/' . $moduleDirName . '/thumbs',
@@ -58,11 +60,11 @@ function getConfig()
             '/templates/blocks/',
             '/templates/admin/',
         ],
-        'oldFiles'        => [
+        'oldFiles' => [
             '/include/update_functions.php',
             '/include/install_functions.php',
         ],
-        'oldFolders'      => [
+        'oldFolders' => [
             '/images',
             '/css',
             '/js',
@@ -72,7 +74,7 @@ function getConfig()
 
         'renameTables' => [//         'XX_archive'     => 'ZZZZ_archive',
         ],
-        'moduleStats'  => [
+        'moduleStats' => [
             //            'totalcategories' => $helper->getHandler('Category')->getCategoriesCount(-1),
             //            'totalitems'      => $helper->getHandler('Item')->getItemsCount(),
             //            'totalsubmitted'  => $helper->getHandler('Item')->getItemsCount(-1, [Constants::PUBLISHER_STATUS_SUBMITTED]),

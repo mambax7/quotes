@@ -1,4 +1,6 @@
-<?php declare(strict_types=1);
+<?php
+
+declare(strict_types=1);
 
 /*
  You may not change or alter any portion of this comment or credits
@@ -24,18 +26,13 @@ use XoopsModules\Quotes\Helper;
 /** @var Helper $helper */
 /**
  * CommentsUpdate
- *
- * @return bool
  */
-function quotesCommentsUpdate(mixed $itemId, mixed $commentCount)
+function quotesCommentsUpdate(mixed $itemId, mixed $commentCount): bool
 {
     $helper = Helper::getInstance();
-    /** @var \XoopsPersistableObjectHandler $helper- >getHandler('Author') */
-    if (!$helper->getHandler('Author')->updateAll('comments', (int)$commentCount, new \Criteria('lid', (int)$itemId))) {
-        return false;
-    }
 
-    return true;
+    /** @var \XoopsPersistableObjectHandler $helper- >getHandler('Author') */
+    return (bool) $helper->getHandler('Author')->updateAll('comments', (int) $commentCount, new \Criteria('lid', (int) $itemId));
 }
 
 /**

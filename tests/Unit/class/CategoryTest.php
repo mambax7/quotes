@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Tests\Unit\XoopsModules\Quotes;
 
 use PHPUnit\Framework\TestCase;
@@ -12,6 +14,8 @@ use XoopsModules\Quotes\Category;
  */
 final class CategoryTest extends TestCase
 {
+    use \RequiresXoops;
+
     private Category $category;
 
     /**
@@ -20,6 +24,8 @@ final class CategoryTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+
+        $this->requiresXoops();
 
         $this->category = new Category();
     }

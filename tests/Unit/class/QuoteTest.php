@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Tests\Unit\XoopsModules\Quotes;
 
 use PHPUnit\Framework\TestCase;
@@ -12,6 +14,8 @@ use XoopsModules\Quotes\Quote;
  */
 final class QuoteTest extends TestCase
 {
+    use \RequiresXoops;
+
     private Quote $quote;
 
     /**
@@ -20,6 +24,8 @@ final class QuoteTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+
+        $this->requiresXoops();
 
         $this->quote = new Quote();
     }

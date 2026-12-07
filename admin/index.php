@@ -1,4 +1,6 @@
-<?php declare(strict_types=1);
+<?php
+
+declare(strict_types=1);
 
 /*
  You may not change or alter any portion of this comment or credits
@@ -21,11 +23,10 @@
 
 use Xmf\Module\Admin;
 use Xmf\Request;
-use XoopsModules\Mtools\Common\DirectoryChecker;
 use XoopsModules\Mtools\Common\Configurator;
+use XoopsModules\Mtools\Common\DirectoryChecker;
 use XoopsModules\Mtools\Common\TestdataButtons;
 use XoopsModules\Mtools\Common\UpdateChecker;
-
 //    Helper,
 //    Utility
 
@@ -62,7 +63,7 @@ $adminObject->addInfoBoxLine(sprintf(_AM_QUOTES_THEREARE_AUTHOR, $totalAuthor));
 $adminObject->addConfigBoxLine('');
 $redirectFile = $_SERVER['SCRIPT_NAME'];
 
-$configurator  = Configurator::forModule($helper);
+$configurator = Configurator::forModule($helper);
 $uploadFolders = $configurator->uploadFolders;
 
 foreach (array_keys($uploadFolders) as $i) {
@@ -88,9 +89,11 @@ $op = Request::getString('op', 0, 'GET');
 switch ($op) {
     case 'hide_buttons':
         TestdataButtons::hideButtons($helper);
+
         break;
     case 'show_buttons':
         TestdataButtons::showButtons($helper);
+
         break;
 }
 //------------- End Test Data Buttons ----------------------------

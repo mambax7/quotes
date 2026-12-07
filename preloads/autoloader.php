@@ -1,4 +1,6 @@
-<?php declare(strict_types=1);
+<?php
+
+declare(strict_types=1);
 
 /*
  You may not change or alter any portion of this comment or credits
@@ -24,7 +26,7 @@ spl_autoload_register(static function ($class): void {
     $prefix = 'XoopsModules\\' . ucfirst(basename(dirname(__DIR__)));
 
     // base directory for the namespace prefix
-    $baseDir = \dirname(__DIR__) . '/class/';
+    $baseDir = __DIR__ . '/../class/';
 
     // does the class use the namespace prefix?
     $len = mb_strlen($prefix);

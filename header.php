@@ -82,10 +82,8 @@ $helper->loadLanguage('admin');
 function quotes_user_can_submit(): bool
 {
     static $permission;
-    if (null === $permission) {
-        // No argument => current module (quotes), per Xmf\Module\Helper\AbstractHelper.
-        $permission = new \Xmf\Module\Helper\Permission();
-    }
+    // No argument => current module (quotes), per Xmf\Module\Helper\AbstractHelper.
+    $permission ??= new \Xmf\Module\Helper\Permission();
 
     return $permission->checkPermission('quotes_ac', 8);
 }
@@ -105,9 +103,7 @@ function quotes_user_can_submit_to_category(int $cid): bool
     if (\array_key_exists($cid, $cache)) {
         return $cache[$cid];
     }
-    if (null === $permission) {
-        $permission = new \Xmf\Module\Helper\Permission();
-    }
+    $permission ??= new \Xmf\Module\Helper\Permission();
 
     return $cache[$cid] = $permission->checkPermission('quotes_submit', $cid);
 }
@@ -135,9 +131,7 @@ function quotes_is_admin(): bool
 function quotes_user_can_edit_own(): bool
 {
     static $permission;
-    if (null === $permission) {
-        $permission = new \Xmf\Module\Helper\Permission();
-    }
+    $permission ??= new \Xmf\Module\Helper\Permission();
 
     return $permission->checkPermission('quotes_ac', 32);
 }
@@ -227,7 +221,7 @@ function quotes_register_theme_assets(string $stylesheet): void
 
     if (\is_object($xoTheme) && \file_exists($GLOBALS['xoops']->path($stylesheet))) {
         $stylesheetPath = $GLOBALS['xoops']->path($stylesheet);
-        $stylesheetUrl  = $GLOBALS['xoops']->url("www/{$stylesheet}") . '?v=' . (string)\filemtime($stylesheetPath);
+        $stylesheetUrl  = $GLOBALS['xoops']->url("www/{$stylesheet}") . '?v=' . \filemtime($stylesheetPath);
         $xoTheme->addStylesheet($stylesheetUrl);
     }
 

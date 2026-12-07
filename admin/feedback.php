@@ -1,4 +1,6 @@
-<?php declare(strict_types=1);
+<?php
+
+declare(strict_types=1);
 
 /*
  You may not change or alter any portion of this comment or credits
@@ -31,8 +33,8 @@ $adminObject = Admin::getInstance();
 $feedback = new Mtools\Common\ModuleFeedback();
 
 // It recovered the value of argument op in URL$
-$op                 = Request::getString('op', 'list', 'REQUEST');
-$moduleDirName      = $GLOBALS['xoopsModule']->getVar('dirname');
+$op = Request::getString('op', 'list', 'REQUEST');
+$moduleDirName = $GLOBALS['xoopsModule']->getVar('dirname');
 $moduleDirNameUpper = \mb_strtoupper((string) $moduleDirName);
 xoops_loadLanguage('feedback', $moduleDirName);
 
@@ -42,25 +44,26 @@ switch ($op) {
     case 'list':
     default:
         $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('feedback.php'));
-        $feedback->name  = $GLOBALS['xoopsUser']->getVar('name');
+        $feedback->name = $GLOBALS['xoopsUser']->getVar('name');
         $feedback->email = $GLOBALS['xoopsUser']->getVar('email');
-        $feedback->site  = XOOPS_URL;
+        $feedback->site = XOOPS_URL;
         /** @var \XoopsThemeForm $form */
         $form = $feedback->getFormFeedback();
         echo $form->render();
+
         break;
     case 'send':
         // Security Check
-        if (!$GLOBALS['xoopsSecurity']->check()) {
+        if (! $GLOBALS['xoopsSecurity']->check()) {
             redirect_header('index.php', 3, implode(',', $GLOBALS['xoopsSecurity']->getErrors()));
         }
 
         $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('feedback.php'));
 
-        $your_name  = Request::getString('your_name', '', 'POST');
-        $your_site  = Request::getString('your_site', '', 'POST');
-        $your_mail  = Request::getString('your_mail', '', 'POST');
-        $fb_type    = Request::getString('fb_type', '', 'POST');
+        $your_name = Request::getString('your_name', '', 'POST');
+        $your_site = Request::getString('your_site', '', 'POST');
+        $your_mail = Request::getString('your_mail', '', 'POST');
+        $fb_type = Request::getString('fb_type', '', 'POST');
         $fb_content = Request::getText('fb_content', '', 'POST');
         $fb_content = str_replace(
             ['', '', ''],
@@ -68,13 +71,13 @@ switch ($op) {
             $fb_content
         ); //clean line break from dhtmltextarea
 
-        $title       = constant('_CO_QUOTES_FB_SEND_FOR') . $GLOBALS['xoopsModule']->getVar('dirname');
-        $body        = constant('_CO_QUOTES_FB_NAME') . ': ' . $your_name . '<br>';
-        $body        .= constant('_CO_QUOTES_FB_MAIL') . ': ' . $your_mail . '<br>';
-        $body        .= constant('_CO_QUOTES_FB_SITE') . ': ' . $your_site . '<br>';
-        $body        .= constant('_CO_QUOTES_FB_TYPE') . ': ' . $fb_type . '<br><br>';
-        $body        .= constant('_CO_QUOTES_FB_TYPE_CONTENT') . ':<br>';
-        $body        .= $fb_content;
+        $title = constant('_CO_QUOTES_FB_SEND_FOR') . $GLOBALS['xoopsModule']->getVar('dirname');
+        $body = constant('_CO_QUOTES_FB_NAME') . ': ' . $your_name . '<br>';
+        $body .= constant('_CO_QUOTES_FB_MAIL') . ': ' . $your_mail . '<br>';
+        $body .= constant('_CO_QUOTES_FB_SITE') . ': ' . $your_site . '<br>';
+        $body .= constant('_CO_QUOTES_FB_TYPE') . ': ' . $fb_type . '<br><br>';
+        $body .= constant('_CO_QUOTES_FB_TYPE_CONTENT') . ':<br>';
+        $body .= $fb_content;
         $xoopsMailer = xoops_getMailer();
         $xoopsMailer->useMail();
         $xoopsMailer->setToEmails($GLOBALS['xoopsModule']->getInfo('author_mail'));
@@ -89,10 +92,10 @@ switch ($op) {
         }
 
         // show form with content again
-        $feedback->name    = $your_name;
-        $feedback->email   = $your_mail;
-        $feedback->site    = $your_site;
-        $feedback->type    = $fb_type;
+        $feedback->name = $your_name;
+        $feedback->email = $your_mail;
+        $feedback->site = $your_site;
+        $feedback->type = $fb_type;
         $feedback->content = $fb_content;
         echo '<div align="center" style="width: 80%; padding: 10px; border: 2px solid #ff0000; color: #ff0000; margin-right:auto;margin-left:auto;">
             <h3>' . constant('_CO_QUOTES_FB_SEND_ERROR') . '</h3>

@@ -1,4 +1,6 @@
-<?php declare(strict_types=1);
+<?php
+
+declare(strict_types=1);
 
 /*
  You may not change or alter any portion of this comment or credits
@@ -30,11 +32,10 @@
  * @param $limit
  * @param $offset
  * @param $userid
- * @return array
  */
-function quotes_search($queryarray, $andor, $limit, $offset, $userid)
+function quotes_search($queryarray, $andor, $limit, $offset, $userid): array
 {
-    $andor = \strtoupper((string)$andor);
+    $andor = \strtoupper((string) $andor);
     $andor = \in_array($andor, ['AND', 'OR'], true) ? $andor : 'OR';
 
     $sql = 'SELECT id, name FROM ' . $GLOBALS['xoopsDB']->prefix('quotes_author') . ' WHERE 1 = 1';
@@ -44,27 +45,27 @@ function quotes_search($queryarray, $andor, $limit, $offset, $userid)
     }
 
     if (is_array($queryarray) && $count = count($queryarray)) {
-        $term = $GLOBALS['xoopsDB']->quote('%' . (string)$queryarray[0] . '%');
-        $sql  .= ' AND ((name LIKE ' . $term . ')';
+        $term = $GLOBALS['xoopsDB']->quote('%' . $queryarray[0] . '%');
+        $sql .= ' AND ((name LIKE ' . $term . ')';
 
         for ($i = 1; $i < $count; ++$i) {
-            $term = $GLOBALS['xoopsDB']->quote('%' . (string)$queryarray[$i] . '%');
+            $term = $GLOBALS['xoopsDB']->quote('%' . $queryarray[$i] . '%');
             $sql .= " $andor ";
             $sql .= '(name LIKE ' . $term . ')';
         }
         $sql .= ')';
     }
 
-    $sql    .= ' ORDER BY id DESC';
+    $sql .= ' ORDER BY id DESC';
     $result = $GLOBALS['xoopsDB']->query($sql, $limit, $offset);
-    $ret    = [];
-    $i      = 0;
-    if (!$GLOBALS['xoopsDB']->isResultSet($result) || !($result instanceof \mysqli_result)) {
+    $ret = [];
+    $i = 0;
+    if (! $GLOBALS['xoopsDB']->isResultSet($result) || ! ($result instanceof \mysqli_result)) {
         return $ret;
     }
     while (false !== ($row = (($GLOBALS['xoopsDB']->isResultSet($result) && ($result instanceof \mysqli_result)) ? $GLOBALS['xoopsDB']->fetchArray($result) : false))) {
         $ret[$i]['image'] = 'assets/images/icons/32/_search.png';
-        $ret[$i]['link']  = 'author.php?op=view&id=' . (int)$row['id'];
+        $ret[$i]['link'] = 'author.php?op=view&id=' . (int) $row['id'];
         $ret[$i]['title'] = $row['name'];
         ++$i;
     }

@@ -1,4 +1,6 @@
-<?php declare(strict_types=1);
+<?php
+
+declare(strict_types=1);
 
 /*
  You may not change or alter any portion of this comment or credits
@@ -23,9 +25,9 @@ use Xmf\Module\Admin;
 use XoopsModules\Quotes\Helper;
 
 /** @var Helper $helper */
-require \dirname(__DIR__) . '/bootstrap.php';
+require __DIR__ . '/../bootstrap.php';
 
-$moduleDirName      = \basename(\dirname(__DIR__));
+$moduleDirName = \basename(\dirname(__DIR__));
 $moduleDirNameUpper = \mb_strtoupper($moduleDirName);
 
 $helper = Helper::getInstance();
@@ -33,7 +35,7 @@ $helper->loadLanguage('common');
 $helper->loadLanguage('feedback');
 
 // get path to icons
-$pathIcon32    = Admin::menuIconPath('');
+$pathIcon32 = Admin::menuIconPath('');
 $pathModIcon32 = \Xoops\Helpers\Service\Url::module($moduleDirName, 'assets/images/icons/32/');
 if (is_object($helper->getModule()) && false !== $helper->getModule()->getInfo('modicons32')) {
     $pathModIcon32 = $helper->url($helper->getModule()->getInfo('modicons32'));
@@ -43,56 +45,56 @@ $adminObject = Admin::getInstance();
 
 $adminmenu[] = [
     'title' => _MI_QUOTES_ADMENU1,
-    'link'  => 'admin/index.php',
-    'icon'  => "{$pathIcon32}/home.png",
+    'link' => 'admin/index.php',
+    'icon' => "{$pathIcon32}/home.png",
 ];
 
 $adminmenu[] = [
     'title' => _MI_QUOTES_ADMENU2,
-    'link'  => 'admin/quote.php',
-    'icon'  => "{$pathIcon32}/insert_table_row.png",
+    'link' => 'admin/quote.php',
+    'icon' => "{$pathIcon32}/insert_table_row.png",
 ];
 
 $adminmenu[] = [
     'title' => _MI_QUOTES_ADMENU3,
-    'link'  => 'admin/category.php',
-    'icon'  => "{$pathIcon32}/category.png",
+    'link' => 'admin/category.php',
+    'icon' => "{$pathIcon32}/category.png",
 ];
 
 $adminmenu[] = [
     'title' => _MI_QUOTES_ADMENU4,
-    'link'  => 'admin/author.php',
-    'icon'  => "{$pathIcon32}/user-icon.png",
+    'link' => 'admin/author.php',
+    'icon' => "{$pathIcon32}/user-icon.png",
 ];
 
 $adminmenu[] = [
     'title' => _MI_QUOTES_ADMENU8,
-    'link'  => 'admin/permissions.php',
-    'icon'  => "{$pathIcon32}/permissions.png",
+    'link' => 'admin/permissions.php',
+    'icon' => "{$pathIcon32}/permissions.png",
 ];
 
 $adminmenu[] = [
     'title' => _MI_QUOTES_ADMENU5,
-    'link'  => 'admin/feedback.php',
-    'icon'  => "{$pathIcon32}/mail_foward.png",
+    'link' => 'admin/feedback.php',
+    'icon' => "{$pathIcon32}/mail_foward.png",
 ];
 
 $adminmenu[] = [
     'title' => constant('_CO_QUOTES_BLOCKS'),
-    'link'  => 'admin/blocksadmin.php',
-    'icon'  => "{$pathIcon32}/block.png",
+    'link' => 'admin/blocksadmin.php',
+    'icon' => "{$pathIcon32}/block.png",
 ];
 
 if (is_object($helper->getModule()) && $helper->getConfig('displayDeveloperTools')) {
     $adminmenu[] = [
         'title' => _MI_QUOTES_ADMENU6,
-        'link'  => 'admin/migrate.php',
-        'icon'  => "{$pathIcon32}/database_go.png",
+        'link' => 'admin/migrate.php',
+        'icon' => "{$pathIcon32}/database_go.png",
     ];
 }
 
 $adminmenu[] = [
     'title' => _MI_QUOTES_ADMENU7,
-    'link'  => 'admin/about.php',
-    'icon'  => "{$pathIcon32}/about.png",
+    'link' => 'admin/about.php',
+    'icon' => "{$pathIcon32}/about.png",
 ];

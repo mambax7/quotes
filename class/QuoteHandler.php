@@ -1,4 +1,6 @@
-<?php declare(strict_types=1);
+<?php
+
+declare(strict_types=1);
 
 namespace XoopsModules\Quotes;
 
@@ -50,7 +52,7 @@ class QuoteHandler extends \XoopsPersistableObjectHandler
     #[\Override]
     public function create($isNew = true)
     {
-        $obj         = parent::create($isNew);
+        $obj = parent::create($isNew);
         $obj->helper = $this->helper;
 
         return $obj;
@@ -69,9 +71,9 @@ class QuoteHandler extends \XoopsPersistableObjectHandler
      */
     public function saveFromRequest(Helper $helper, bool $isAdmin = true, ?int $authorIdOverride = null): array
     {
-        $id     = \Xmf\Request::getInt('id', 0, 'POST');
+        $id = \Xmf\Request::getInt('id', 0, 'POST');
         $object = $id > 0 ? $this->get($id) : $this->create();
-        if (!\is_object($object)) {
+        if (! \is_object($object)) {
             $object = $this->create();
         }
         $isNew = $object->isNew();
@@ -102,7 +104,7 @@ class QuoteHandler extends \XoopsPersistableObjectHandler
 
         $object->setVar('updated', \time());
 
-        $ok = (bool)$this->insert($object);
+        $ok = (bool) $this->insert($object);
 
         return ['ok' => $ok, 'object' => $object, 'errors' => $ok ? '' : $object->getHtmlErrors()];
     }
@@ -112,6 +114,6 @@ class QuoteHandler extends \XoopsPersistableObjectHandler
      */
     private function currentUid(): int
     {
-        return ($GLOBALS['xoopsUser'] instanceof \XoopsUser) ? (int)$GLOBALS['xoopsUser']->getVar('uid') : 0;
+        return ($GLOBALS['xoopsUser'] instanceof \XoopsUser) ? (int) $GLOBALS['xoopsUser']->getVar('uid') : 0;
     }
 }

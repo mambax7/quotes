@@ -1,4 +1,6 @@
-<?php declare(strict_types=1);
+<?php
+
+declare(strict_types=1);
 
 /**
  * You may not change or alter any portion of this comment or credits
@@ -23,15 +25,15 @@ use XoopsModules\Quotes\Helper;
 require __DIR__ . '/admin_header.php';
 xoops_cp_header();
 
-$moduleDirName      = $helper->getDirname();
+$moduleDirName = $helper->getDirname();
 $moduleDirNameUpper = \mb_strtoupper($moduleDirName);
 
 /** @var \XoopsMySQLDatabase $xoopsDB */
-$xoopsDB     = \XoopsDatabaseFactory::getDatabaseConnection();
+$xoopsDB = \XoopsDatabaseFactory::getDatabaseConnection();
 $blocksadmin = new Blocksadmin($xoopsDB, $helper);
 
-if (!is_object($GLOBALS['xoopsUser']) || !is_object($xoopsModule)
-    || !$GLOBALS['xoopsUser']->isAdmin($xoopsModule->mid())) {
+if (! is_object($GLOBALS['xoopsUser']) || ! is_object($xoopsModule)
+    || ! $GLOBALS['xoopsUser']->isAdmin($xoopsModule->mid())) {
     exit(constant('_CO_QUOTES_ERROR403'));
 }
 if ($GLOBALS['xoopsUser']->isAdmin($xoopsModule->mid())) {
@@ -87,7 +89,7 @@ if ($GLOBALS['xoopsUser']->isAdmin($xoopsModule->mid())) {
 
     if ('delete' === $op) {
         if (Request::hasVar('ok', 'POST') && 1 === Request::getInt('ok', 0, 'POST')) {
-            if (!$GLOBALS['xoopsSecurity']->check()) {
+            if (! $GLOBALS['xoopsSecurity']->check()) {
                 redirect_header($helper->url('admin/blocksadmin.php'), 3, implode(',', $GLOBALS['xoopsSecurity']->getErrors()));
             }
             $blocksadmin->deleteBlock($bid);
@@ -103,33 +105,33 @@ if ($GLOBALS['xoopsUser']->isAdmin($xoopsModule->mid())) {
     }
 
     if ('edit_ok' === $op) {
-        if (!$GLOBALS['xoopsSecurity']->check()) {
+        if (! $GLOBALS['xoopsSecurity']->check()) {
             redirect_header($helper->url('admin/blocksadmin.php'), 3, implode(',', $GLOBALS['xoopsSecurity']->getErrors()));
         }
-        $bid        = Request::getInt('bid', 0, 'POST');
-        $btitle     = Request::getString('btitle', '', 'POST');
-        $bside      = Request::getString('bside', '', 'POST');
-        $bweight    = Request::getString('bweight', '', 'POST');
-        $bvisible   = Request::getString('bvisible', '', 'POST');
+        $bid = Request::getInt('bid', 0, 'POST');
+        $btitle = Request::getString('btitle', '', 'POST');
+        $bside = Request::getString('bside', '', 'POST');
+        $bweight = Request::getString('bweight', '', 'POST');
+        $bvisible = Request::getString('bvisible', '', 'POST');
         $bcachetime = Request::getString('bcachetime', '', 'POST');
-        $bmodule    = Request::getArray('bmodule', [], 'POST');
-        $options    = Request::getArray('options', [], 'POST');
-        $groups     = Request::getArray('groups', [], 'POST');
+        $bmodule = Request::getArray('bmodule', [], 'POST');
+        $options = Request::getArray('options', [], 'POST');
+        $groups = Request::getArray('groups', [], 'POST');
         $blocksadmin->updateBlock($bid, $btitle, $bside, $bweight, $bvisible, $bcachetime, $bmodule, $options, $groups);
     }
 
     if ('clone_ok' === $op) {
-        if (!$GLOBALS['xoopsSecurity']->check()) {
+        if (! $GLOBALS['xoopsSecurity']->check()) {
             redirect_header($helper->url('admin/blocksadmin.php'), 3, implode(',', $GLOBALS['xoopsSecurity']->getErrors()));
         }
-        $bid        = Request::getInt('bid', 0, 'POST');
-        $bside      = Request::getString('bside', '', 'POST');
-        $bweight    = Request::getString('bweight', '', 'POST');
-        $bvisible   = Request::getString('bvisible', '', 'POST');
+        $bid = Request::getInt('bid', 0, 'POST');
+        $bside = Request::getString('bside', '', 'POST');
+        $bweight = Request::getString('bweight', '', 'POST');
+        $bvisible = Request::getString('bvisible', '', 'POST');
         $bcachetime = Request::getString('bcachetime', '', 'POST');
-        $bmodule    = Request::getArray('bmodule', [], 'POST');
-        $options    = Request::getArray('options', [], 'POST');
-        $groups     = Request::getArray('groups', [], 'POST');
+        $bmodule = Request::getArray('bmodule', [], 'POST');
+        $options = Request::getArray('options', [], 'POST');
+        $groups = Request::getArray('groups', [], 'POST');
         $blocksadmin->isBlockCloned($bid, $bside, $bweight, $bvisible, $bcachetime, $bmodule, $options, $groups);
     }
 } else {

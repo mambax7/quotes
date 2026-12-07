@@ -1,4 +1,6 @@
-<?php declare(strict_types=1);
+<?php
+
+declare(strict_types=1);
 
 /*
  You may not change or alter any portion of this comment or credits
@@ -12,7 +14,7 @@
 
 use XoopsModules\Quotes\Helper;
 
-require_once \dirname(__DIR__) . '/bootstrap.php';
+require_once __DIR__ . '/../bootstrap.php';
 
 if (\function_exists('xoops_loadLanguage')) {
     \xoops_loadLanguage('blocks', 'quotes');
@@ -21,18 +23,18 @@ if (\function_exists('xoops_loadLanguage')) {
 
 function showQuotesCategory(array $options): array
 {
-    if (!\class_exists(Helper::class) || '' !== quotes_mtools_dependency_error()) {
+    if (! \class_exists(Helper::class) || '' !== quotes_mtools_dependency_error()) {
         return ['items' => []];
     }
 
-    $limit       = \max(1, (int)($options[1] ?? 5));
-    $titleLength = \max(20, (int)($options[2] ?? 80));
+    $limit = \max(1, (int) ($options[1] ?? 5));
+    $titleLength = \max(20, (int) ($options[2] ?? 80));
     $selectedIds = quotes_category_block_selected_ids($options);
 
     try {
-        $helper          = Helper::getInstance();
+        $helper = Helper::getInstance();
         $categoryHandler = $helper->getHandler('Category');
-        $criteria        = new \CriteriaCompo(new \Criteria('online', 1));
+        $criteria = new \CriteriaCompo(new \Criteria('online', 1));
         if ([] !== $selectedIds) {
             $criteria->add(new \Criteria('id', $selectedIds, 'IN'));
         }
@@ -42,20 +44,20 @@ function showQuotesCategory(array $options): array
 
         $items = [];
         foreach ($categoryHandler->getAll($criteria) as $categoryObject) {
-            $image = quotes_category_block_image((string)$categoryObject->getVar('image'));
+            $image = quotes_category_block_image((string) $categoryObject->getVar('image'));
             $items[] = [
-                'id'          => (int)$categoryObject->getVar('id'),
-                'title'       => (string)$categoryObject->getVar('title'),
-                'description' => quotes_category_block_excerpt((string)$categoryObject->getVar('description', 'n'), $titleLength),
-                'color'       => quotes_category_block_color((string)$categoryObject->getVar('color')),
-                'image'       => '' !== $image ? \Xoops\Helpers\Service\Url::moduleUpload('quotes', 'category/' . \rawurlencode($image)) : '',
-                'url'         => \Xoops\Helpers\Service\Url::module('quotes', 'category.php', ['op' => 'view', 'id' => (int)$categoryObject->getVar('id')]),
+                'id' => (int) $categoryObject->getVar('id'),
+                'title' => (string) $categoryObject->getVar('title'),
+                'description' => quotes_category_block_excerpt((string) $categoryObject->getVar('description', 'n'), $titleLength),
+                'color' => quotes_category_block_color((string) $categoryObject->getVar('color')),
+                'image' => '' !== $image ? \Xoops\Helpers\Service\Url::moduleUpload('quotes', 'category/' . \rawurlencode($image)) : '',
+                'url' => \Xoops\Helpers\Service\Url::module('quotes', 'category.php', ['op' => 'view', 'id' => (int) $categoryObject->getVar('id')]),
             ];
         }
 
         return [
             'items' => $items,
-            'url'   => \Xoops\Helpers\Service\Url::module('quotes', 'category.php'),
+            'url' => \Xoops\Helpers\Service\Url::module('quotes', 'category.php'),
         ];
     } catch (\Throwable) {
         return ['items' => []];
@@ -64,32 +66,32 @@ function showQuotesCategory(array $options): array
 
 function editQuotesCategory(array $options): string
 {
-    $limit       = \max(1, (int)($options[1] ?? 5));
-    $titleLength = \max(20, (int)($options[2] ?? 80));
+    $limit = \max(1, (int) ($options[1] ?? 5));
+    $titleLength = \max(20, (int) ($options[2] ?? 80));
     $selectedIds = quotes_category_block_selected_ids($options);
 
-    $form = quotes_category_block_input_row(\defined('_MB_QUOTES_DISPLAY') ? \_MB_QUOTES_DISPLAY : 'Items to display', 'options[1]', (string)$limit);
-    $form .= quotes_category_block_input_row(\defined('_MB_QUOTES_TITLELENGTH') ? \_MB_QUOTES_TITLELENGTH : 'Text length', 'options[2]', (string)$titleLength);
+    $form = quotes_category_block_input_row(\defined('_MB_QUOTES_DISPLAY') ? \_MB_QUOTES_DISPLAY : 'Items to display', 'options[1]', (string) $limit);
+    $form .= quotes_category_block_input_row(\defined('_MB_QUOTES_TITLELENGTH') ? \_MB_QUOTES_TITLELENGTH : 'Text length', 'options[2]', (string) $titleLength);
     $form .= "<input type='hidden' name='options[0]' value='1'>";
 
-    if (!\class_exists(Helper::class)) {
+    if (! \class_exists(Helper::class)) {
         return $form;
     }
 
     try {
-        $helper          = Helper::getInstance();
+        $helper = Helper::getInstance();
         $categoryHandler = $helper->getHandler('Category');
-        $criteria        = new \CriteriaCompo(new \Criteria('online', 1));
+        $criteria = new \CriteriaCompo(new \Criteria('online', 1));
         $criteria->setSort('title');
         $criteria->setOrder('ASC');
 
-        $form .= "<label>" . quotes_category_block_escape(\defined('_MB_QUOTES_CATTODISPLAY') ? \_MB_QUOTES_CATTODISPLAY : 'Items to display') . "</label><br>";
+        $form .= '<label>' . quotes_category_block_escape(\defined('_MB_QUOTES_CATTODISPLAY') ? \_MB_QUOTES_CATTODISPLAY : 'Items to display') . '</label><br>';
         $form .= "<select name='options[]' multiple='multiple' size='6'>";
         $form .= "<option value='0'" . ([] === $selectedIds ? " selected='selected'" : '') . '>' . quotes_category_block_escape(\defined('_MB_QUOTES_ALLCAT') ? \_MB_QUOTES_ALLCAT : 'All') . '</option>';
         foreach ($categoryHandler->getAll($criteria) as $categoryObject) {
-            $id       = (int)$categoryObject->getVar('id');
+            $id = (int) $categoryObject->getVar('id');
             $selected = \in_array($id, $selectedIds, true) ? " selected='selected'" : '';
-            $form     .= "<option value='{$id}'{$selected}>" . quotes_category_block_escape((string)$categoryObject->getVar('title')) . '</option>';
+            $form .= "<option value='{$id}'{$selected}>" . quotes_category_block_escape((string) $categoryObject->getVar('title')) . '</option>';
         }
         $form .= '</select>';
     } catch (\Throwable) {
@@ -101,7 +103,7 @@ function editQuotesCategory(array $options): string
 
 function quotes_category_block_selected_ids(array $options): array
 {
-    $raw = \array_map('intval', \array_slice($options, 3));
+    $raw = \array_map(intval(...), \array_slice($options, 3));
     if (\in_array(0, $raw, true)) {
         return [];
     }

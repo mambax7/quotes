@@ -1,4 +1,6 @@
-<?php declare(strict_types=1);
+<?php
+
+declare(strict_types=1);
 
 namespace XoopsModules\Quotes;
 
@@ -31,15 +33,10 @@ use XoopsModules\Quotes;
  */
 class Quote extends \XoopsObject
 {
-    private $id;
-    private $cid;
-    private $author_id;
-    private $quote;
-    private $online;
-    private $created;
-    private $updated;
-
-    public  $helper;
+    public $helper;
+    /**
+     * @var \Xmf\Module\Helper\Permission
+     */
     public $permHelper;
 
     /**
@@ -69,9 +66,7 @@ class Quote extends \XoopsObject
      */
     public function getForm()
     {
-        $form = new Form\QuoteForm($this);
-
-        return $form;
+        return new Form\QuoteForm($this);
     }
 
     /**

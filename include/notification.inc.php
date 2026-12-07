@@ -1,4 +1,6 @@
-<?php declare(strict_types=1);
+<?php
+
+declare(strict_types=1);
 
 /*
  You may not change or alter any portion of this comment or credits
@@ -27,17 +29,17 @@ use Xmf\Language;
  * @param $category
  * @param $item_id
  */
-function quotes_notify_iteminfo($category, $item_id)
+function quotes_notify_iteminfo($category, $item_id): ?array
 {
     $moduleDirName = \basename(\dirname(__DIR__));
 
     if (empty($GLOBALS['xoopsModule']) || 'quotes' !== $GLOBALS['xoopsModule']->getVar('dirname')) {
         /** @var \XoopsModuleHandler $moduleHandler */
         $moduleHandler = xoops_getHandler('module');
-        $module        = $moduleHandler->getByDirname('quotes');
+        $module = $moduleHandler->getByDirname('quotes');
         /** @var \XoopsConfigHandler \$configHandler */
         $configHandler = xoops_getHandler('config');
-        $config        = $configHandler->getConfigsByCat(0, $module->getVar('mid'));
+        $config = $configHandler->getConfigsByCat(0, $module->getVar('mid'));
     } else {
         $module = $GLOBALS['xoopsModule'];
         $config = $GLOBALS['xoopsModuleConfig'];
@@ -47,16 +49,16 @@ function quotes_notify_iteminfo($category, $item_id)
 
     if ('global' === $category) {
         $item['name'] = '';
-        $item['url']  = '';
+        $item['url'] = '';
 
         return $item;
     }
 
     if ('category' === $category) {
         // Assume we have a valid category id
-        $sql    = 'SELECT title FROM ' . $GLOBALS['xoopsDB']->prefix('quotes_category') . ' WHERE id = ' . (int)$item_id;
+        $sql = 'SELECT title FROM ' . $GLOBALS['xoopsDB']->prefix('quotes_category') . ' WHERE id = ' . (int) $item_id;
         $result = $GLOBALS['xoopsDB']->query($sql);
-        if (!$GLOBALS['xoopsDB']->isResultSet($result) || !($result instanceof \mysqli_result)) {
+        if (! $GLOBALS['xoopsDB']->isResultSet($result) || ! ($result instanceof \mysqli_result)) {
             return null;
         }
         $row = (($GLOBALS['xoopsDB']->isResultSet($result) && ($result instanceof \mysqli_result)) ? $GLOBALS['xoopsDB']->fetchArray($result) : false);
@@ -64,16 +66,16 @@ function quotes_notify_iteminfo($category, $item_id)
             return null;
         }
         $item['name'] = $row['title'];
-        $item['url']  = \Xoops\Helpers\Service\Url::module((string)$module->getVar('dirname'), 'category.php', ['op' => 'view', 'id' => (int)$item_id]);
+        $item['url'] = \Xoops\Helpers\Service\Url::module((string) $module->getVar('dirname'), 'category.php', ['op' => 'view', 'id' => (int) $item_id]);
 
         return $item;
     }
 
     if ('file' === $category) {
         // Assume we have a valid link id
-        $sql    = 'SELECT id, quote FROM ' . $GLOBALS['xoopsDB']->prefix('quotes_quote') . ' WHERE id = ' . (int)$item_id;
+        $sql = 'SELECT id, quote FROM ' . $GLOBALS['xoopsDB']->prefix('quotes_quote') . ' WHERE id = ' . (int) $item_id;
         $result = $GLOBALS['xoopsDB']->query($sql);
-        if (!$GLOBALS['xoopsDB']->isResultSet($result) || !($result instanceof \mysqli_result)) {
+        if (! $GLOBALS['xoopsDB']->isResultSet($result) || ! ($result instanceof \mysqli_result)) {
             return null;
         }
         $row = (($GLOBALS['xoopsDB']->isResultSet($result) && ($result instanceof \mysqli_result)) ? $GLOBALS['xoopsDB']->fetchArray($result) : false);
@@ -81,7 +83,7 @@ function quotes_notify_iteminfo($category, $item_id)
             return null;
         }
         $item['name'] = $row['quote'];
-        $item['url']  = \Xoops\Helpers\Service\Url::module((string)$module->getVar('dirname'), 'quote.php', ['op' => 'view', 'id' => (int)$row['id']]);
+        $item['url'] = \Xoops\Helpers\Service\Url::module((string) $module->getVar('dirname'), 'quote.php', ['op' => 'view', 'id' => (int) $row['id']]);
 
         return $item;
     }

@@ -1,9 +1,11 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Tests\Unit;
 
-use QuotesCorePreload;
 use PHPUnit\Framework\TestCase;
+use QuotesCorePreload;
 
 /**
  * Class QuotesCorePreloadTest.
@@ -12,6 +14,8 @@ use PHPUnit\Framework\TestCase;
  */
 final class QuotesCorePreloadTest extends TestCase
 {
+    use \RequiresXoops;
+
     private QuotesCorePreload $quotesCorePreload;
 
     /**
@@ -20,6 +24,8 @@ final class QuotesCorePreloadTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+
+        $this->requiresXoops();
 
         /** @todo Correctly instantiate tested object to use it. */
         $this->quotesCorePreload = new QuotesCorePreload();
