@@ -32,3 +32,9 @@
 /.git-blame-ignore-revs export-ignore
 /composer.lock          export-ignore
 /CHANGELOG.md           export-ignore
+
+# Qodana development configuration
+/.qodana export-ignore
+/qodana.yaml export-ignore
+/docs/QODANA.md export-ignore
+/.github/workflows/qodana.yml export-ignore

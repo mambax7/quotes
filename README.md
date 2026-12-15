@@ -38,3 +38,10 @@ To contribute to the Tutorial, [fork it on GitHub](https://github.com/XoopsDocs/
 Please visit us on  [https://xoops.org](https://xoops.org)
 
 Current and upcoming "next generation" versions of XOOPS CMS are crafted on GitHub at: https://github.com/XOOPS
+
+## Qodana inspections
+
+The optional Qodana workflow runs alongside existing quality checks. Add this
+repository's `QODANA_TOKEN` secret to enable it; runs without the token print a
+skip notice. See [Qodana setup and scope](docs/QODANA.md). No module-local
+development vendor directory is required.
