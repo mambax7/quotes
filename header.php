@@ -19,7 +19,7 @@
  * @license         GNU GPL 2.0 or later (https://www.gnu.org/licenses/gpl-2.0.html)
  */
 
-use XoopsModules\Mtools;
+use Xoops\ModuleTools;
 use XoopsModules\Quotes\Helper;
 use XoopsModules\Quotes\Utility;
 
@@ -31,9 +31,9 @@ require_once \dirname(__DIR__, 2) . '/mainfile.php';
 
 require __DIR__ . '/bootstrap.php';
 
-$mtoolsDependencyError = quotes_mtools_dependency_error();
-if ('' !== $mtoolsDependencyError) {
-    redirect_header(XOOPS_URL, 3, $mtoolsDependencyError);
+$moduletoolsDependencyError = quotes_moduletools_dependency_error();
+if ('' !== $moduletoolsDependencyError) {
+    redirect_header(XOOPS_URL, 3, $moduletoolsDependencyError);
     exit;
 }
 
@@ -44,7 +44,7 @@ quotes_ensure_core_config_defaults();
 
 $helper       = Helper::getInstance();
 $utility      = new Utility();
-$configurator = Mtools\Common\Configurator::forModule($helper);
+$configurator = ModuleTools\Common\Configurator::forModule($helper);
 $copyright    = $configurator->modCopyright;
 
 $modulePath = XOOPS_ROOT_PATH . '/modules/' . $moduleDirName;

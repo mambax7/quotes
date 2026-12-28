@@ -15,15 +15,15 @@
 
 - XOOPS 2.7.0+
 - PHP 8.2+
-- mtools 1.1.0+ installed and active
+- ModuleTools (part of XOOPS 2.7.5 and later)
 
-Quotes is the reference consumer for the mTools shared-helper architecture. It
-declares `min_modules => ['mtools' => '1.1.0']`, loads the public mTools
-bootstrap, and keeps its own quote/category/author templates and handlers local
+Quotes is the reference consumer for the ModuleTools shared-helper architecture. It
+uses the ModuleTools library of the core, checks it in
+`bootstrap, and keeps its own quote/category/author templates and handlers local
 to the Quotes module.
 
 Recent work has focused on making Quotes a practical example for other module
-authors: dependency checks, shared mTools bootstrap usage, polished public
+authors: dependency checks, shared ModuleTools usage, polished public
 templates, improved blocks, category quote cards, author images, and
 theme-aware styling are all kept visible in this module for reference.
 

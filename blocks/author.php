@@ -23,7 +23,7 @@ if (\function_exists('xoops_loadLanguage')) {
 
 function showQuotesAuthor(array $options): array
 {
-    if (! \class_exists(Helper::class) || '' !== quotes_mtools_dependency_error()) {
+    if (! \class_exists(Helper::class) || '' !== quotes_moduletools_dependency_error()) {
         return ['items' => []];
     }
 

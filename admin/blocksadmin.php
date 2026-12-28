@@ -17,7 +17,7 @@ declare(strict_types=1);
 
 use Xmf\Module\Admin;
 use Xmf\Request;
-use XoopsModules\Mtools\Common\Blocksadmin;
+use Xoops\ModuleTools\Common\Blocksadmin;
 use XoopsModules\Quotes\Helper;
 
 /** @var Admin $adminObject */

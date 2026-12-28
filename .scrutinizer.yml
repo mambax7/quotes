@@ -11,7 +11,6 @@ build:
           # to install a specific release tag or branch instead.
           - git clone --depth=1 https://github.com/XOOPS/XoopsCore27
           # - git clone --depth=1 https://github.com/mambax7/tag
-          - git clone --depth=1 https://github.com/mambax7/mtools
       project_setup:
         override: true
       tests:
@@ -21,4 +20,3 @@ filter:
   dependency_paths:
     - XoopsCore27/*
     # - tag/*
-    - mtools/*

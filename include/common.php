@@ -37,7 +37,7 @@ $moduleDirNameUpper = \mb_strtoupper($moduleDirName);
 $db = \XoopsDatabaseFactory::getDatabaseConnection();
 $helper = Helper::getInstance();
 $utility = new Utility();
-//$configurator = new \XoopsModules\Mtools\Common\Configurator($helper->path());
+//$configurator = new \Xoops\ModuleTools\Common\Configurator($helper->path());
 
 $helper->loadLanguage('common');
 
@@ -55,7 +55,7 @@ $pathIcon32 = Admin::iconUrl('', '32');
 
 // Standard {UP}_* path/URL constants from the shared, helper-backed module context
 // (replaces the hand-built XOOPS_URL/XOOPS_ROOT_PATH concatenation block).
-$context = \XoopsModules\Mtools\Module\ModuleContext::fromHelper($helper);
+$context = \Xoops\ModuleTools\Module\ModuleContext::fromHelper($helper);
 $context->defineConstants();
 
 // Module-specific constants not covered by the standard set.

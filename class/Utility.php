@@ -23,13 +23,13 @@ namespace XoopsModules\Quotes;
  * @license         GNU GPL 2.0 or later (https://www.gnu.org/licenses/gpl-2.0.html)
  */
 
-use XoopsModules\Mtools;
+use Xoops\ModuleTools;
 use XoopsModules\Quotes;
 
 /**
  * Class Utility
  */
-class Utility extends Mtools\Common\SysUtility
+class Utility extends ModuleTools\Common\SysUtility
 {
     //--------------- Custom module methods -----------------------------
 }

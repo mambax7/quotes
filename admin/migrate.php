@@ -23,7 +23,7 @@ declare(strict_types=1);
 
 use Xmf\Module\Admin;
 use Xmf\Request;
-use XoopsModules\Mtools;
+use Xoops\ModuleTools;
 use XoopsModules\Quotes\Helper;
 
 /** @var Admin $adminObject */
@@ -50,10 +50,10 @@ echo <<<EOF
     </form>
     EOF;
 
-/** @var Mtools\Common\Configurator $configurator */
-$configurator = Mtools\Common\Configurator::forModule($helper);
+/** @var ModuleTools\Common\Configurator $configurator */
+$configurator = ModuleTools\Common\Configurator::forModule($helper);
 
-$migrator = new Mtools\Common\Migrate($configurator);
+$migrator = new ModuleTools\Common\Migrate($configurator);
 
 $op = Request::getCmd('op', 'show', 'REQUEST');
 $opShow = Request::getCmd('show', '', 'POST');

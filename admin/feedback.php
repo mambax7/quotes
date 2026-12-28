@@ -23,14 +23,14 @@ declare(strict_types=1);
 
 use Xmf\Module\Admin;
 use Xmf\Request;
-use XoopsModules\Mtools;
+use Xoops\ModuleTools;
 use XoopsModules\Quotes;
 
 require_once __DIR__ . '/admin_header.php';
 
 $adminObject = Admin::getInstance();
 
-$feedback = new Mtools\Common\ModuleFeedback();
+$feedback = new ModuleTools\Common\ModuleFeedback();
 
 // It recovered the value of argument op in URL$
 $op = Request::getString('op', 'list', 'REQUEST');

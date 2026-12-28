@@ -35,9 +35,9 @@ require_once \dirname(__DIR__, 3) . '/class/xoopsformloader.php';
 
 require __DIR__ . '/../bootstrap.php';
 
-$mtoolsDependencyError = quotes_mtools_dependency_error();
-if ('' !== $mtoolsDependencyError) {
-    redirect_header(XOOPS_URL . '/admin.php', 3, $mtoolsDependencyError);
+$moduletoolsDependencyError = quotes_moduletools_dependency_error();
+if ('' !== $moduletoolsDependencyError) {
+    redirect_header(XOOPS_URL . '/admin.php', 3, $moduletoolsDependencyError);
     exit;
 }
 

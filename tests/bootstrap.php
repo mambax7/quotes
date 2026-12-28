@@ -24,15 +24,6 @@ declare(strict_types=1);
 require_once __DIR__ . '/../vendor/autoload.php';
 require_once __DIR__ . '/helpers/RequiresXoops.php';
 
-// quotes consumes mtools: class/Utility.php extends XoopsModules\Mtools\Common\SysUtility.
-// In unit-only CI (no booted XOOPS) the sibling module's PSR-4 autoload is not otherwise
-// registered, so load mtools' PUBLIC bootstrap (registers the namespace + API contract;
-// side-effect-free) when the sibling checkout is present. Harmless if absent.
-$mtoolsBootstrap = __DIR__ . '/../../mtools/bootstrap.php';
-if (is_file($mtoolsBootstrap)) {
-    require_once $mtoolsBootstrap;
-}
-
 $xoopsRoot = getenv('XOOPS_ROOT_PATH') ?: '';
 $integration = false;
 

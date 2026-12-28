@@ -20,7 +20,7 @@
  */
 
 use Xmf\Request;
-use XoopsModules\Mtools\Common\TestdataSample;
+use Xoops\ModuleTools\Common\TestdataSample;
 use XoopsModules\Quotes\Helper;
 
 /** @var Helper $helper */

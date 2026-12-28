@@ -355,43 +355,43 @@ parameters:
 			path: admin/blocksadmin.php
 
 		-
-			message: '#^Call to method cloneBlock\(\) on an unknown class XoopsModules\\Mtools\\Common\\Blocksadmin\.$#'
+			message: '#^Call to method cloneBlock\(\) on an unknown class Xoops\\ModuleTools\\Common\\Blocksadmin\.$#'
 			identifier: class.notFound
 			count: 1
 			path: admin/blocksadmin.php
 
 		-
-			message: '#^Call to method deleteBlock\(\) on an unknown class XoopsModules\\Mtools\\Common\\Blocksadmin\.$#'
+			message: '#^Call to method deleteBlock\(\) on an unknown class Xoops\\ModuleTools\\Common\\Blocksadmin\.$#'
 			identifier: class.notFound
 			count: 1
 			path: admin/blocksadmin.php
 
 		-
-			message: '#^Call to method editBlock\(\) on an unknown class XoopsModules\\Mtools\\Common\\Blocksadmin\.$#'
+			message: '#^Call to method editBlock\(\) on an unknown class Xoops\\ModuleTools\\Common\\Blocksadmin\.$#'
 			identifier: class.notFound
 			count: 1
 			path: admin/blocksadmin.php
 
 		-
-			message: '#^Call to method isBlockCloned\(\) on an unknown class XoopsModules\\Mtools\\Common\\Blocksadmin\.$#'
+			message: '#^Call to method isBlockCloned\(\) on an unknown class Xoops\\ModuleTools\\Common\\Blocksadmin\.$#'
 			identifier: class.notFound
 			count: 1
 			path: admin/blocksadmin.php
 
 		-
-			message: '#^Call to method listBlocks\(\) on an unknown class XoopsModules\\Mtools\\Common\\Blocksadmin\.$#'
+			message: '#^Call to method listBlocks\(\) on an unknown class Xoops\\ModuleTools\\Common\\Blocksadmin\.$#'
 			identifier: class.notFound
 			count: 1
 			path: admin/blocksadmin.php
 
 		-
-			message: '#^Call to method orderBlock\(\) on an unknown class XoopsModules\\Mtools\\Common\\Blocksadmin\.$#'
+			message: '#^Call to method orderBlock\(\) on an unknown class Xoops\\ModuleTools\\Common\\Blocksadmin\.$#'
 			identifier: class.notFound
 			count: 1
 			path: admin/blocksadmin.php
 
 		-
-			message: '#^Call to method updateBlock\(\) on an unknown class XoopsModules\\Mtools\\Common\\Blocksadmin\.$#'
+			message: '#^Call to method updateBlock\(\) on an unknown class Xoops\\ModuleTools\\Common\\Blocksadmin\.$#'
 			identifier: class.notFound
 			count: 1
 			path: admin/blocksadmin.php
@@ -427,7 +427,7 @@ parameters:
 			path: admin/blocksadmin.php
 
 		-
-			message: '#^Instantiated class XoopsModules\\Mtools\\Common\\Blocksadmin not found\.$#'
+			message: '#^Instantiated class Xoops\\ModuleTools\\Common\\Blocksadmin not found\.$#'
 			identifier: class.notFound
 			count: 1
 			path: admin/blocksadmin.php
@@ -715,31 +715,31 @@ parameters:
 			path: admin/category.php
 
 		-
-			message: '#^Access to property \$content on an unknown class XoopsModules\\Mtools\\Common\\ModuleFeedback\.$#'
+			message: '#^Access to property \$content on an unknown class Xoops\\ModuleTools\\Common\\ModuleFeedback\.$#'
 			identifier: class.notFound
 			count: 2
 			path: admin/feedback.php
 
 		-
-			message: '#^Access to property \$email on an unknown class XoopsModules\\Mtools\\Common\\ModuleFeedback\.$#'
+			message: '#^Access to property \$email on an unknown class Xoops\\ModuleTools\\Common\\ModuleFeedback\.$#'
 			identifier: class.notFound
 			count: 4
 			path: admin/feedback.php
 
 		-
-			message: '#^Access to property \$name on an unknown class XoopsModules\\Mtools\\Common\\ModuleFeedback\.$#'
+			message: '#^Access to property \$name on an unknown class Xoops\\ModuleTools\\Common\\ModuleFeedback\.$#'
 			identifier: class.notFound
 			count: 4
 			path: admin/feedback.php
 
 		-
-			message: '#^Access to property \$site on an unknown class XoopsModules\\Mtools\\Common\\ModuleFeedback\.$#'
+			message: '#^Access to property \$site on an unknown class Xoops\\ModuleTools\\Common\\ModuleFeedback\.$#'
 			identifier: class.notFound
 			count: 4
 			path: admin/feedback.php
 
 		-
-			message: '#^Access to property \$type on an unknown class XoopsModules\\Mtools\\Common\\ModuleFeedback\.$#'
+			message: '#^Access to property \$type on an unknown class Xoops\\ModuleTools\\Common\\ModuleFeedback\.$#'
 			identifier: class.notFound
 			count: 2
 			path: admin/feedback.php
@@ -757,7 +757,7 @@ parameters:
 			path: admin/feedback.php
 
 		-
-			message: '#^Call to method getFormFeedback\(\) on an unknown class XoopsModules\\Mtools\\Common\\ModuleFeedback\.$#'
+			message: '#^Call to method getFormFeedback\(\) on an unknown class Xoops\\ModuleTools\\Common\\ModuleFeedback\.$#'
 			identifier: class.notFound
 			count: 2
 			path: admin/feedback.php
@@ -787,7 +787,7 @@ parameters:
 			path: admin/feedback.php
 
 		-
-			message: '#^Instantiated class XoopsModules\\Mtools\\Common\\ModuleFeedback not found\.$#'
+			message: '#^Instantiated class Xoops\\ModuleTools\\Common\\ModuleFeedback not found\.$#'
 			identifier: class.notFound
 			count: 1
 			path: admin/feedback.php
@@ -841,31 +841,31 @@ parameters:
 			path: admin/index.php
 
 		-
-			message: '#^Call to static method forModule\(\) on an unknown class XoopsModules\\Mtools\\Common\\Configurator\.$#'
+			message: '#^Call to static method forModule\(\) on an unknown class Xoops\\ModuleTools\\Common\\Configurator\.$#'
 			identifier: class.notFound
 			count: 1
 			path: admin/index.php
 
 		-
-			message: '#^Call to static method getDirectoryStatus\(\) on an unknown class XoopsModules\\Mtools\\Common\\DirectoryChecker\.$#'
+			message: '#^Call to static method getDirectoryStatus\(\) on an unknown class Xoops\\ModuleTools\\Common\\DirectoryChecker\.$#'
 			identifier: class.notFound
 			count: 1
 			path: admin/index.php
 
 		-
-			message: '#^Call to static method hideButtons\(\) on an unknown class XoopsModules\\Mtools\\Common\\TestdataButtons\.$#'
+			message: '#^Call to static method hideButtons\(\) on an unknown class Xoops\\ModuleTools\\Common\\TestdataButtons\.$#'
 			identifier: class.notFound
 			count: 1
 			path: admin/index.php
 
 		-
-			message: '#^Call to static method loadButtonConfig\(\) on an unknown class XoopsModules\\Mtools\\Common\\TestdataButtons\.$#'
+			message: '#^Call to static method loadButtonConfig\(\) on an unknown class Xoops\\ModuleTools\\Common\\TestdataButtons\.$#'
 			identifier: class.notFound
 			count: 1
 			path: admin/index.php
 
 		-
-			message: '#^Call to static method showButtons\(\) on an unknown class XoopsModules\\Mtools\\Common\\TestdataButtons\.$#'
+			message: '#^Call to static method showButtons\(\) on an unknown class Xoops\\ModuleTools\\Common\\TestdataButtons\.$#'
 			identifier: class.notFound
 			count: 1
 			path: admin/index.php
@@ -991,25 +991,25 @@ parameters:
 			path: admin/menu.php
 
 		-
-			message: '#^Call to method getSynchronizeDDL\(\) on an unknown class XoopsModules\\Mtools\\Common\\Migrate\.$#'
+			message: '#^Call to method getSynchronizeDDL\(\) on an unknown class Xoops\\ModuleTools\\Common\\Migrate\.$#'
 			identifier: class.notFound
 			count: 1
 			path: admin/migrate.php
 
 		-
-			message: '#^Call to method saveCurrentSchema\(\) on an unknown class XoopsModules\\Mtools\\Common\\Migrate\.$#'
+			message: '#^Call to method saveCurrentSchema\(\) on an unknown class Xoops\\ModuleTools\\Common\\Migrate\.$#'
 			identifier: class.notFound
 			count: 1
 			path: admin/migrate.php
 
 		-
-			message: '#^Call to method synchronizeSchema\(\) on an unknown class XoopsModules\\Mtools\\Common\\Migrate\.$#'
+			message: '#^Call to method synchronizeSchema\(\) on an unknown class Xoops\\ModuleTools\\Common\\Migrate\.$#'
 			identifier: class.notFound
 			count: 1
 			path: admin/migrate.php
 
 		-
-			message: '#^Call to static method forModule\(\) on an unknown class XoopsModules\\Mtools\\Common\\Configurator\.$#'
+			message: '#^Call to static method forModule\(\) on an unknown class Xoops\\ModuleTools\\Common\\Configurator\.$#'
 			identifier: class.notFound
 			count: 1
 			path: admin/migrate.php
@@ -1039,13 +1039,13 @@ parameters:
 			path: admin/migrate.php
 
 		-
-			message: '#^Instantiated class XoopsModules\\Mtools\\Common\\Migrate not found\.$#'
+			message: '#^Instantiated class Xoops\\ModuleTools\\Common\\Migrate not found\.$#'
 			identifier: class.notFound
 			count: 1
 			path: admin/migrate.php
 
 		-
-			message: '#^PHPDoc tag @var for variable \$configurator contains unknown class XoopsModules\\Mtools\\Common\\Configurator\.$#'
+			message: '#^PHPDoc tag @var for variable \$configurator contains unknown class Xoops\\ModuleTools\\Common\\Configurator\.$#'
 			identifier: class.notFound
 			count: 1
 			path: admin/migrate.php
@@ -3181,7 +3181,7 @@ parameters:
 			path: header.php
 
 		-
-			message: '#^Call to static method forModule\(\) on an unknown class XoopsModules\\Mtools\\Common\\Configurator\.$#'
+			message: '#^Call to static method forModule\(\) on an unknown class Xoops\\ModuleTools\\Common\\Configurator\.$#'
 			identifier: class.notFound
 			count: 1
 			path: header.php
@@ -3271,7 +3271,7 @@ parameters:
 			path: include/common.php
 
 		-
-			message: '#^Call to static method fromHelper\(\) on an unknown class XoopsModules\\Mtools\\Module\\ModuleContext\.$#'
+			message: '#^Call to static method fromHelper\(\) on an unknown class Xoops\\ModuleTools\\Module\\ModuleContext\.$#'
 			identifier: class.notFound
 			count: 1
 			path: include/common.php
@@ -3457,13 +3457,13 @@ parameters:
 			path: include/oninstall.php
 
 		-
-			message: '#^Call to static method install\(\) on an unknown class XoopsModules\\Mtools\\Module\\Installer\.$#'
+			message: '#^Call to static method install\(\) on an unknown class Xoops\\ModuleTools\\Module\\Installer\.$#'
 			identifier: class.notFound
 			count: 1
 			path: include/oninstall.php
 
 		-
-			message: '#^Call to static method prepare\(\) on an unknown class XoopsModules\\Mtools\\Module\\Installer\.$#'
+			message: '#^Call to static method prepare\(\) on an unknown class Xoops\\ModuleTools\\Module\\Installer\.$#'
 			identifier: class.notFound
 			count: 1
 			path: include/oninstall.php
@@ -3493,7 +3493,7 @@ parameters:
 			path: include/oninstall.php
 
 		-
-			message: '#^Instantiated class XoopsModules\\Mtools\\Common\\Configurator not found\.$#'
+			message: '#^Instantiated class Xoops\\ModuleTools\\Common\\Configurator not found\.$#'
 			identifier: class.notFound
 			count: 2
 			path: include/oninstall.php
@@ -3547,19 +3547,19 @@ parameters:
 			path: include/onupdate.php
 
 		-
-			message: '#^Call to static method copyBlankFiles\(\) on an unknown class XoopsModules\\Mtools\\Module\\Installer\.$#'
+			message: '#^Call to static method copyBlankFiles\(\) on an unknown class Xoops\\ModuleTools\\Module\\Installer\.$#'
 			identifier: class.notFound
 			count: 1
 			path: include/onupdate.php
 
 		-
-			message: '#^Call to static method createUploadFolders\(\) on an unknown class XoopsModules\\Mtools\\Module\\Installer\.$#'
+			message: '#^Call to static method createUploadFolders\(\) on an unknown class Xoops\\ModuleTools\\Module\\Installer\.$#'
 			identifier: class.notFound
 			count: 2
 			path: include/onupdate.php
 
 		-
-			message: '#^Call to static method fieldExists\(\) on an unknown class XoopsModules\\Mtools\\Common\\Db\.$#'
+			message: '#^Call to static method fieldExists\(\) on an unknown class Xoops\\ModuleTools\\Common\\Db\.$#'
 			identifier: class.notFound
 			count: 2
 			path: include/onupdate.php
@@ -3571,13 +3571,13 @@ parameters:
 			path: include/onupdate.php
 
 		-
-			message: '#^Call to static method purgeHtmlTemplates\(\) on an unknown class XoopsModules\\Mtools\\Module\\Installer\.$#'
+			message: '#^Call to static method purgeHtmlTemplates\(\) on an unknown class Xoops\\ModuleTools\\Module\\Installer\.$#'
 			identifier: class.notFound
 			count: 1
 			path: include/onupdate.php
 
 		-
-			message: '#^Call to static method removeOldAssets\(\) on an unknown class XoopsModules\\Mtools\\Module\\Installer\.$#'
+			message: '#^Call to static method removeOldAssets\(\) on an unknown class Xoops\\ModuleTools\\Module\\Installer\.$#'
 			identifier: class.notFound
 			count: 1
 			path: include/onupdate.php
@@ -3589,7 +3589,7 @@ parameters:
 			path: include/onupdate.php
 
 		-
-			message: '#^Instantiated class XoopsModules\\Mtools\\Common\\Configurator not found\.$#'
+			message: '#^Instantiated class Xoops\\ModuleTools\\Common\\Configurator not found\.$#'
 			identifier: class.notFound
 			count: 2
 			path: include/onupdate.php
@@ -3943,19 +3943,19 @@ parameters:
 			path: testdata/index.php
 
 		-
-			message: '#^Call to method clearData\(\) on an unknown class XoopsModules\\Mtools\\Common\\TestdataSample\.$#'
+			message: '#^Call to method clearData\(\) on an unknown class Xoops\\ModuleTools\\Common\\TestdataSample\.$#'
 			identifier: class.notFound
 			count: 1
 			path: testdata/index.php
 
 		-
-			message: '#^Call to method loadData\(\) on an unknown class XoopsModules\\Mtools\\Common\\TestdataSample\.$#'
+			message: '#^Call to method loadData\(\) on an unknown class Xoops\\ModuleTools\\Common\\TestdataSample\.$#'
 			identifier: class.notFound
 			count: 1
 			path: testdata/index.php
 
 		-
-			message: '#^Call to method saveData\(\) on an unknown class XoopsModules\\Mtools\\Common\\TestdataSample\.$#'
+			message: '#^Call to method saveData\(\) on an unknown class Xoops\\ModuleTools\\Common\\TestdataSample\.$#'
 			identifier: class.notFound
 			count: 1
 			path: testdata/index.php
@@ -3985,7 +3985,7 @@ parameters:
 			path: testdata/index.php
 
 		-
-			message: '#^Instantiated class XoopsModules\\Mtools\\Common\\TestdataSample not found\.$#'
+			message: '#^Instantiated class Xoops\\ModuleTools\\Common\\TestdataSample not found\.$#'
 			identifier: class.notFound
 			count: 1
 			path: testdata/index.php

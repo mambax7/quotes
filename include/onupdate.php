@@ -21,8 +21,8 @@ declare(strict_types=1);
  * @license         GNU GPL 2.0 or later (https://www.gnu.org/licenses/gpl-2.0.html)
  */
 
-use XoopsModules\Mtools\Common\Configurator;
-use XoopsModules\Mtools\Module\Installer;
+use Xoops\ModuleTools\Common\Configurator;
+use Xoops\ModuleTools\Module\Installer;
 use XoopsModules\Quotes\Helper;
 use XoopsModules\Quotes\Utility;
 
@@ -43,9 +43,9 @@ require __DIR__ . '/../bootstrap.php';
  */
 function xoops_module_pre_update_quotes(\XoopsModule $module): bool
 {
-    $mtoolsDependencyError = quotes_mtools_dependency_error();
-    if ('' !== $mtoolsDependencyError) {
-        $module->setErrors($mtoolsDependencyError);
+    $moduletoolsDependencyError = quotes_moduletools_dependency_error();
+    if ('' !== $moduletoolsDependencyError) {
+        $module->setErrors($moduletoolsDependencyError);
 
         return false;
     }
@@ -58,7 +58,7 @@ function xoops_module_pre_update_quotes(\XoopsModule $module): bool
     // Ensure upload folders exist before the update runs.
     Installer::createUploadFolders(new Configurator(\dirname(__DIR__)));
 
-    //    $migrator = new \XoopsModules\Mtools\Common\Migrate();
+    //    $migrator = new \Xoops\ModuleTools\Common\Migrate();
     //    $migrator->synchronizeSchema();
 
     return $xoopsSuccess && $phpSuccess;
@@ -73,9 +73,9 @@ function xoops_module_pre_update_quotes(\XoopsModule $module): bool
  */
 function xoops_module_update_quotes(\XoopsModule $module, $previousVersion = null)
 {
-    $mtoolsDependencyError = quotes_mtools_dependency_error();
-    if ('' !== $mtoolsDependencyError) {
-        $module->setErrors($mtoolsDependencyError);
+    $moduletoolsDependencyError = quotes_moduletools_dependency_error();
+    if ('' !== $moduletoolsDependencyError) {
+        $module->setErrors($moduletoolsDependencyError);
 
         return false;
     }
@@ -83,11 +83,11 @@ function xoops_module_update_quotes(\XoopsModule $module, $previousVersion = nul
     // Add the owner column to existing installs (idempotent — safe to re-run).
     $db = \XoopsDatabaseFactory::getDatabaseConnection();
     $quoteTable = $db->prefix('quotes_quote');
-    if (! \XoopsModules\Mtools\Common\Db::fieldExists($db, 'uid', $quoteTable)) {
+    if (! \Xoops\ModuleTools\Common\Db::fieldExists($db, 'uid', $quoteTable)) {
         $db->exec("ALTER TABLE `{$quoteTable}` ADD COLUMN `uid` INT UNSIGNED NOT NULL DEFAULT 0 AFTER `author_id`, ADD KEY `idx_uid` (`uid`)");
     }
     $authorTable = $db->prefix('quotes_author');
-    if (! \XoopsModules\Mtools\Common\Db::fieldExists($db, 'uid', $authorTable)) {
+    if (! \Xoops\ModuleTools\Common\Db::fieldExists($db, 'uid', $authorTable)) {
         $db->exec("ALTER TABLE `{$authorTable}` ADD COLUMN `uid` INT UNSIGNED NOT NULL DEFAULT 0 AFTER `photo`, ADD KEY `idx_uid` (`uid`)");
     }
 

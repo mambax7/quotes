@@ -23,10 +23,10 @@ declare(strict_types=1);
 
 use Xmf\Module\Admin;
 use Xmf\Request;
-use XoopsModules\Mtools\Common\Configurator;
-use XoopsModules\Mtools\Common\DirectoryChecker;
-use XoopsModules\Mtools\Common\TestdataButtons;
-use XoopsModules\Mtools\Common\UpdateChecker;
+use Xoops\ModuleTools\Common\Configurator;
+use Xoops\ModuleTools\Common\DirectoryChecker;
+use Xoops\ModuleTools\Common\TestdataButtons;
+use Xoops\ModuleTools\Common\UpdateChecker;
 //    Helper,
 //    Utility
 

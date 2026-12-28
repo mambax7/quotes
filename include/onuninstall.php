@@ -21,7 +21,7 @@ declare(strict_types=1);
  * @license         GNU GPL 2.0 or later (https://www.gnu.org/licenses/gpl-2.0.html)
  */
 
-use XoopsModules\Mtools;
+use Xoops\ModuleTools;
 use XoopsModules\Quotes\Helper;
 use XoopsModules\Quotes\Utility;
 
@@ -54,7 +54,7 @@ function xoops_module_uninstall_quotes(\XoopsModule $module)
 
     $helper = Helper::getInstance();
     //$utility      = new Utility();
-    //    $configurator = new Mtools\Common\Configurator($helper->path());
+    //    $configurator = new ModuleTools\Common\Configurator($helper->path());
 
     // Load language files
     $helper->loadLanguage('admin');

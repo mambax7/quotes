@@ -25,9 +25,9 @@ use XoopsModules\Quotes\Helper;
 require_once \dirname(__DIR__, 2) . '/mainfile.php';
 require __DIR__ . '/bootstrap.php';
 
-$mtoolsDependencyError = quotes_mtools_dependency_error();
-if ('' !== $mtoolsDependencyError) {
-    redirect_header(XOOPS_URL, 3, $mtoolsDependencyError);
+$moduletoolsDependencyError = quotes_moduletools_dependency_error();
+if ('' !== $moduletoolsDependencyError) {
+    redirect_header(XOOPS_URL, 3, $moduletoolsDependencyError);
     exit;
 }
 
